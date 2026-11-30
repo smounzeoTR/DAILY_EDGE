@@ -26,14 +26,11 @@ appId: host.exp.Exponent
     direction: DOWN
     centerElement: true
 - tapOn: 'Personnalisation par IA'
+# Lot 11: the demo account is in its Premium trial (no prototype switch any more)
 - scrollUntilVisible:
-    element: 'Premium \(prototype\)'
+    element: 'Essai de Premium jusqu.au .*'
     direction: DOWN
     centerElement: true
-- tapOn: 'Premium \(prototype\)'
-- extendedWaitUntil:
-    visible: 'Ton offre : Premium'
-    timeout: 10000
 - takeScreenshot: e2e-l7-01-premium-on
 
 - tapOn: 'Aujourd.hui.*'

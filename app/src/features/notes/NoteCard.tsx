@@ -2,9 +2,9 @@
 // at most), never sent to the AI.
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, StyleSheet, View } from 'react-native';
+import { Alert, Keyboard, StyleSheet, View } from 'react-native';
 
 import { AppText, Button, Card, TextField, useScreenScroll } from '@/components/ui';
 import { isOnline } from '@/features/offline/sync';
@@ -43,6 +43,14 @@ export function NoteCard({ entityType, entityId }: { entityType: NoteEntity; ent
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null);
   const screen = useScreenScroll();
   const focused = useRef(false);
+  // Once the keyboard is shown (its height known), bring the whole notebook card above it:
+  // the field, the counter and the save button
+  useEffect(() => {
+    const show = Keyboard.addListener('keyboardDidShow', () => {
+      if (focused.current) screen?.scrollToEnd(true);
+    });
+    return () => show.remove();
+  }, [screen]);
   if (notes.isPending) return null;
   // Habit notebook: written with Premium, existing notes stay readable
   if (entityType === 'habit' && premium.data === false) {
