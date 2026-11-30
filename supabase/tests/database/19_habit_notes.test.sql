@@ -10,6 +10,9 @@ insert into auth.users (id, email, raw_user_meta_data) values
 insert into public.user_habits (id, user_id, title) values
   ('00000000-0000-0000-0000-00000000a191', '00000000-0000-0000-0000-0000000000a1', 'Trouver 3 idées'),
   ('00000000-0000-0000-0000-00000000b191', '00000000-0000-0000-0000-0000000000b1', 'Marcher');
+-- Lot 11: the habit notebook is written with Premium (trial in progress)
+update public.subscriptions set plan = 'premium', status = 'trialing', trial_ends_at = now() + interval '14 days'
+where user_id in ('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000b1');
 
 create function pg_temp.as_user(p_id uuid) returns void language sql as $$
   select set_config('request.jwt.claims', json_build_object('sub', p_id, 'role', 'authenticated')::text, true);

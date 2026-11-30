@@ -43,9 +43,9 @@ select is(
 select is(
   (select count(*)::int from public.subscriptions
    where user_id in ('00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000e2')
-     and plan = 'free' and status = 'active'),
+     and plan = 'standard' and status = 'expired' and trial_ends_at is null),
   2,
-  'free subscription created'
+  'subscription created without any right (lot 11: the trial starts with the onboarding)'
 );
 
 select * from finish();
