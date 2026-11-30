@@ -1,5 +1,5 @@
 // Shared UI building blocks (buttons, text, cards, chips, fields).
-import { createContext, useCallback, useContext, useMemo, useRef } from 'react';
+import { createContext, useContext, useImperativeHandle, useMemo, useRef } from 'react';
 import type { ComponentRef, ReactNode, Ref } from 'react';
 import {
   ActivityIndicator,
@@ -71,22 +71,15 @@ export function Screen({
 }) {
   const { colors } = useTheme();
   const inner = useRef<ComponentRef<typeof ScrollView> | null>(null);
-  // Keeps the caller's ref (Today's sections) and our own
-  const setRef = useCallback(
-    (node: ComponentRef<typeof ScrollView> | null) => {
-      inner.current = node;
-      if (typeof scrollRef === 'function') scrollRef(node);
-      else if (scrollRef) scrollRef.current = node;
-    },
-    [scrollRef],
-  );
+  // The caller's ref (Today's sections) points to the same scroll view
+  useImperativeHandle(scrollRef, () => inner.current as ComponentRef<typeof ScrollView>, []);
   const scrollApi = useMemo<ScreenScroll>(
     () => ({ scrollToEnd: (animated = true) => inner.current?.scrollToEnd({ animated }) }),
     [],
   );
   const body = scroll ? (
     <ScrollView
-      ref={setRef}
+      ref={inner}
       contentContainerStyle={styles.scrollContent}
       keyboardShouldPersistTaps="handled"
       // Scrolling closes the keyboard (multi-line fields have no "done" key)
