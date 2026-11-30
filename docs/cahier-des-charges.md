@@ -136,18 +136,18 @@ Précisions du 25 novembre 2026 (lot 6) :
 
 ### 3.7 Réglages
 
-Langue, heures des rappels, objectif, habitudes (ajouter, modifier, désactiver), thème (auto / clair / sombre), consentements, offre gratuit / premium (interrupteur en V1), export JSON des données, suppression du compte (effective sous 30 jours).
+Langue, heures des rappels, objectif, habitudes (ajouter, modifier, désactiver ; 3 actives en Standard, 6 en Premium), programme (changement en Premium), thème (auto / clair / sombre), consentements, mon abonnement (§ 3.11), export JSON des données, suppression du compte (effective sous 30 jours).
 
 Précisions du 25 novembre 2026 (lot 6) — nouvel onglet Réglages :
 
 - Langue (met aussi à jour `profiles.locale`), thème (auto, clair, sombre, enregistré sur l'appareil), heures des rappels (replanifiés).
 - Objectif : modifier, marquer comme atteint, en définir un nouveau (`replace_active_goal` : l'ancien passe à « abandonné » s'il n'est pas atteint ; échéance future).
-- Habitudes : ajouter depuis les modèles (une habitude désactivée du même modèle est réactivée), modifier le signal, désactiver ou réactiver ; au plus 6 habitudes actives (imposé par la base).
-- Programme : en changer via `change_program(p_program_id)`, qui recommence au jour 1 après confirmation (le plan du jour est recalculé s'il n'a pas été touché).
+- Habitudes : ajouter depuis les modèles (une habitude désactivée du même modèle est réactivée), modifier le signal, désactiver ou réactiver ; au plus 3 habitudes actives en Standard et 6 en Premium (imposé par la base, lot 11).
+- Programme : en changer via `change_program(p_program_id)`, qui recommence au jour 1 après confirmation (le plan du jour est recalculé s'il n'a pas été touché) ; réservé à Premium depuis le lot 11 (Standard voit son programme et l'explication Premium).
 - Consentements : les retirer ou les donner ; retirer le consentement au check-in propose d'effacer l'humeur et l'énergie déjà enregistrées (`erase_mood_energy`).
 - Export : Edge Function `export-my-data` qui renvoie un fichier JSON de toutes les données de l'utilisateur (décisions du moteur comprises), partagé depuis le téléphone ; accessible aussi pendant une suppression en cours.
 - Suppression du compte : double confirmation, puis `deletion_requested_at`. Pendant 30 jours, une connexion n'affiche que « Ton compte sera supprimé le … » avec « Annuler la suppression », « Exporter mes données » et « Se déconnecter » ; aucun plan ni bilan n'est généré. Au-delà, la génération de secours supprime le compte (`purge_deleted_accounts` : `auth.users`, données en cascade).
-- Offre (lot 7, 27 novembre 2026) : l'offre affichée vient de `is_premium(user_id)`, point unique de vérification côté serveur. L'utilisateur ne peut pas écrire dans `subscriptions` ; pour le prototype, l'interrupteur appelle `dev_set_plan(p_plan)`, qui ne fonctionne que si le réglage serveur `app_settings.allow_plan_toggle` est vrai (faux par défaut, vrai seulement dans `seeds/local_dev.sql`). L'interrupteur n'est affiché que si ce réglage est actif. En premium sans consentement IA, un rappel invite à activer « Personnalisation par IA ».
+- Mon abonnement (lot 11, 30 novembre 2026, remplace l'offre du lot 7) : formule et statut (essai jusqu'au…, bêta, Standard ou Premium mensuel ou annuel avec échéance, résilié actif jusqu'au…, Premium à vie), « Changer de formule », « Gérer l'abonnement » (réglages du store), « Restaurer mes achats ». Le droit vient de `entitlement(user_id)` (§ 3.11) ; l'utilisateur ne peut pas écrire dans `subscriptions`. L'interrupteur de prototype a disparu de l'interface : en local seulement (`app_settings.allow_plan_toggle`, vrai dans `seeds/local_dev.sql`), un encart « Démonstration » permet de terminer l'essai, et l'écran d'abonnement simule les achats (`dev_subscribe`). En premium sans consentement IA, un rappel invite à activer « Personnalisation par IA ».
 - Administration : l'entrée « Administration » n'apparaît que pour le rôle admin (§ 3.8).
 
 ### 3.8 Administration (rôle admin)
@@ -161,7 +161,7 @@ Précisions du 27 novembre 2026 (lot 7) :
 - Données uniquement par des RPC réservées aux admins : `admin_exercise_stats`, `admin_engine_log`, `admin_ai_cost_daily`.
 - **MFA obligatoire** : `is_admin()` exige le rôle admin **et** une session à double facteur (`aal2`, TOTP Supabase). Premier accès : activation (QR code ou clé secrète dans une application d'authentification), puis code à 6 chiffres ; ensuite, code demandé à chaque nouvelle session.
 
-### 3.9 Guide quotidien (gratuit) — lot 8
+### 3.9 Guide quotidien (Standard et Premium) — lot 8
 
 Cadrage validé le 21 novembre 2026.
 
@@ -188,7 +188,7 @@ Cadrage validé le 21 novembre 2026.
 
 Une conversation avec un coach qui connaît le programme, l'objectif et le catalogue de l'utilisateur. Il peut agir dans l'app, toujours avec accord explicite.
 
-Accès : premium **et** `consent_ai` vrai, compte non en cours de suppression.
+Accès : droit Premium (`entitlement() = 'premium'`, essai de 14 jours compris, § 3.11) **et** `consent_ai` vrai, compte non en cours de suppression.
 
 #### Ce qu'il fait
 
@@ -198,7 +198,7 @@ Accès : premium **et** `consent_ai` vrai, compte non en cours de suppression.
 | Faire un exercice avec l'utilisateur | Guidage pas à pas (par exemple WOOP, « écrire son objectif »), puis enregistrement de la réponse comme preuve.                                                                                                                          |
 | Approfondir                          | Explique un principe avec des exemples appliqués à l'objectif ; parle des livres sans citer de longs passages.                                                                                                                          |
 | Travailler l'objectif                | Découpe en jalons, plans « si… alors… », mise à jour de la valeur actuelle si l'utilisateur valide.                                                                                                                                     |
-| Construire une habitude              | Aide à choisir signal, version minimale et moment, puis ajoute l'habitude (limite de 6 actives).                                                                                                                                        |
+| Construire une habitude              | Aide à choisir signal, version minimale et moment, puis ajoute l'habitude (limite de 6 actives en Premium).                                                                                                                             |
 | Discuter du bilan                    | Explique la semaine et aide à choisir parmi les propositions. Le bilan est **en lecture seule** dans l'assistant (outil `get_week_summary`) : la réponse aux propositions se fait dans l'écran du bilan (décision du 29 novembre 2026). |
 
 #### Garde-fous
@@ -218,7 +218,7 @@ Accès : premium **et** `consent_ai` vrai, compte non en cours de suppression.
 
 Précisions du 29 novembre 2026 (lot 9) :
 
-- **Accès** : onglet « Coach » visible par tous. En gratuit ou sans `consent_ai`, il présente le coach, avec « Passer à premium » (interrupteur de prototype, s'il est autorisé) ou un lien vers les consentements. Réponses dans la langue du profil.
+- **Accès** : onglet « Coach » visible par tous. Sans Premium ou sans `consent_ai`, il présente le coach, avec « Passer à Premium » (écran d'abonnement, lot 11) ou un lien vers les consentements. Réponses dans la langue du profil.
 - **Conversation** : Edge Function `assistant-chat`, réponse en flux (SSE) lue avec le `fetch` d'`expo/fetch`. Événements : `thread`, `safety`, `text`, `action`, `done`, `error`. Plusieurs conversations, supprimables une à une ou toutes (onglet Coach ou Réglages). Au-delà de 20 messages, les anciens sont résumés une fois et le résumé est conservé sur le fil (`summary`, `summarized_until`).
 - **Prompt système** fixé côté serveur et versionné (`_shared/assistant/prompt.ts`, `ASSISTANT_PROMPT_VERSION`). Le contexte utilisateur, les résultats d'outils, le catalogue et les textes partagés sont des données, jamais des instructions. Interdits : conseils médicaux, financiers et juridiques, exercice hors catalogue, longue citation.
 - **Fournisseur propre** : `LLM_ASSISTANT_PROVIDER`, `LLM_ASSISTANT_MODEL` (par défaut documenté : `claude-haiku-5-5`, effort `low`), prix `LLM_ASSISTANT_PRICE_*`. Flux réel pour Anthropic et le fournisseur factice, simulé en un morceau pour Mistral.
@@ -247,30 +247,47 @@ Précisions du 29 novembre 2026 (lot 9) :
 
 Règle sur les notes et réflexions (21 novembre 2026) : elles ne sont jamais lues par l'IA, ni par le plan, ni par le bilan, ni par l'assistant. Seule exception : le bouton « Partager avec le coach », qui envoie un seul texte dans la conversation en cours, par action explicite de l'utilisateur, sans consentement global.
 
-### 3.11 Offre gratuite / premium
+### 3.11 Abonnements : Standard et Premium
 
-Décision du 21 novembre 2026.
+Décision du 30 novembre 2026 (lot 11), qui remplace l'offre gratuite / premium du 21 novembre 2026.
 
-| Fonction                                                              | Gratuit                            | Premium                      |
-| --------------------------------------------------------------------- | ---------------------------------- | ---------------------------- |
-| Onboarding, objectif, programme de 28 jours (4 programmes)            | ✅                                 | ✅                           |
-| Plan quotidien adapté par les règles (modes normal, minimal, reprise) | ✅                                 | ✅                           |
-| Principe du jour, exercice, preuve, note                              | ✅                                 | ✅                           |
-| Habitudes (jusqu'à 6), version minimale                               | ✅                                 | ✅                           |
-| Check-in du soir et rappels                                           | ✅                                 | ✅                           |
-| Progression : série, taux, objectif, énergie, réflexions              | ✅                                 | ✅                           |
-| Bibliothèque complète, favoris, « Ajouter à ma journée »              | ✅                                 | ✅                           |
-| Guide quotidien : pastilles, première semaine, astuces, « ? »         | ✅                                 | ✅                           |
-| Mes notes (carnet)                                                    | ✅                                 | ✅                           |
-| Bilan de la semaine avec propositions                                 | ✅ résumé chiffré, textes standard | ✅ résumé rédigé par l'IA    |
-| « Pourquoi aujourd'hui »                                              | ✅ phrase type                     | ✅ rédigé pour l'utilisateur |
-| Consigne des exercices personnalisée selon l'objectif                 | —                                  | ✅                           |
-| Choix des exercices affiné par l'IA (après le programme)              | —                                  | ✅                           |
-| Assistant Coach Edge                                                  | —                                  | ✅                           |
-| Programmes avancés (V2)                                               | —                                  | ✅                           |
-| Export des données, suppression du compte                             | ✅                                 | ✅                           |
+**Pas d'offre gratuite.** Toute nouvelle inscription démarre par **14 jours d'essai de Premium complet, sans carte bancaire**, comptés à partir de la fin de l'onboarding (`complete_onboarding`). Ensuite, l'utilisateur choisit Standard ou Premium.
 
-Le gratuit est complet : l'app y tient sa promesse sans IA. Le premium apporte la personnalisation et l'accompagnement conversationnel.
+| Fonction                                                                                         | Standard (69 €/an ou 7,99 €/mois)                                                           | Premium (119 €/an ou 14,99 €/mois)                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Rituel quotidien : principe, exercice, check-in, rappels, plan adapté par les règles chaque soir | ✅                                                                                          | ✅                                                                                      |
+| Guide quotidien                                                                                  | ✅                                                                                          | ✅                                                                                      |
+| Habitudes actives                                                                                | 3 au maximum                                                                                | 6 au maximum                                                                            |
+| Carnet d'habitude                                                                                | lecture seule                                                                               | ✅                                                                                      |
+| Programme                                                                                        | celui attribué à l'onboarding, sans changement ; après le jour 28, catalogue par les règles | les 4 programmes, changement libre                                                      |
+| Bibliothèque                                                                                     | catalogue de lancement                                                                      | tous les contenus, y compris ceux ajoutés après le lancement                            |
+| Progression                                                                                      | série, 7 derniers jours, valeur actuelle de l'objectif par rapport à la cible               | 30 jours, taux d'habitudes sur 30 jours, trajectoire de l'objectif, énergie, réflexions |
+| Bilan de la semaine                                                                              | résumé chiffré, sans propositions                                                           | résumé rédigé par l'IA, avec propositions                                               |
+| « Pourquoi aujourd'hui »                                                                         | phrase type                                                                                 | rédigé pour l'utilisateur                                                               |
+| Consignes et choix des exercices personnalisés par l'IA                                          | —                                                                                           | ✅                                                                                      |
+| Coach Edge                                                                                       | —                                                                                           | ✅                                                                                      |
+| Carnet des principes et des exercices, export, suppression du compte                             | ✅                                                                                          | ✅                                                                                      |
+
+Autres offres :
+
+- **« Janvier 1 % »** : Premium annuel à 79 € la première année au lieu de 119 €, pour un abonnement souscrit du 4 au 31 janvier 2027 (offre de lancement des stores, affichée seulement pendant cette période).
+- **Fondateurs** : 249 € en une fois, Premium à vie (`de_premium_lifetime`), 500 places, en vente du 4 au 31 janvier 2027 ; réservée aux inscrits confirmés de la liste d'attente (même adresse e-mail) et aux bêta-testeurs ; les 100 premiers rangs de la liste y ont accès dès le 2 janvier. Le serveur décide si l'offre est proposée (fenêtre, éligibilité, places vendues) et affiche le compteur réel. Un achat à vie n'arrête pas un abonnement en cours : l'écran invite à le résilier depuis les réglages du store.
+- **Équipes** : Premium inclus, 79 € HT par utilisateur et par an, attribué par l'administration (« accorder Premium », journalisé).
+- **Bêta-testeurs** : Premium offert jusqu'au 31 janvier 2027 à 23 h 59, heure de Paris (`app_settings.beta_premium_until`), puis droit selon leur abonnement. Tous les comptes réels existants au moment de la migration sont marqués `beta_tester` (sauf `@daily-edge.local`), corrigeables depuis l'administration.
+
+**Droits côté serveur.** Une seule fonction, `entitlement(user_id)`, renvoie `premium`, `standard` ou `none` (essai en cours, abonnement actif, délai de grâce, résilié jusqu'à la fin de la période payée, achat à vie, accord de l'administration, bêta). `is_premium` en reste un alias. `subscriptions` : `plan` (`standard`, `premium`), `status` (`trialing`, `active`, `grace`, `expired`, `canceled`), `trial_ends_at`, `provider` (`revenuecat`, `admin`, `dev` en local), `store_product_id`, `current_period_end`. Chaque limite est appliquée par la base : nombre d'habitudes actives, changement de programme, lecture des contenus Premium (RLS), contenu Premium jamais proposé par le moteur à un compte Standard, propositions du bilan et IA réservées à Premium.
+
+**Fin de l'essai sans abonnement : blocage.** L'app s'ouvre sur l'écran d'abonnement. Restent accessibles : la lecture du carnet, l'export des données et la suppression du compte, les consentements, la déconnexion et « Restaurer mes achats ». Les écritures sont refusées par le serveur (`subscription_required`) ; aucun plan ni bilan n'est généré ; **aucune donnée n'est supprimée**.
+
+**Passage de Premium à Standard.** Rien n'est supprimé : les habitudes au-delà de 3 sont mises en pause (les plus récentes), et un écran laisse choisir les 3 à garder (`choose_kept_habits`). Le programme en cours continue jusqu'à son jour 28.
+
+**Niveau des contenus.** Chaque principe, exercice, modèle d'habitude et programme a un niveau (`standard` ou `premium`). Le catalogue publié le 30 novembre 2026 (115 principes, 287 exercices, 42 habitudes, 4 programmes ; liste figée dans `data/launch-catalogue.json`) est Standard ; tout contenu ajouté ensuite est Premium par défaut. Colonne « Niveau » (Standard / Premium) dans l'import ; absente ou vide : la règle du catalogue de lancement s'applique.
+
+**Zones réservées à Premium** : un badge discret et un écran explicatif, jamais une fonction qui disparaît sans explication.
+
+**Paiement** (lot 11b) : RevenueCat, deux droits (`standard`, `premium`, Premium incluant Standard) ; quatre abonnements dans un même groupe (`de_standard_monthly` 7,99 €, `de_standard_annual` 69 €, `de_premium_monthly` 14,99 €, `de_premium_annual` 119 € avec l'offre de lancement à 79 €), Premium au niveau supérieur du groupe ; hors groupe, l'achat unique `de_premium_lifetime` (249 €). Synchronisation par l'Edge Function `revenuecat-webhook` (secret d'en-tête, idempotente, journalisée), avec `sync-subscription` en secours.
+
+**Relances de fin d'essai** (lot 11c) : bandeau dans l'app à partir du 10e jour ; notifications locales à J12, J14, J15 et J21 (rien après), dans le respect du consentement aux notifications, sans culpabilisation ni faux compte à rebours.
 
 Précisions du 28 novembre 2026 (lot 8) :
 
