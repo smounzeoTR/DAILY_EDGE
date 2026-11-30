@@ -28,7 +28,15 @@ const access =
       }
     : {};
 
-const PAGES = ['/', '/diagnostic', '/equipes', '/cgu', '/cgv', '/confidentialite', '/mentions-legales'];
+const PAGES = [
+  '/',
+  '/diagnostic',
+  '/equipes',
+  '/cgu',
+  '/cgv',
+  '/confidentialite',
+  '/mentions-legales',
+];
 const failures = [];
 const check = (ok, text) => {
   console.log(`${ok ? '✅' : '❌'} ${text}`);
