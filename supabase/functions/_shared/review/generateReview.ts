@@ -1,6 +1,7 @@
 // Weekly review generation (shared by generate-review, the hourly batch and the demo seed).
 // Loads the week, builds the review with the pure function, saves it (idempotent).
 // Type-only imports from supabase-js: runs in Deno and in Node.
+import { loadEntitlement } from '../plans/load.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import type { Database } from '../database.types.ts';
@@ -149,12 +150,15 @@ export async function generateReviewForUser(
   const onboardedOn = localClock(new Date(profile.onboarded_at), profile.timezone).date;
   if (onboardedOn > addDays(weekStart, 6)) return { status: 'skipped', reviewId: null };
 
+  // Lot 11: no review without a right; the proposals are a Premium feature
+  const entitlement = await loadEntitlement(db, profile.user_id);
+  if (entitlement === 'none') return { status: 'skipped', reviewId: null };
   const review = buildWeeklyReview(await loadReviewInput(db, profile, weekStart));
   const { data, error } = await db.rpc('save_weekly_review', {
     p_user_id: profile.user_id,
     p_week_start: weekStart,
     p_stats: review.stats,
-    p_proposals: review.proposals,
+    p_proposals: entitlement === 'premium' ? review.proposals : [],
   });
   if (error) throw error;
   const saved = data as { review_id: string; status: 'created' | 'unchanged' };

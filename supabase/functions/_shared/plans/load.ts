@@ -3,7 +3,14 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 import type { Database } from '../database.types.ts';
 import { addDays } from '../engine/dates.ts';
-import type { Catalog, EngineInput, ISODate, Language, PastPlan } from '../engine/index.ts';
+import type {
+  Catalog,
+  EngineInput,
+  Entitlement,
+  ISODate,
+  Language,
+  PastPlan,
+} from '../engine/index.ts';
 
 type Client = SupabaseClient<Database>;
 
@@ -39,11 +46,11 @@ export async function loadCatalog(db: Client): Promise<Catalog> {
     db
       .from('exercises')
       .select(
-        'id, status, domain, duration_min, difficulty, energy, personas, blockers, repeat_after_days',
+        'id, status, tier, domain, duration_min, difficulty, energy, personas, blockers, repeat_after_days',
       ),
     db.from('exercise_principles').select('exercise_id, principle_id, position').order('position'),
     db.from('exercise_prerequisites').select('exercise_id, prerequisite_id'),
-    db.from('programs').select('id, duration_days, status'),
+    db.from('programs').select('id, duration_days, status, tier'),
     db
       .from('program_steps')
       .select(
@@ -67,10 +74,11 @@ export async function loadCatalog(db: Client): Promise<Catalog> {
         .filter((p) => p.exercise_id === e.id)
         .map((p) => p.prerequisite_id),
       repeatAfterDays: e.repeat_after_days,
+      tier: e.tier,
     })),
     programs: must(programs, 'programs')
       .filter((p) => p.status === 'published')
-      .map((p) => ({ id: p.id, durationDays: p.duration_days })),
+      .map((p) => ({ id: p.id, durationDays: p.duration_days, tier: p.tier })),
     programSteps: must(steps, 'program_steps').map((s) => ({
       programId: s.program_id,
       dayIndex: s.day_index,
@@ -90,6 +98,7 @@ export async function loadEngineInput(
   db: Client,
   profile: Profile,
   date: ISODate,
+  entitlement: Entitlement,
 ): Promise<EngineInput> {
   const userId = profile.user_id;
   const from60 = addDays(date, -HISTORY_DAYS);
@@ -156,6 +165,7 @@ export async function loadEngineInput(
 
   return {
     today: date,
+    entitlement,
     language: (profile.locale === 'en' ? 'en' : 'fr') satisfies Language,
     profile: {
       level: profile.level,
@@ -198,4 +208,11 @@ export async function loadEngineInput(
       : null,
     catalog,
   };
+}
+
+// Right of the user, from the database (the single entitlement() check)
+export async function loadEntitlement(db: Client, userId: string): Promise<Entitlement | 'none'> {
+  const { data, error } = await db.rpc('entitlement', { p_user_id: userId });
+  if (error) throw error;
+  return data === 'premium' || data === 'standard' ? data : 'none';
 }

@@ -4,11 +4,19 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 import type { Database } from '../database.types.ts';
 import { buildPlan, type ISODate, type PlanDecision } from '../engine/index.ts';
-import { loadEngineInput, type Profile } from './load.ts';
+import { loadEngineInput, loadEntitlement, type Profile } from './load.ts';
 
 export { localDate, type Profile } from './load.ts';
 
 type Client = SupabaseClient<Database>;
+
+// No right (trial over, no subscription): no plan is generated
+export class SubscriptionRequiredError extends Error {
+  constructor() {
+    super('subscription_required');
+    this.name = 'SubscriptionRequiredError';
+  }
+}
 
 export type GenerateResult = {
   status: 'created' | 'recomputed' | 'unchanged';
@@ -50,6 +58,8 @@ export async function generatePlanForUser(
   // aiPending: the plan will be enriched by the AI in the background (premium)
   options: { aiPending?: boolean } = {},
 ): Promise<GenerateResult> {
+  const entitlement = await loadEntitlement(db, profile.user_id);
+  if (entitlement === 'none') throw new SubscriptionRequiredError();
   // Touched plan: returned as is, nothing recomputed
   const { data: existing, error: existingError } = await db
     .from('daily_plans')
@@ -64,7 +74,7 @@ export async function generatePlanForUser(
   }
 
   const started = performance.now();
-  const input = await loadEngineInput(db, profile, date);
+  const input = await loadEngineInput(db, profile, date, entitlement);
   const decision = buildPlan(input);
   const latencyMs = Math.round(performance.now() - started);
 

@@ -44,11 +44,11 @@ async function onboardedUser(
     p_habits: [{ template_id: 'H02' }, { template_id: 'H03' }, { template_id: 'H04' }],
   });
   if (onboardError) throw onboardError;
-  if (options.premium) {
-    // Prototype switch (allowed locally by app_settings.allow_plan_toggle)
-    const { error: planError } = await client.rpc('dev_set_plan', { p_plan: 'premium' });
-    if (planError) throw planError;
-  }
+  // Lot 11: a new account is in its premium trial; non-premium cases become Standard
+  const { error: planError } = await client.rpc('dev_set_plan', {
+    p_plan: options.premium ? 'premium' : 'standard',
+  });
+  if (planError) throw planError;
   return { id: data.user.id, token: session.session?.access_token ?? '', client };
 }
 

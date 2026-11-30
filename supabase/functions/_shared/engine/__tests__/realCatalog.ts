@@ -24,8 +24,13 @@ export async function loadRealCatalog(): Promise<Catalog> {
       blockers: e.blockers,
       prerequisiteIds: e.prerequisiteIds,
       repeatAfterDays: e.repeatAfterDays,
+      tier: 'standard' as const,
     })),
-    programs: catalog.programs.map((p) => ({ id: p.id, durationDays: p.durationDays })),
+    programs: catalog.programs.map((p) => ({
+      id: p.id,
+      durationDays: p.durationDays,
+      tier: 'standard' as const,
+    })),
     programSteps: catalog.programSteps.map((s) => ({
       programId: s.programId,
       dayIndex: s.dayIndex,
