@@ -571,7 +571,13 @@
     "principle": "Principe",
     "habit": "Habitude",
     "open": "Mon carnet",
-    "openFor": "Ouvrir le carnet : {{title}}"
+    "openFor": "Ouvrir le carnet : {{title}}",
+    "errors": {
+      "offline": "Pas de connexion : ta note reste à l'écran, enregistre-la dès que tu es en ligne.",
+      "notFound": "Cet élément n'existe plus : ta note n'a pas pu être enregistrée.",
+      "premium": "Le carnet d'habitude s'écrit avec Premium. Tes notes déjà écrites restent lisibles.",
+      "subscription": "Choisis une formule pour continuer à écrire dans ton carnet. Tes notes restent lisibles."
+    }
   },
   "guide": {
     "journey": {

@@ -557,16 +557,13 @@ export function useNotes(userId: string) {
   });
 }
 
-// One note per principle, exercise or habit: update if it exists, insert otherwise
-export async function saveNote(
-  existingId: string | null,
-  entityType: NoteEntity,
-  entityId: string,
-  body: string,
-) {
-  const result = existingId
-    ? await supabase.from('notes').update({ body }).eq('id', existingId)
-    : await supabase.from('notes').insert({ entity_type: entityType, entity_id: entityId, body });
+// One note per principle, exercise or habit: inserted or updated by the server in one write
+export async function saveNote(entityType: NoteEntity, entityId: string, body: string) {
+  const result = await supabase.rpc('save_note', {
+    p_entity_type: entityType,
+    p_entity_id: entityId,
+    p_body: body,
+  });
   if (result.error) throw result.error;
   track('note_saved', { entity: entityType });
 }

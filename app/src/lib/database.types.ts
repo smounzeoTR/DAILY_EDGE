@@ -2008,6 +2008,14 @@ export type Database = {
         Args: { p_date: string; p_decision: Json; p_plan: Json; p_user_id: string };
         Returns: Json;
       };
+      save_note: {
+        Args: {
+          p_body: string;
+          p_entity_id: string;
+          p_entity_type: Database['public']['Enums']['note_entity'];
+        };
+        Returns: string;
+      };
       save_web_diagnostic: {
         Args: {
           p_answers: Json;

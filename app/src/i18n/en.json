@@ -571,7 +571,13 @@
     "principle": "Principle",
     "habit": "Habit",
     "open": "My notebook",
-    "openFor": "Open the notebook: {{title}}"
+    "openFor": "Open the notebook: {{title}}",
+    "errors": {
+      "offline": "No connection: your note stays on screen, save it once you're online.",
+      "notFound": "This item no longer exists: your note could not be saved.",
+      "premium": "The habit notebook is written with Premium. Notes you already wrote stay readable.",
+      "subscription": "Choose a plan to keep writing in your notebook. Your notes stay readable."
+    }
   },
   "guide": {
     "journey": {

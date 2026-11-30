@@ -1,4 +1,5 @@
 // Shared UI building blocks (buttons, text, cards, chips, fields).
+import { createContext, useCallback, useContext, useMemo, useRef } from 'react';
 import type { ComponentRef, ReactNode, Ref } from 'react';
 import {
   ActivityIndicator,
@@ -49,6 +50,11 @@ export function AppText({
   );
 }
 
+// Lets a field near the bottom of a scrolling screen keep itself in view while typing
+type ScreenScroll = { scrollToEnd: (animated?: boolean) => void };
+const ScreenScrollContext = createContext<ScreenScroll | null>(null);
+export const useScreenScroll = () => useContext(ScreenScrollContext);
+
 export function Screen({
   children,
   scroll = false,
@@ -64,9 +70,23 @@ export function Screen({
   scrollRef?: Ref<ComponentRef<typeof ScrollView>>;
 }) {
   const { colors } = useTheme();
+  const inner = useRef<ComponentRef<typeof ScrollView> | null>(null);
+  // Keeps the caller's ref (Today's sections) and our own
+  const setRef = useCallback(
+    (node: ComponentRef<typeof ScrollView> | null) => {
+      inner.current = node;
+      if (typeof scrollRef === 'function') scrollRef(node);
+      else if (scrollRef) scrollRef.current = node;
+    },
+    [scrollRef],
+  );
+  const scrollApi = useMemo<ScreenScroll>(
+    () => ({ scrollToEnd: (animated = true) => inner.current?.scrollToEnd({ animated }) }),
+    [],
+  );
   const body = scroll ? (
     <ScrollView
-      ref={scrollRef}
+      ref={setRef}
       contentContainerStyle={styles.scrollContent}
       keyboardShouldPersistTaps="handled"
       // Scrolling closes the keyboard (multi-line fields have no "done" key)
@@ -75,7 +95,7 @@ export function Screen({
       automaticallyAdjustKeyboardInsets
       showsVerticalScrollIndicator={false}
     >
-      {children}
+      <ScreenScrollContext.Provider value={scrollApi}>{children}</ScreenScrollContext.Provider>
     </ScrollView>
   ) : (
     <View style={styles.content}>{children}</View>
