@@ -35,6 +35,7 @@ appId: host.exp.Exponent
 - scrollUntilVisible:
     element: 'Nouvelle habitude proposée'
     direction: DOWN
+    centerElement: true
 - tapOn: 'Ajouter'
 - extendedWaitUntil:
     notVisible: 'Nouvelle habitude proposée'

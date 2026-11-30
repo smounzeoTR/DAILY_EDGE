@@ -106,13 +106,10 @@ appId: host.exp.Exponent
     element: ${output.tester}
     direction: DOWN
 - takeScreenshot: e2e-l10b-03-premium-granted
+# A tap outside the field closes the keyboard first (the next tap then reaches the button)
+- tapOn: 'Premium des bêta-testeurs'
+- waitForAnimationToEnd
 - tapOn: 'Retour'
-# The e-mail field may keep the keyboard open: the first tap then only closes it
-- runFlow:
-    when:
-      visible: 'Accorder jusqu.au .*'
-    commands:
-      - tapOn: 'Retour'
 
 - scrollUntilVisible:
     element: 'Indicateurs de la bêta'

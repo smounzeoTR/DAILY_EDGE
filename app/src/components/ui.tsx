@@ -1,8 +1,9 @@
 // Shared UI building blocks (buttons, text, cards, chips, fields).
-import { createContext, useContext, useImperativeHandle, useMemo, useRef } from 'react';
+import { createContext, useContext, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import type { ComponentRef, ReactNode, Ref } from 'react';
 import {
   ActivityIndicator,
+  Keyboard,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -50,6 +51,9 @@ export function AppText({
   );
 }
 
+// Room kept under a focused field above the keyboard: its action button (56) and margins
+const KEYBOARD_ROOM = 120;
+
 // Lets a field near the bottom of a scrolling screen keep itself in view while typing
 type ScreenScroll = { scrollToEnd: (animated?: boolean) => void };
 const ScreenScrollContext = createContext<ScreenScroll | null>(null);
@@ -73,6 +77,23 @@ export function Screen({
   const inner = useRef<ComponentRef<typeof ScrollView> | null>(null);
   // The caller's ref (Today's sections) points to the same scroll view
   useImperativeHandle(scrollRef, () => inner.current as ComponentRef<typeof ScrollView>, []);
+  const offset = useRef(0);
+  // When the keyboard shows, the focused field and the button right under it (save, done)
+  // must stay visible: scroll by what the keyboard covers
+  useEffect(() => {
+    if (!scroll) return;
+    const sub = Keyboard.addListener('keyboardDidShow', (event) => {
+      const input = TextInput.State.currentlyFocusedInput();
+      if (!input || !inner.current) return;
+      input.measureInWindow((_x, y, _width, height) => {
+        const covered = y + height + KEYBOARD_ROOM - event.endCoordinates.screenY;
+        if (covered > 0) {
+          inner.current?.scrollTo({ y: offset.current + covered, animated: true });
+        }
+      });
+    });
+    return () => sub.remove();
+  }, [scroll]);
   const scrollApi = useMemo<ScreenScroll>(
     () => ({ scrollToEnd: (animated = true) => inner.current?.scrollToEnd({ animated }) }),
     [],
@@ -82,6 +103,10 @@ export function Screen({
       ref={inner}
       contentContainerStyle={styles.scrollContent}
       keyboardShouldPersistTaps="handled"
+      onScroll={(e) => {
+        offset.current = e.nativeEvent.contentOffset.y;
+      }}
+      scrollEventThrottle={32}
       // Scrolling closes the keyboard (multi-line fields have no "done" key)
       keyboardDismissMode="on-drag"
       // iOS: keeps the focused field above the keyboard (e.g. notes at the bottom of a sheet)

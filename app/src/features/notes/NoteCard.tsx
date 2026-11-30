@@ -2,7 +2,7 @@
 // at most), never sent to the AI.
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Keyboard, StyleSheet, View } from 'react-native';
 
@@ -43,14 +43,6 @@ export function NoteCard({ entityType, entityId }: { entityType: NoteEntity; ent
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null);
   const screen = useScreenScroll();
   const focused = useRef(false);
-  // Once the keyboard is shown (its height known), bring the whole notebook card above it:
-  // the field, the counter and the save button
-  useEffect(() => {
-    const show = Keyboard.addListener('keyboardDidShow', () => {
-      if (focused.current) screen?.scrollToEnd(true);
-    });
-    return () => show.remove();
-  }, [screen]);
   if (notes.isPending) return null;
   // Habit notebook: written with Premium, existing notes stay readable
   if (entityType === 'habit' && premium.data === false) {
@@ -78,6 +70,8 @@ export function NoteCard({ entityType, entityId }: { entityType: NoteEntity; ent
       await saveNote(entityType, entityId, value.trim());
       await refresh();
       setDraft(null);
+      // Saved: the keyboard gives the screen back
+      Keyboard.dismiss();
       setMessage({ text: t('notes.saved'), ok: true });
     } catch (error) {
       setMessage({ text: t(noteErrorKey(error, isOnline())), ok: false });
@@ -126,10 +120,9 @@ export function NoteCard({ entityType, entityId }: { entityType: NoteEntity; ent
         // Long notes scroll inside the field, so the caret never goes under the keyboard
         style={styles.input}
         scrollEnabled
+        // The screen keeps the field and the save button above the keyboard (Screen)
         onFocus={() => {
           focused.current = true;
-          // After the keyboard has moved the screen
-          setTimeout(() => keepInView(true), 300);
         }}
         onBlur={() => {
           focused.current = false;
