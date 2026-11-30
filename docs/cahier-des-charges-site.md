@@ -1,6 +1,6 @@
 # Daily Edge — Cahier des charges du site dailyedge.fr
 
-Version 1 · 23 novembre 2026 · À donner à Claude Code dans le repo DAILY_EDGE.
+Version 1 · 23 novembre 2026, mise à jour du 30 novembre 2026 (offres et canaux) · À donner à Claude Code dans le repo DAILY_EDGE.
 
 Références : stratégie marketing, tunnel de vente (§ 3 « Capter »), architecture d'automatisation (flux 1 et 2), identité visuelle (`identite-visuelle.md`), visuels de lancement.
 
@@ -9,7 +9,7 @@ Références : stratégie marketing, tunnel de vente (§ 3 « Capter »), archit
 Un site d'une page qui transforme chaque visite en **inscription à la liste d'attente** (jusqu'au 3 janvier 2027), puis en **diagnostic + téléchargement de l'app** (à partir du 4 janvier 2027).
 
 Indicateurs visés :
-- visite → inscription : ≥ 25 % sur le trafic venu de LinkedIn et des podcasts, ≥ 5 % sur la publicité ;
+- visite → inscription : ≥ 25 % sur le trafic venu des podcasts et des partenaires, ≥ 5 % sur la publicité et les réseaux sociaux ;
 - diagnostic commencé → terminé : ≥ 70 % ;
 - 1 000 inscrits avant le 4 janvier.
 
@@ -40,13 +40,19 @@ Le mode est piloté par une variable de configuration (`SITE_MODE`), changeable 
 4. **Comment ça marche** : trois cartes reprenant les captures App Store 1 à 3 (principe du jour, plan qui s'ajuste, habitudes minuscules).
 5. **Preuves** : 115 principes, 287 exercices, 42 habitudes, 4 programmes de 28 jours ; témoignages réels de la bêta quand ils existeront (jamais de faux témoignage).
 6. **Coach Edge** : capture App Store 4, mention « Premium ».
-7. **Prix** : Gratuit ; Premium 119 €/an ou 14,99 €/mois ; « 14 jours de Premium offerts, sans carte bancaire ». En janvier, encart offre Fondateurs (249 € à vie, 500 places, compteur de places restantes réel).
+7. **Prix** : deux formules côte à côte, l'annuel mis en avant.
+   - **Standard** : 69 €/an ou 7,99 €/mois. Rituel quotidien complet, 3 habitudes, le programme recommandé, la bibliothèque de lancement, progression sur 7 jours, bilan chiffré, carnet.
+   - **Premium** : 119 €/an ou 14,99 €/mois. Tout Standard, plus 6 habitudes, les 4 programmes, tous les nouveaux contenus, progression complète, bilan rédigé par l'IA, consignes personnalisées, Coach Edge.
+   - Bandeau commun : « 14 jours de Premium offerts, sans carte bancaire. Ensuite, tu choisis ta formule. »
+   - En mode `launch`, du 4 au 31 janvier 2027 : encart « Janvier 1 % » : Premium à 79 € la première année au lieu de 119 € (abonnement annuel), puis 119 €/an.
+   - En mode `waitlist` : encart « Offre Fondateurs » comme argument d'inscription : « Les inscrits de la liste d'attente auront accès, du 4 au 31 janvier, à l'offre Fondateurs : Premium à vie pour 249 €, 500 places. » En mode `launch`, l'offre Fondateurs n'est pas affichée publiquement (elle se prend dans l'app, réservée aux inscrits et aux bêta-testeurs).
+   - Pas d'offre gratuite : ne jamais écrire « gratuit » pour l'app, seulement pour l'essai de 14 jours.
 8. **Confiance** : données hébergées en Europe, notes jamais lues par l'IA, résiliation en deux gestes.
-9. **Questions fréquentes** : 6 à 8 questions (gratuit ou payant, données, IA, différence avec une app de résumés, durée par jour, annulation).
+9. **Questions fréquentes** : 6 à 8 questions (que se passe-t-il après les 14 jours d'essai, différence entre Standard et Premium, données, IA, différence avec une app de résumés, durée par jour, résiliation).
 10. **Pied de page** : mentions légales, CGU, politique de confidentialité, contact `contact@dailyedge.fr`, réseaux sociaux.
 
 Page secondaire : `/equipes` (offre B2B : bénéfices, tableau de bord anonymisé, 79 € HT par utilisateur et par an, minimum 10, bouton « Prendre rendez-vous » vers Google Agenda ou un formulaire).
-Pages d'atterrissage par source : `/gdiy`, `/martingale`, `/linkedin`… (même page, accroche et code adaptés, UTM préremplis).
+Pages d'atterrissage par source : `/gdiy`, `/martingale`, `/instagram`, `/tiktok`… (même page, accroche et code adaptés, UTM préremplis).
 
 ## 5. Identité visuelle
 
@@ -57,13 +63,13 @@ Reprendre exactement les jetons de `identite-visuelle.md` : bleu électrique #2F
 ### Parcours
 1. Saisie de l'e-mail + case de consentement non cochée : « J'accepte de recevoir les e-mails de Daily Edge (lancement, principe de la semaine). Désinscription en un clic. » + lien vers la politique de confidentialité.
 2. Envoi → e-mail de confirmation (double opt-in) via Scaleway TEM.
-3. Clic de confirmation → page « Ta place est réservée » : rang, lien de parrainage personnel, boutons de partage (LinkedIn, WhatsApp, copie du lien), premier principe offert.
+3. Clic de confirmation → page « Ta place est réservée » : rang, lien de parrainage personnel, boutons de partage (WhatsApp, Instagram, copie du lien), premier principe offert.
 4. Contact créé dans Brevo uniquement après confirmation.
 
 ### Parrainage
 - Chaque inscrit reçoit un code (`?ref=XXXXXX`).
 - Un filleul **confirmé** fait gagner 10 places à son parrain ; affichage du rang mis à jour.
-- Les 100 premiers rangs reçoivent l'accès à la bêta en priorité, puis l'offre Fondateurs 48 heures avant tout le monde.
+- Tous les inscrits confirmés ont accès à l'offre Fondateurs (249 € à vie, 500 places, du 4 au 31 janvier). Les 100 premiers rangs reçoivent l'accès à la bêta en priorité, puis l'offre Fondateurs 48 heures avant les autres inscrits.
 
 ### Données (Supabase)
 Table `waitlist_entries` : `id`, `email` (unique, en minuscules), `status` (`pending` / `confirmed` / `unsubscribed`), `referral_code` (unique), `referred_by` (code du parrain), `confirmed_referrals` (entier), `rank` (calculé), `utm_source`, `utm_medium`, `utm_campaign`, `landing_path`, `consent_marketing` (booléen), `consent_at`, `confirmed_at`, `created_at`, `locale`.
@@ -71,38 +77,35 @@ RLS : aucune lecture ni écriture directe depuis le navigateur ; tout passe par 
 
 ## 7. Mode `launch` : le diagnostic
 
-Mis à jour le 23 novembre 2026 (lot S3a) : 7 questions, confirmation du consentement marketing, un e-mail de résultat par adresse et par 24 h.
+### Les 6 questions
+Une question par écran, barre de progression, retour possible, réponses enregistrées localement jusqu'à l'envoi.
 
-### Les 7 questions
-Une question par écran, barre de progression, retour possible, réponses enregistrées localement jusqu'à l'envoi (jamais l'e-mail).
-
-| # | Question | Réponses (valeurs de l'app) |
+| # | Question | Réponses |
 |---|---|---|
-| 1 | Quel est ton objectif principal pour les 3 prochains mois ? | Les 7 domaines de l'onboarding (`domain`) : repris comme premier domaine prioritaire |
-| 2 | Ta situation | Les 5 situations de l'onboarding (`situation`) |
+| 1 | Quel domaine veux-tu faire progresser en priorité ces 3 prochains mois ? | Les 7 domaines de l'app (mêmes valeurs) → premier domaine prioritaire |
+| 2 | Quelle est ta situation aujourd'hui ? | Les 5 situations de l'app (mêmes valeurs) |
 | 3 | Qu'est-ce qui te bloque le plus aujourd'hui ? | Motivation · Organisation · Constance · Peur de passer à l'action |
-| 4 | Combien de temps peux-tu y consacrer par jour ? | 5 min · 15 min · 30 min (`daily_minutes`) |
-| 5 | Quel est ton meilleur moment de la journée ? | Matin · Midi · Soir (`chronotype`) |
-| 6 | Quels auteurs as-tu déjà lus ? | Facultative (bouton « Passer ») ; choix multiple : Hill, Kiyosaki, Clear, Covey, Robbins, Carnegie, aucun. Sert à personnaliser la newsletter |
+| 4 | Combien de temps peux-tu y consacrer par jour ? | Valeurs `daily_minutes` de l'app |
+| 5 | Quel est ton meilleur moment de la journée ? | Valeurs `chronotype` de l'app |
+| 6 | Quels auteurs as-tu déjà lus ? (facultatif, « Passer » visible) | Choix multiple : Hill, Kiyosaki, Clear, Covey, Robbins, Carnegie, aucun |
 | 7 | Ton e-mail, pour recevoir ton plan | E-mail + consentement marketing séparé et facultatif |
 
-Les valeurs des questions 1, 2, 4 et 5 sont **strictement identiques** à celles de l'onboarding de l'app (module partagé `supabase/functions/_shared/diagnostic/values.ts`). Préremplissage des freins de l'app : Motivation → `motivation`, Organisation → `organisation`, Peur → `fear` ; « Constance » n'a pas d'équivalent (aucun préremplissage).
+Les valeurs des questions 1, 2, 4 et 5 sont **strictement identiques** à celles de l'onboarding de l'app. Pour la question 3, Motivation → `motivation`, Organisation → `organisation`, Peur → `fear` sont reprises comme freins ; « Constance » ne préremplit rien. La question 6 sert à la personnalisation des e-mails, pas à l'app.
 
 ### Le résultat
-- **Profil** selon la question 3 : Motivation → « Le rêveur en attente » ; Organisation → « Le bâtisseur dispersé » ; Constance → « Le sprinteur » ; Peur → « Le stratège prudent ». Deux phrases par profil (libellés à valider).
-- **Programme recommandé** : même règle d'attribution que l'écran « Ton programme » de l'onboarding (premier domaine « Argent & patrimoine » → PR4, sinon la situation), partagée dans `supabase/functions/_shared/onboarding/program.ts`.
-- **Premier principe et exercice court** : principe et exercice minimal du jour 1 du programme, tirés du catalogue publié, affichés avec leur durée réelle (2 min pour PR1 et PR2, 5 min pour PR3 et PR4).
-- Le résultat s'affiche à l'écran. L'e-mail de résultat (Scaleway TEM, HTML et texte) part **au plus une fois par adresse et par 24 h** (l'adresse n'est pas vérifiée) ; le message affiché est le même dans tous les cas : « Ton plan part par e-mail (un envoi par adresse et par jour) ». Les boutons App Store et Google Play n'apparaissent que si leurs liens sont renseignés.
+- **Profil** selon la question 3 (libellés à valider) : Motivation → « Le rêveur en attente » ; Organisation → « Le bâtisseur dispersé » ; Constance → « Le sprinteur » ; Peur → « Le stratège prudent ». Deux phrases par profil.
+- **Programme recommandé** : même règle d'attribution que l'écran « Ton programme » de l'onboarding (`assignPersona`, à partir du domaine et de la situation), déplacée dans `supabase/functions/_shared/` et partagée, jamais réécrite.
+- **Premier principe et premier exercice de 2 minutes** du programme, tirés du catalogue publié.
+- Bouton « Recevoir mon plan et télécharger l'app » → e-mail de résultat via Scaleway TEM avec les liens de téléchargement (réglages vides tant que les apps ne sont pas publiées : boutons masqués).
+- Si le consentement marketing est coché, le même e-mail contient un bouton « Confirmer mon inscription aux e-mails Daily Edge ». L'adresse n'étant pas vérifiée, rien ne part vers Brevo avant ce clic (`marketing_confirmed_at`).
+- Un seul e-mail de résultat par adresse et par 24 h.
 
-### Consentement marketing
-L'adresse n'étant pas vérifiée, le consentement marketing doit être confirmé : quand la case est cochée, l'e-mail de résultat contient un bouton de confirmation (lien valable 48 heures, à usage unique). Le clic renseigne `marketing_confirmed_at` ; c'est seulement à ce moment que le contact part vers Brevo (§ 14). Sans ce clic, la personne ne reçoit que l'e-mail de résultat.
-
-### Le préremplissage dans l'app (lot S3b, après le lot 10)
+### Le préremplissage dans l'app
 On ne crée **pas** de compte depuis le site (les consentements de l'app restent recueillis dans l'app). Les réponses sont stockées avec l'e-mail ; quand un utilisateur se connecte dans l'app avec la même adresse, l'onboarding lui propose : « On a retrouvé ton diagnostic. Reprendre avec ces réponses ? » (Oui / Recommencer). Les réponses non réclamées sont supprimées au bout de 90 jours.
 
 ### Données (Supabase)
-Table `web_diagnostics` : `id`, `email`, `answers` (JSON validé par un schéma zod partagé avec l'app), `profile`, `recommended_program_id`, `consent_marketing`, `marketing_confirmed_at`, `utm_*`, `landing_path`, `referral_code`, `claimed_by_user_id` (nul tant que non réclamé), `result_email_sent_at`, `locale`, `created_at`, `updated_at`, `expires_at`. Un seul diagnostic non réclamé par adresse : un nouvel envoi le remplace (un consentement déjà confirmé est conservé). Jetons de confirmation dans `web_diagnostic_tokens` (hachés).
-Edge Functions `diagnostic-submit` (valide, calcule profil et programme côté serveur, enregistre, envoie l'e-mail de résultat, renvoie le résultat à afficher) et `diagnostic-confirm-marketing` (confirme le consentement avec le jeton du lien).
+Table `web_diagnostics` : `id`, `email`, `answers` (JSON validé par un schéma zod partagé avec l'app), `profile`, `recommended_program_id`, `consent_marketing`, `marketing_confirmed_at`, `utm_*`, `landing_path`, `referral_code`, `claimed_by_user_id` (nul tant que non réclamé), `created_at`, `expires_at`.
+Edge Function `diagnostic-submit` : valide, calcule profil et programme côté serveur, enregistre, envoie l'e-mail de résultat, renvoie le résultat à afficher.
 
 ## 8. Événements PostHog
 
@@ -145,8 +148,7 @@ Les valeurs exactes sont fournies par chaque service au moment de la vérificati
 | S0 | Dossier `site/`, Astro, jetons de l'identité visuelle, polices, composants (bouton, carte, champ) | La page vide s'affiche en clair et en sombre avec le logo |
 | S1 | Toutes les sections de la page (mode `waitlist`) et la page `/equipes`, textes en dur | Relecture visuelle validée par Steeven |
 | S2 | Liste d'attente : table, Edge Functions, double opt-in Scaleway, parrainage, page « Ta place est réservée » | Une inscription de test reçoit l'e-mail, se confirme, obtient un rang ; un filleul confirmé fait gagner 10 places |
-| S3a | Diagnostic, serveur et site : table, schéma et règle d'attribution partagés, Edge Functions, écrans, e-mail de résultat, confirmation du consentement marketing | Un diagnostic de test produit le bon programme ; la confirmation du consentement envoie le contact à Brevo |
-| S3b | Préremplissage dans l'app (après le lot 10) ; suppression de la copie de la règle d'attribution dans l'app | La même adresse dans l'app retrouve les réponses |
+| S3a / S3b | S3a : diagnostic côté serveur et site (table, schéma partagé, règle d'attribution partagée, Edge Function, écrans, e-mail, confirmation du consentement). S3b, après le lot 10 : préremplissage dans l'app | Un diagnostic de test produit le bon programme ; la même adresse dans l'app retrouve les réponses |
 | S4 | PostHog, bandeau de consentement, événements, anti-abus | Tous les événements du § 8 remontent ; aucun cookie avant consentement |
 | S5 | Mise en ligne : hébergement, DNS, HTTPS, pages légales, référencement | dailyedge.fr répond en HTTPS, Lighthouse ≥ 90 |
 
@@ -159,14 +161,14 @@ Dossier Make « Daily Edge » (organisation TRASENEL), deux scénarios créés e
 | Scénario | Webhook Make | Déclencheur Supabase à créer | Liste Brevo |
 |---|---|---|---|
 | « Daily Edge – Liste d'attente confirmée → Brevo » | « Daily Edge – Liste d'attente confirmée (Supabase) » | Trigger `pg_net` sur `waitlist_entries`, événement **UPDATE** | « Daily Edge – Liste d'attente » (id 4) |
-| « Daily Edge – Diagnostic web → Brevo » | « Daily Edge – Diagnostic web (Supabase) » | Trigger `pg_net` sur `web_diagnostics`, événement **UPDATE** quand `marketing_confirmed_at` passe de vide à renseignée | « Daily Edge – Diagnostic web » (id 5) |
+| « Daily Edge – Diagnostic web → Brevo » | « Daily Edge – Diagnostic web (Supabase) » | Trigger `pg_net` sur `web_diagnostics`, événement **UPDATE** (confirmation du consentement) | « Daily Edge – Diagnostic web » (id 5) |
 
 Contrat d'interface :
 - Format : celui des webhooks de base de Supabase (`type`, `table`, `record`, `old_record`), en POST JSON.
 - Envoi depuis un trigger Postgres avec `pg_net` ; URL et secret lus dans Supabase Vault (`make_hook_waitlist`, `make_hook_diagnostic`, `make_webhook_secret`), jamais dans une migration ni dans le code.
 - Chaque appel porte l'en-tête `x-webhook-secret`. Sa valeur est visible dans le filtre du module Brevo de chaque scénario ; Steeven la copie lui-même dans Vault.
-- Champs lus dans `record` : `email`, `status`, `referral_code`, `rank`, `utm_source`, `utm_medium`, `utm_campaign` (liste d'attente) ; `email`, `consent_marketing`, `marketing_confirmed_at`, `profile`, `recommended_program_id`, `answers.authors`, `utm_*` (diagnostic). Les noms de colonnes du § 6 et du § 7 doivent donc être respectés à l'identique.
-- Le scénario liste d'attente n'agit que si `record.status` vaut `confirmed` et `old_record.status` ne le valait pas ; le scénario diagnostic n'agit que si `consent_marketing` est vrai, `record.marketing_confirmed_at` présent et `old_record.marketing_confirmed_at` absent.
+- Champs lus dans `record` : `email`, `status`, `referral_code`, `rank`, `utm_source`, `utm_medium`, `utm_campaign` (liste d'attente) ; `email`, `consent_marketing`, `marketing_confirmed_at`, `profile`, `recommended_program_id`, `utm_*` (diagnostic). Les noms de colonnes du § 6 et du § 7 doivent donc être respectés à l'identique.
+- Le scénario liste d'attente n'agit que si `record.status` vaut `confirmed` et `old_record.status` ne le valait pas ; le scénario diagnostic n'agit que si `consent_marketing` est vrai, `record.marketing_confirmed_at` renseigné et `old_record.marketing_confirmed_at` vide.
 - Attributs Brevo créés : `SOURCE`, `UTM_SOURCE`, `UTM_MEDIUM`, `UTM_CAMPAIGN`, `REFERRAL_CODE`, `RANK`, `PROFIL`, `PROGRAMME`.
 
 Les URL des webhooks sont visibles dans Make (rubrique Webhooks). Activer les scénarios une fois le lot S2 (puis S3) testé.
