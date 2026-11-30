@@ -73,6 +73,7 @@ import {
   useHabitLogs,
   useLastAchievedGoal,
   useIsPremium,
+  useSubscription,
   usePlan,
   useProfile,
   usePrograms,
@@ -136,6 +137,7 @@ export default function Today() {
   const logs = useHabitLogs(userId, addDays(today, -31));
   const checkin = useCheckin(userId, today);
   const premium = useIsPremium(userId);
+  const subscription = useSubscription(userId).data;
   const guideState = useGuideState(userId);
   const doneDays = useDoneDays(userId);
   const achievedGoal = useLastAchievedGoal(userId);
@@ -495,6 +497,18 @@ export default function Today() {
 
         <OfflineBanner />
         {supportEpisode ? <SupportCard onSeen={() => void supportSeen()} /> : null}
+        {subscription?.habit_choice_pending ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${t('habitChoice.cardTitle')}. ${t('habitChoice.cardBody')}`}
+            onPress={() => router.push('/habit-choice')}
+          >
+            <Card>
+              <AppText variant="bodyStrong">{t('habitChoice.cardTitle')}</AppText>
+              <AppText tone="body">{t('habitChoice.cardBody')}</AppText>
+            </Card>
+          </Pressable>
+        ) : null}
         <JourneyBar journey={journey} onStep={scrollToSection} />
 
         {error ? <AppText tone="danger">{error}</AppText> : null}

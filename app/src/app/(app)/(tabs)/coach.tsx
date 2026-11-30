@@ -1,4 +1,4 @@
-// Coach tab, visible to everyone. Free or without AI consent: a presentation (prototype premium
+// Coach tab, visible to everyone. Without Premium or AI consent: a presentation (plans
 // switch when allowed, or a link to the consents). Otherwise: conversations, new conversation,
 // deletion of a conversation or of the whole history.
 import { useQueryClient } from '@tanstack/react-query';
@@ -10,7 +10,7 @@ import { SplashView } from '@/components/SplashView';
 import { AppText, Button, Card, Screen } from '@/components/ui';
 import { coachKeys, useCoachThreads } from '@/features/coach/api';
 import { useUserId } from '@/lib/auth/AuthProvider';
-import { premiumKey, useAppFlags, useIsPremium, useProfile } from '@/lib/queries';
+import { useIsPremium, useProfile } from '@/lib/queries';
 import { supabase } from '@/lib/supabase';
 import { spacing, useTheme } from '@/theme';
 
@@ -23,7 +23,6 @@ export default function Coach() {
   const queryClient = useQueryClient();
   const profile = useProfile(userId).data;
   const premium = useIsPremium(userId);
-  const flags = useAppFlags().data;
   const eligible = premium.data === true && profile?.consent_ai === true;
   const threads = useCoachThreads(userId);
 
@@ -54,10 +53,6 @@ export default function Coach() {
     ]);
 
   if (!eligible) {
-    const becomePremium = async () => {
-      await supabase.rpc('dev_set_plan', { p_plan: 'premium' });
-      await queryClient.invalidateQueries({ queryKey: premiumKey(userId) });
-    };
     return (
       <Screen scroll>
         <View style={styles.top}>
@@ -77,11 +72,10 @@ export default function Coach() {
           </AppText>
         </Card>
         {premium.data !== true ? (
-          flags?.allow_plan_toggle ? (
-            <Button label={t('coach.becomePremium')} onPress={() => void becomePremium()} />
-          ) : (
+          <>
             <AppText tone="secondary">{t('coach.premiumOnly')}</AppText>
-          )
+            <Button label={t('coach.becomePremium')} onPress={() => router.push('/plans')} />
+          </>
         ) : (
           <>
             <AppText tone="secondary">{t('coach.needsConsent')}</AppText>

@@ -10,7 +10,15 @@ import { AppText, Button, Card, TextField, useScreenScroll } from '@/components/
 import { isOnline } from '@/features/offline/sync';
 import { noteErrorKey } from '@/features/notes/errors';
 import { useUserId } from '@/lib/auth/AuthProvider';
-import { deleteNote, notesKey, saveNote, useNotes, type NoteEntity } from '@/lib/queries';
+import { PremiumNotice } from '@/features/subscription/PremiumNotice';
+import {
+  deleteNote,
+  notesKey,
+  saveNote,
+  useIsPremium,
+  useNotes,
+  type NoteEntity,
+} from '@/lib/queries';
 import { spacing } from '@/theme';
 
 export const NOTE_MAX_LENGTH = 2000;
@@ -26,6 +34,7 @@ export function NoteCard({ entityType, entityId }: { entityType: NoteEntity; ent
   const userId = useUserId();
   const queryClient = useQueryClient();
   const notes = useNotes(userId);
+  const premium = useIsPremium(userId);
   const note = (notes.data ?? []).find(
     (n) => n.entity_type === entityType && n.entity_id === entityId,
   );
@@ -35,6 +44,16 @@ export function NoteCard({ entityType, entityId }: { entityType: NoteEntity; ent
   const screen = useScreenScroll();
   const focused = useRef(false);
   if (notes.isPending) return null;
+  // Habit notebook: written with Premium, existing notes stay readable
+  if (entityType === 'habit' && premium.data === false) {
+    return (
+      <Card>
+        <AppText variant="bodyStrong">{t('notes.title')}</AppText>
+        {note ? <AppText tone="body">{note.body}</AppText> : null}
+        <PremiumNotice feature="habitNotes" />
+      </Card>
+    );
+  }
   // The notebook sits at the bottom of the sheets: keep the field in view while typing
   const keepInView = (animated: boolean) => {
     if (focused.current) screen?.scrollToEnd(animated);

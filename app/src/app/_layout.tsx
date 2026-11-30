@@ -12,7 +12,7 @@ import { PERSIST_MAX_AGE, queryPersister, shouldPersistQuery } from '@/features/
 import { setAnalyticsConsent } from '@/lib/analytics';
 import { AuthProvider, useAuth } from '@/lib/auth/AuthProvider';
 import { initMonitoring } from '@/lib/monitoring';
-import { queryClient, useProfile } from '@/lib/queries';
+import { queryClient, useProfile, useSubscription } from '@/lib/queries';
 import { fontAssets, ThemeProvider, useTheme } from '@/theme';
 
 initMonitoring();
@@ -22,22 +22,30 @@ void SplashScreen.preventAutoHideAsync();
 export const unstable_settings = { anchor: 'index' };
 
 // Routing: signed out -> (public); deletion requested -> (deletion);
-// signed in, not onboarded -> (onboarding); else -> (app)
+// signed in, not onboarded -> (onboarding); trial over without a subscription -> (blocked);
+// else -> (app)
 function RootNavigator() {
   const { scheme, colors } = useTheme();
   const { session, initializing } = useAuth();
   const profile = useProfile(session?.user.id);
+  const onboardedNow = Boolean(profile.data?.onboarded_at) && !profile.data?.deletion_requested_at;
+  // Offline or unknown: never blocked (the server refuses writes anyway)
+  const subscription = useSubscription(session?.user.id ?? '', session !== null && onboardedNow);
   // Audience measurement follows the profile consent (off when signed out)
   const analyticsOn = session !== null && profile.data?.consent_analytics === true;
   useEffect(() => setAnalyticsConsent(analyticsOn), [analyticsOn]);
 
-  const loading = initializing || (session !== null && profile.isPending);
+  const loading =
+    initializing ||
+    (session !== null && profile.isPending) ||
+    (session !== null && onboardedNow && subscription.isPending && !subscription.isError);
   if (loading) return <SplashView />;
   if (session && profile.isError) return <SplashView onRetry={() => void profile.refetch()} />;
 
   const signedIn = session !== null;
   const deleting = Boolean(profile.data?.deletion_requested_at);
   const onboarded = Boolean(profile.data?.onboarded_at);
+  const blocked = onboarded && subscription.data?.entitlement === 'none';
 
   return (
     <>
@@ -58,7 +66,10 @@ function RootNavigator() {
         <Stack.Protected guard={signedIn && !deleting && !onboarded}>
           <Stack.Screen name="(onboarding)" />
         </Stack.Protected>
-        <Stack.Protected guard={signedIn && !deleting && onboarded}>
+        <Stack.Protected guard={signedIn && !deleting && blocked}>
+          <Stack.Screen name="(blocked)" />
+        </Stack.Protected>
+        <Stack.Protected guard={signedIn && !deleting && onboarded && !blocked}>
           <Stack.Screen name="(app)" />
         </Stack.Protected>
       </Stack>

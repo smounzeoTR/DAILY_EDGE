@@ -9,6 +9,7 @@ import { SplashView } from '@/components/SplashView';
 import { AppText, Card, Chip, Screen, TextField } from '@/components/ui';
 import { FavoriteButton, useFavoriteSet } from '@/features/library/favorites';
 import { NotesList } from '@/features/notes/NotesList';
+import { PremiumNotice } from '@/features/subscription/PremiumNotice';
 import {
   emptyFilters,
   filterExercises,
@@ -18,7 +19,8 @@ import {
 } from '@/features/library/search';
 import { resolveLanguage } from '@/i18n/language';
 import { localized } from '@/i18n/localize';
-import { useLibrary } from '@/lib/queries';
+import { useUserId } from '@/lib/auth/AuthProvider';
+import { useIsPremium, useLibrary, usePremiumContentCounts } from '@/lib/queries';
 import { radius, spacing, useTheme } from '@/theme';
 
 const DOMAINS = [
@@ -38,6 +40,9 @@ export default function Library() {
   const { colors } = useTheme();
   const library = useLibrary();
   const [tab, setTab] = useState<'exercises' | 'principles' | 'notes'>('exercises');
+  const isPremium = useIsPremium(useUserId()).data === true;
+  const counts = usePremiumContentCounts().data;
+  const premiumCount = isPremium || !counts ? 0 : counts.exercises + counts.principles;
   const [filters, setFilters] = useState<LibraryFilters>(emptyFilters);
   const [showFilters, setShowFilters] = useState(false);
   const favoriteExercises = useFavoriteSet('exercise');
@@ -95,6 +100,8 @@ export default function Library() {
       </View>
 
       {tab === 'notes' ? <NotesList /> : null}
+      {/* Standard: contents added after the launch are Premium (shown, never silently hidden) */}
+      {tab !== 'notes' && premiumCount > 0 ? <PremiumNotice feature="content" /> : null}
       {tab === 'notes' ? null : (
         <>
           <TextField

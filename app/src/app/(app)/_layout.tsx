@@ -30,6 +30,9 @@ export default function AppLayout() {
       <Stack.Screen name="settings/program" />
       <Stack.Screen name="settings/how-it-works" />
       <Stack.Screen name="settings/feedback" />
+      <Stack.Screen name="plans" />
+      <Stack.Screen name="premium" />
+      <Stack.Screen name="habit-choice" />
       <Stack.Screen name="admin" />
       <Stack.Screen name="coach/[id]" />
       <Stack.Screen name="checkin" options={{ presentation: 'modal' }} />

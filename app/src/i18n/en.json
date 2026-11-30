@@ -303,7 +303,8 @@
     "noReflections": "Your evening reflections will appear here.",
     "more": "See more",
     "reviews": "Your weekly reviews",
-    "reviewOf": "Week of {{date}}"
+    "reviewOf": "Week of {{date}}",
+    "chart7": "Exercises over the last 7 days"
   },
   "library": {
     "title": "Library",
@@ -347,7 +348,8 @@
       "dailyLimit": "You already added 3 exercises today: that's plenty!",
       "invalid": "This exercise is no longer available."
     },
-    "notes": "My notes"
+    "notes": "My notes",
+    "premiumCount": "{{count}} Premium contents add to this library."
   },
   "review": {
     "title": "Weekly review",
@@ -577,6 +579,11 @@
       "notFound": "This item no longer exists: your note could not be saved.",
       "premium": "The habit notebook is written with Premium. Notes you already wrote stay readable.",
       "subscription": "Choose a plan to keep writing in your notebook. Your notes stay readable."
+    },
+    "kindLabel": {
+      "principle": "Principle",
+      "exercise": "Exercise",
+      "habit": "Habit"
     }
   },
   "guide": {
@@ -832,7 +839,8 @@
     "title": "Legal information",
     "terms": "Terms of use",
     "privacy": "Privacy policy",
-    "notice": "Legal notice"
+    "notice": "Legal notice",
+    "sales": "Terms of sale"
   },
   "feedback": {
     "open": "Give feedback",
@@ -849,5 +857,142 @@
     "written": "Written by AI",
     "coachIsAi": "Coach Edge is an AI",
     "coachMayErr": "Its answers may contain mistakes: check any important information."
+  },
+  "subscription": {
+    "title": "Choose your plan",
+    "intro": "The same daily ritual in both plans. Premium adds personalization and the coach.",
+    "blockedTitle": "Your trial has ended",
+    "blockedBody": "Choose a plan to keep your ritual going. Your data is kept: nothing is deleted.",
+    "annual": "Annual",
+    "monthly": "Monthly",
+    "perYear": "{{price}} per year",
+    "perMonth": "{{price}} per month",
+    "saving": "−{{percent}}% vs monthly",
+    "cta": "Continue with {{plan}} ({{period}})",
+    "standard": {
+      "name": "Standard",
+      "features": {
+        "ritual": "The full daily ritual: principle, exercise, check-in, reminders, plan adjusted every evening",
+        "guide": "The daily guide",
+        "habits3": "3 habits",
+        "program": "Your 28-day program, then the catalogue",
+        "library": "The launch library",
+        "progress7": "Your streak and your last 7 days",
+        "review": "A weekly review in numbers",
+        "notes": "Your notebook"
+      }
+    },
+    "premium": {
+      "name": "Premium",
+      "features": {
+        "allStandard": "Everything in Standard",
+        "habits6": "6 habits and the habit notebook",
+        "programs": "The 4 programs, switch any time",
+        "newContent": "All new contents",
+        "progressFull": "Your full progress",
+        "reviewAi": "A review written by AI, with suggestions",
+        "aiPlan": "Instructions and exercises chosen for your goal",
+        "coach": "Coach Edge"
+      }
+    },
+    "launch": {
+      "title": "January 1%",
+      "body": "Annual Premium at {{intro}} for the first year instead of {{price}}, then {{price}} per year."
+    },
+    "founders": {
+      "title": "Founders offer",
+      "body": "Lifetime Premium for {{price}}, paid once.",
+      "remaining_one": "{{count}} place left out of {{places}}.",
+      "remaining_other": "{{count}} places left out of {{places}}.",
+      "cancelRunning": "You have a running subscription: the lifetime purchase does not stop it. Cancel it in your store settings so you don't pay twice.",
+      "cta": "Become a Founder"
+    },
+    "restore": "Restore purchases",
+    "restored": "Your purchases are restored.",
+    "restoreUnavailable": "Restoring purchases comes with store payments.",
+    "storeUnavailable": "Store payments are not open yet.",
+    "thanks": "Thank you! Your plan is active.",
+    "legal": "The subscription renews automatically at the end of each period unless canceled at least 24 hours before. You can manage and cancel it any time in your store settings.",
+    "demoNote": "Demonstration prices and purchases: no real payment.",
+    "mine": "My subscription",
+    "change": "Change plan",
+    "manage": "Manage subscription",
+    "status": {
+      "trial": "Premium trial until {{date}}",
+      "beta": "Premium offered to beta testers until {{date}}",
+      "lifetime": "Lifetime Premium (Founder)",
+      "admin": "Premium offered until {{date}}",
+      "adminNoEnd": "Premium offered",
+      "paid": "{{plan}} {{period}}, renews on {{date}}",
+      "paidCanceled": "{{plan}} {{period}}, canceled: active until {{date}}",
+      "none": "No active plan"
+    },
+    "demoTitle": "Demonstration (local)",
+    "demoHint": "Only shown when the server setting allow_plan_toggle is on.",
+    "demoEndTrial": "End the trial now"
+  },
+  "premium": {
+    "badge": "Premium",
+    "learnMore": "Discover Premium",
+    "seePlans": "See the plans",
+    "alsoTitle": "Premium also brings",
+    "nothingLost": "Your data stays yours: nothing is deleted when you change plans.",
+    "features": {
+      "habits": {
+        "title": "Up to 6 habits",
+        "short": "Up to 6 habits instead of 3.",
+        "body": "With Standard, 3 habits stay active at the same time: already plenty to last. Premium allows 6, and keeps the ones you paused ready to resume."
+      },
+      "programs": {
+        "title": "The 4 programs",
+        "short": "The 4 28-day programs, switch any time.",
+        "body": "With Standard, you follow the program chosen at sign-up, then the catalogue. Premium opens the 4 programs and free switching."
+      },
+      "habitNotes": {
+        "title": "The habit notebook",
+        "short": "A notebook for each habit.",
+        "body": "Write what works, what blocks you, your ideas for each habit. Notes you already wrote stay readable with Standard."
+      },
+      "progress": {
+        "title": "Your full progress",
+        "short": "30 days, habit rates, goal trajectory, energy and reflections.",
+        "body": "Standard shows your streak, your last 7 days and where you stand on your goal. Premium adds 30 days, each habit's rate, the goal trajectory, your energy and your reflections."
+      },
+      "review": {
+        "title": "A review with suggestions",
+        "short": "A review written by AI, with adjustments to accept or not.",
+        "body": "Standard gives you your week in numbers. Premium writes it for you and suggests adjustments you accept or decline."
+      },
+      "coach": {
+        "title": "Coach Edge",
+        "short": "Coach Edge, your conversational coach.",
+        "body": "A coach who knows your program and your goal, and can adapt your day with your agreement."
+      },
+      "content": {
+        "title": "All new contents",
+        "short": "All contents added after the launch.",
+        "body": "New principles, exercises, habits and programs come with Premium. Standard keeps the launch library."
+      }
+    }
+  },
+  "habitChoice": {
+    "title_one": "Choose your habit",
+    "title_other": "Choose your {{count}} habits",
+    "body_one": "With Standard, {{count}} habit stays active. The others are paused, not deleted.",
+    "body_other": "With Standard, {{count}} habits stay active. The others are paused, not deleted.",
+    "limit_one": "{{count}} habit at most.",
+    "limit_other": "{{count}} habits at most.",
+    "save_one": "Keep this habit",
+    "save_other": "Keep these {{count}} habits",
+    "note": "Paused habits come back with Premium, or when you remove one.",
+    "cardTitle": "Choose the habits to keep",
+    "cardBody": "Your plan includes 3 habits: some are paused until you choose."
+  },
+  "blocked": {
+    "notes": "My notebook",
+    "account": "My account",
+    "notesTitle": "My notebook",
+    "notesIntro": "Your notes stay readable. To write new ones, choose a plan.",
+    "accountTitle": "My account"
   }
 }

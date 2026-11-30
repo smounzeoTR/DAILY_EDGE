@@ -1,4 +1,6 @@
 // Progress: streak and record, completion rates, habits, goal, energy (with consent), reflections.
+// Standard: streak, last 7 days and goal value; Premium: 30 days, habit rates, goal trajectory,
+// energy and reflections (lot 11).
 // Computed in the app from raw data with pure functions (features/progress).
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { router, useFocusEffect } from 'expo-router';
@@ -22,6 +24,7 @@ import { formatDate } from '@/features/review/texts';
 import { localToday } from '@/features/today/day';
 import { resolveLanguage } from '@/i18n/language';
 import { habitText } from '@/i18n/localize';
+import { PremiumNotice } from '@/features/subscription/PremiumNotice';
 import { useUserId } from '@/lib/auth/AuthProvider';
 import {
   fetchReflections,
@@ -34,6 +37,7 @@ import {
   useProfile,
   useReviews,
   useUserHabits,
+  useSubscription,
 } from '@/lib/queries';
 import { supabase } from '@/lib/supabase';
 import { radius, spacing, useTheme } from '@/theme';
@@ -67,6 +71,9 @@ export default function Progress() {
   const goal = useActiveGoal(userId);
   const energy = useCheckinsSince(userId, addDays(today, -13));
   const reflections = useReflections(userId);
+  const subscription = useSubscription(userId).data;
+  // Unknown (loading, offline): full view; the data is the user's anyway
+  const full = subscription ? subscription.entitlement === 'premium' : true;
   const reviews = useReviews(userId);
   const reflectionItems = reflections.data?.pages.flat() ?? [];
   const [goalInput, setGoalInput] = useState<string | null>(null);
@@ -185,22 +192,28 @@ export default function Progress() {
               {t('progress.last7')}
             </AppText>
           </View>
-          <View style={styles.rate}>
-            <AppText variant="title">{pct(rate30)}</AppText>
-            <AppText variant="caption" tone="secondary">
-              {t('progress.last30')}
-            </AppText>
-          </View>
+          {full ? (
+            <View style={styles.rate}>
+              <AppText variant="title">{pct(rate30)}</AppText>
+              <AppText variant="caption" tone="secondary">
+                {t('progress.last30')}
+              </AppText>
+            </View>
+          ) : null}
         </View>
-        <DayBars days={dayStates(dayPlans, today, 30)} label={t('progress.chart30')} />
-        {rate30 === null ? (
+        {full ? (
+          <DayBars days={dayStates(dayPlans, today, 30)} label={t('progress.chart30')} />
+        ) : (
+          <DayBars days={dayStates(dayPlans, today, 7)} label={t('progress.chart7')} />
+        )}
+        {(full ? rate30 : rate7) === null ? (
           <AppText variant="caption" tone="secondary">
             {t('progress.noData')}
           </AppText>
         ) : null}
       </Card>
 
-      {rates.length > 0 ? (
+      {full && rates.length > 0 ? (
         <Card>
           <AppText variant="bodyStrong">{t('progress.habits')}</AppText>
           {rates.map((r) => {
@@ -255,10 +268,11 @@ export default function Progress() {
               </AppText>
               <GoalBar
                 ratio={progress.ratio}
-                expectedRatio={progress.expectedRatio}
+                // The trajectory (where the goal should be by now) is Premium
+                expectedRatio={full ? progress.expectedRatio : null}
                 label={t('progress.goalA11y', { percent: Math.round(progress.ratio * 100) })}
               />
-              {progress.expected !== null ? (
+              {full && progress.expected !== null ? (
                 <AppText variant="caption" tone="secondary">
                   {t('progress.goalExpected', {
                     expected: Math.round(progress.expected * 10) / 10,
@@ -293,7 +307,7 @@ export default function Progress() {
         </Card>
       ) : null}
 
-      {profile.consent_checkin ? (
+      {full && profile.consent_checkin ? (
         <Card>
           <AppText variant="bodyStrong">{t('progress.energy')}</AppText>
           <EnergyLine values={energyValues} label={t('progress.energyA11y')} />
@@ -314,57 +328,61 @@ export default function Progress() {
         </Card>
       ) : null}
 
-      <Card>
-        <AppText variant="bodyStrong">{t('progress.reflections')}</AppText>
-        {reflectionItems.length === 0 && !reflections.isPending ? (
-          <AppText variant="caption" tone="secondary">
-            {t('progress.noReflections')}
-          </AppText>
-        ) : null}
-        {reflectionItems.map((r) => (
-          <View key={r.date} style={[styles.reflection, { borderColor: colors.border }]}>
-            <AppText variant="caption" tone="link">
-              {new Date(`${r.date}T12:00:00Z`).toLocaleDateString(i18n.language, {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long',
-              })}
+      {full ? (
+        <Card>
+          <AppText variant="bodyStrong">{t('progress.reflections')}</AppText>
+          {reflectionItems.length === 0 && !reflections.isPending ? (
+            <AppText variant="caption" tone="secondary">
+              {t('progress.noReflections')}
             </AppText>
-            {r.reflection ? <AppText tone="body">{r.reflection}</AppText> : null}
-            {r.reflection ? (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('coach.shareReflection')}
-                accessibilityHint={t('coach.shareHint')}
-                hitSlop={8}
-                onPress={() =>
-                  router.push({
-                    pathname: '/coach/[id]',
-                    params: { id: 'new', prefill: r.reflection ?? '' },
-                  })
-                }
-              >
-                <AppText variant="caption" tone="link">
-                  {t('coach.share')}
-                </AppText>
-              </Pressable>
-            ) : null}
-            {r.note ? (
-              <AppText variant="caption" tone="secondary">
-                {r.note}
+          ) : null}
+          {reflectionItems.map((r) => (
+            <View key={r.date} style={[styles.reflection, { borderColor: colors.border }]}>
+              <AppText variant="caption" tone="link">
+                {new Date(`${r.date}T12:00:00Z`).toLocaleDateString(i18n.language, {
+                  weekday: 'long',
+                  day: 'numeric',
+                  month: 'long',
+                })}
               </AppText>
-            ) : null}
-          </View>
-        ))}
-        {reflections.hasNextPage ? (
-          <Button
-            label={t('progress.more')}
-            variant="ghost"
-            onPress={() => void reflections.fetchNextPage()}
-            loading={reflections.isFetchingNextPage}
-          />
-        ) : null}
-      </Card>
+              {r.reflection ? <AppText tone="body">{r.reflection}</AppText> : null}
+              {r.reflection ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('coach.shareReflection')}
+                  accessibilityHint={t('coach.shareHint')}
+                  hitSlop={8}
+                  onPress={() =>
+                    router.push({
+                      pathname: '/coach/[id]',
+                      params: { id: 'new', prefill: r.reflection ?? '' },
+                    })
+                  }
+                >
+                  <AppText variant="caption" tone="link">
+                    {t('coach.share')}
+                  </AppText>
+                </Pressable>
+              ) : null}
+              {r.note ? (
+                <AppText variant="caption" tone="secondary">
+                  {r.note}
+                </AppText>
+              ) : null}
+            </View>
+          ))}
+          {reflections.hasNextPage ? (
+            <Button
+              label={t('progress.more')}
+              variant="ghost"
+              onPress={() => void reflections.fetchNextPage()}
+              loading={reflections.isFetchingNextPage}
+            />
+          ) : null}
+        </Card>
+      ) : (
+        <PremiumNotice feature="progress" />
+      )}
     </Screen>
   );
 }

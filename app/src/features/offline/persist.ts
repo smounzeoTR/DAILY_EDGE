@@ -8,7 +8,7 @@ import { readSecure, storage, writeSecure } from '@/lib/storage';
 export const PERSIST_KEY = 'offline.queryCache';
 export const PERSIST_MAX_AGE = 3 * 24 * 60 * 60 * 1000;
 
-const KEPT = new Set(['plan', 'userHabits', 'habitLogs', 'checkin', 'profile', 'premium']);
+const KEPT = new Set(['plan', 'userHabits', 'habitLogs', 'checkin', 'profile', 'subscription']);
 
 export function shouldPersistQuery(query: Query): boolean {
   const [first, second] = query.queryKey as unknown[];

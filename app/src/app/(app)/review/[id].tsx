@@ -9,10 +9,17 @@ import { StyleSheet, View } from 'react-native';
 import { SplashView } from '@/components/SplashView';
 import { AppText, Button, Card, Screen } from '@/components/ui';
 import { formatDate, proposalText } from '@/features/review/texts';
+import { PremiumNotice } from '@/features/subscription/PremiumNotice';
 import { resolveLanguage } from '@/i18n/language';
 import { habitText } from '@/i18n/localize';
 import { useUserId } from '@/lib/auth/AuthProvider';
-import { isReviewOpen, useAllHabits, useHabitTemplates, useReviews } from '@/lib/queries';
+import {
+  isReviewOpen,
+  useAllHabits,
+  useHabitTemplates,
+  useIsPremium,
+  useReviews,
+} from '@/lib/queries';
 import { supabase } from '@/lib/supabase';
 import { spacing } from '@/theme';
 
@@ -23,6 +30,7 @@ export default function ReviewScreen() {
   const language = resolveLanguage(i18n.language);
   const { id } = useLocalSearchParams<{ id: string }>();
   const userId = useUserId();
+  const premium = useIsPremium(userId).data === true;
   const queryClient = useQueryClient();
   const reviews = useReviews(userId);
   const habits = useAllHabits(userId);
@@ -121,7 +129,8 @@ export default function ReviewScreen() {
       </Card>
 
       <AppText variant="subtitle">{t('review.proposalsTitle')}</AppText>
-      {review.proposals.length === 0 ? (
+      {review.proposals.length === 0 && !premium ? <PremiumNotice feature="review" /> : null}
+      {review.proposals.length === 0 && premium ? (
         <AppText tone="secondary">{t('review.noProposal')}</AppText>
       ) : null}
       {error ? <AppText tone="danger">{error}</AppText> : null}

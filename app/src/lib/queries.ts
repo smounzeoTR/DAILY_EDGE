@@ -459,7 +459,7 @@ export function useAllHabits(userId: string) {
         supabase
           .from('user_habits')
           .select(
-            'id, title, cue, minimal_version, active, simplified, template_id, created_at, template:habit_templates(title_fr, title_en, default_cue_fr, default_cue_en, minimal_version_fr, minimal_version_en, domain)',
+            'id, title, cue, minimal_version, active, paused_reason, simplified, template_id, created_at, template:habit_templates(title_fr, title_en, default_cue_fr, default_cue_en, minimal_version_fr, minimal_version_en, domain)',
           )
           .order('created_at'),
       ),
@@ -474,19 +474,85 @@ export async function exportMyData(): Promise<string> {
 }
 
 // ---------------------------------------------------------------------------
-// Premium (prototype switch) and server flags
+// Subscription (lot 11): entitlement() on the server is the single point of truth
 // ---------------------------------------------------------------------------
-export const premiumKey = (userId: string) => ['premium', userId] as const;
+export type Entitlement = 'premium' | 'standard' | 'none';
+export type MySubscription = {
+  entitlement: Entitlement;
+  plan: 'standard' | 'premium';
+  status: 'trialing' | 'active' | 'grace' | 'expired' | 'canceled';
+  provider: 'revenuecat' | 'admin' | 'dev' | null;
+  store_product_id: string | null;
+  trial_ends_at: string | null;
+  current_period_end: string | null;
+  lifetime: boolean;
+  beta_until: string | null;
+  habit_limit: number;
+  habit_choice_pending: boolean;
+};
+export type SubscriptionOffers = {
+  launch_offer: { available: boolean; ends_at: string };
+  founders: {
+    eligible: boolean;
+    early_access: boolean;
+    opens_at: string;
+    ends_at: string;
+    open: boolean;
+    places: number;
+    remaining: number;
+    available: boolean;
+    has_running_subscription: boolean;
+  };
+};
 
-// is_premium is the single point of truth (server side)
+export const subscriptionKey = (userId: string) => ['subscription', userId] as const;
+// Kept name (lot 7 callers): the same query as the subscription
+export const premiumKey = subscriptionKey;
+
+async function fetchSubscription(): Promise<MySubscription> {
+  const { data, error } = await supabase.rpc('my_subscription');
+  if (error) throw error;
+  return data as unknown as MySubscription;
+}
+
+export function useSubscription(userId: string, enabled = true) {
+  return useQuery({
+    queryKey: subscriptionKey(userId),
+    staleTime: 0,
+    enabled: enabled && userId !== '',
+    queryFn: fetchSubscription,
+  });
+}
+
 export function useIsPremium(userId: string) {
   return useQuery({
-    queryKey: premiumKey(userId),
+    queryKey: subscriptionKey(userId),
     staleTime: 0,
+    queryFn: fetchSubscription,
+    select: (s) => s.entitlement === 'premium',
+  });
+}
+
+export function useSubscriptionOffers(userId: string) {
+  return useQuery({
+    queryKey: ['subscriptionOffers', userId],
+    staleTime: 60 * 1000,
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('is_premium', { p_user_id: userId });
+      const { data, error } = await supabase.rpc('subscription_offers', {});
       if (error) throw error;
-      return data === true;
+      return data as unknown as SubscriptionOffers;
+    },
+  });
+}
+
+export function usePremiumContentCounts() {
+  return useQuery({
+    queryKey: ['premiumContentCounts'],
+    staleTime: 10 * 60 * 1000,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('premium_content_counts');
+      if (error) throw error;
+      return data as unknown as Record<'principles' | 'exercises' | 'habits' | 'programs', number>;
     },
   });
 }
