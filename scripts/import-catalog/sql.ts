@@ -62,7 +62,7 @@ export function catalogTables(catalog: Catalog): TableData[] {
     table(
       'principles',
       ['id'],
-      ['id', 'domain', 'title_fr', 'summary_fr', 'title_en', 'summary_en', 'status'],
+      ['id', 'domain', 'title_fr', 'summary_fr', 'title_en', 'summary_en', 'status', 'tier'],
       principles.map((p) => [
         p.id,
         p.domain,
@@ -71,6 +71,7 @@ export function catalogTables(catalog: Catalog): TableData[] {
         p.titleEn,
         p.summaryEn,
         p.status,
+        p.tier,
       ]),
     ),
     table(
@@ -99,6 +100,7 @@ export function catalogTables(catalog: Catalog): TableData[] {
         'repeat_after_days',
         'proof_type',
         'status',
+        'tier',
       ],
       exercises.map((e) => [
         e.id,
@@ -117,6 +119,7 @@ export function catalogTables(catalog: Catalog): TableData[] {
         e.repeatAfterDays,
         e.proofType,
         e.status,
+        e.tier,
       ]),
     ),
     table(
@@ -149,6 +152,7 @@ export function catalogTables(catalog: Catalog): TableData[] {
         'minimal_version_en',
         'personas',
         'status',
+        'tier',
       ],
       habits.map((h) => [
         h.id,
@@ -165,6 +169,7 @@ export function catalogTables(catalog: Catalog): TableData[] {
         h.minimalVersionEn,
         sqlArray(h.personas, 'public.persona[]'),
         h.status,
+        h.tier,
       ]),
     ),
     table(
@@ -185,6 +190,7 @@ export function catalogTables(catalog: Catalog): TableData[] {
         'persona',
         'duration_days',
         'status',
+        'tier',
       ],
       programs.map((p) => [
         p.id,
@@ -195,6 +201,7 @@ export function catalogTables(catalog: Catalog): TableData[] {
         p.persona,
         p.durationDays,
         p.status,
+        p.tier,
       ]),
     ),
     table(
