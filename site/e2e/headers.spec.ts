@@ -112,5 +112,10 @@ test('robots.txt, sitemap.xml, share image and structured data', async ({ page, 
   );
   expect(jsonLd).toMatchObject({ '@type': 'SoftwareApplication', name: 'Daily Edge' });
   expect(jsonLd.aggregateRating).toBeUndefined();
-  expect(jsonLd.offers.map((o: { price: string }) => o.price)).toEqual(['69', '7.99', '119', '14.99']);
+  expect(jsonLd.offers.map((o: { price: string }) => o.price)).toEqual([
+    '69',
+    '7.99',
+    '119',
+    '14.99',
+  ]);
 });
