@@ -2,13 +2,23 @@
 // at most), never sent to the AI.
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, StyleSheet, View } from 'react-native';
+import { Alert, Keyboard, StyleSheet, View } from 'react-native';
 
-import { AppText, Button, Card, TextField } from '@/components/ui';
+import { AppText, Button, Card, TextField, useScreenScroll } from '@/components/ui';
+import { isOnline } from '@/features/offline/sync';
+import { noteErrorKey } from '@/features/notes/errors';
 import { useUserId } from '@/lib/auth/AuthProvider';
-import { deleteNote, notesKey, saveNote, useNotes, type NoteEntity } from '@/lib/queries';
+import { PremiumNotice } from '@/features/subscription/PremiumNotice';
+import {
+  deleteNote,
+  notesKey,
+  saveNote,
+  useIsPremium,
+  useNotes,
+  type NoteEntity,
+} from '@/lib/queries';
 import { spacing } from '@/theme';
 
 export const NOTE_MAX_LENGTH = 2000;
@@ -24,13 +34,30 @@ export function NoteCard({ entityType, entityId }: { entityType: NoteEntity; ent
   const userId = useUserId();
   const queryClient = useQueryClient();
   const notes = useNotes(userId);
+  const premium = useIsPremium(userId);
   const note = (notes.data ?? []).find(
     (n) => n.entity_type === entityType && n.entity_id === entityId,
   );
   const [draft, setDraft] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null);
+  const screen = useScreenScroll();
+  const focused = useRef(false);
   if (notes.isPending) return null;
+  // Habit notebook: written with Premium, existing notes stay readable
+  if (entityType === 'habit' && premium.data === false) {
+    return (
+      <Card>
+        <AppText variant="bodyStrong">{t('notes.title')}</AppText>
+        {note ? <AppText tone="body">{note.body}</AppText> : null}
+        <PremiumNotice feature="habitNotes" />
+      </Card>
+    );
+  }
+  // The notebook sits at the bottom of the sheets: keep the field in view while typing
+  const keepInView = (animated: boolean) => {
+    if (focused.current) screen?.scrollToEnd(animated);
+  };
 
   const value = draft ?? note?.body ?? '';
   const changed = value.trim() !== (note?.body ?? '').trim();
@@ -40,12 +67,14 @@ export function NoteCard({ entityType, entityId }: { entityType: NoteEntity; ent
     setBusy(true);
     setMessage(null);
     try {
-      await saveNote(note?.id ?? null, entityType, entityId, value.trim());
+      await saveNote(entityType, entityId, value.trim());
       await refresh();
       setDraft(null);
+      // Saved: the keyboard gives the screen back
+      Keyboard.dismiss();
       setMessage({ text: t('notes.saved'), ok: true });
-    } catch {
-      setMessage({ text: t('common.errorGeneric'), ok: false });
+    } catch (error) {
+      setMessage({ text: t(noteErrorKey(error, isOnline())), ok: false });
     } finally {
       setBusy(false);
     }
@@ -88,6 +117,17 @@ export function NoteCard({ entityType, entityId }: { entityType: NoteEntity; ent
         multiline
         maxLength={NOTE_MAX_LENGTH}
         testID="note-input"
+        // Long notes scroll inside the field, so the caret never goes under the keyboard
+        style={styles.input}
+        scrollEnabled
+        // The screen keeps the field and the save button above the keyboard (Screen)
+        onFocus={() => {
+          focused.current = true;
+        }}
+        onBlur={() => {
+          focused.current = false;
+        }}
+        onContentSizeChange={() => keepInView(false)}
       />
       <AppText variant="caption" tone="secondary">
         {t('notes.length', { n: value.length, max: NOTE_MAX_LENGTH })}
@@ -127,5 +167,6 @@ export function NoteCard({ entityType, entityId }: { entityType: NoteEntity; ent
 
 const styles = StyleSheet.create({
   actions: { flexDirection: 'row', gap: spacing.sm },
+  input: { minHeight: 96, maxHeight: 200, textAlignVertical: 'top' },
   flex: { flex: 1 },
 });

@@ -128,6 +128,46 @@ Reportées de la branche `feat/deploy-site`, qui ne touche pas à `app/` pendant
 - [ ] Site, lot S3b : préremplissage de l'onboarding avec le diagnostic du site (« On a retrouvé ton diagnostic », Oui / Recommencer, `claimed_by_user_id`), schéma `supabase/functions/_shared/diagnostic/` importé par `@shared`, et suppression de la copie de `assignPersona` / `selectProgram` dans `app/src/features/onboarding/rules.ts` au profit de `supabase/functions/_shared/onboarding/program.ts` (le test de parité tombe avec elle).
 - [ ] Administration > Alertes : ajouter le type `make_webhook_failed` (webhook Make en échec, migration `20261211090000`) à la liste `KINDS` de `app/src/app/(app)/admin/alerts.tsx`, avec ses libellés FR et EN dans `app/src/i18n/`.
 
+## Lot 11 — Abonnements et paiement (§ 3.11)
+
+Décisions du 30 novembre 2026 : plus d'offre gratuite ; 14 jours d'essai de Premium dès la fin de l'onboarding ; Standard (69 €/an, 7,99 €/mois) et Premium (119 €/an, 14,99 €/mois) ; « Janvier 1 % » ; offre Fondateurs ; blocage sans abonnement à la fin de l'essai. Branche `feat/subscriptions`.
+
+### 11a — Droits et limites, sans paiement
+
+- [x] Carnet : enregistrement en une écriture serveur (`save_note`, insensible au cache de l'app), messages d'erreur précis, champ et bouton « Enregistrer » gardés au-dessus du clavier.
+- [x] `subscriptions` : `plan` (standard, premium), `status` (trialing, active, grace, expired, canceled), `trial_ends_at`, `provider` (revenuecat, admin, dev), `store_product_id`, `current_period_end`.
+- [x] `entitlement(user_id)` (premium, standard, none), `is_premium` gardé comme alias ; essai de 14 jours démarré par la fin de l'onboarding.
+- [x] Comptes existants : Premium en essai jusqu'au 31 janvier 2027 à 23 h 59 (`app_settings.beta_premium_until`) ; tous les comptes réels marqués `beta_tester` (sauf `@daily-edge.local`), corrigeables par `admin_set_beta_tester`.
+- [x] Niveau des contenus (`tier`) : catalogue de lancement Standard (`data/launch-catalogue.json`), contenus ajoutés ensuite Premium ; colonne « Niveau » à l'import ; lecture par RLS selon le droit.
+- [x] Limites appliquées par la base : 3 ou 6 habitudes actives, changement de programme, contenu Premium (lecture, ajout à la journée, modèle d'habitude), carnet d'habitude en écriture ; `buildPlan` n'utilise jamais un contenu Premium pour un compte Standard ; bilan sans propositions en Standard ; aucun plan ni bilan sans droit.
+- [x] Droit `none` : écritures refusées (`subscription_required`) ; restent lecture du carnet, export, suppression, consentements, déconnexion. Écran d'abonnement à l'ouverture (groupe `(blocked)`).
+- [x] Passage à Standard : habitudes au-delà de 3 mises en pause (`paused_reason = 'plan_limit'`), choix des 3 à garder (`choose_kept_habits`), rien n'est supprimé.
+- [x] Offres : `subscription_offers()` (« Janvier 1 % », Fondateurs : éligibilité liste d'attente ou bêta, accès anticipé des 100 premiers rangs, compteur réel de places).
+- [x] Écran d'abonnement en mode démonstration (prix de démonstration, `dev_subscribe` et `dev_end_trial` en local seulement), zones Premium expliquées (`PremiumNotice`, écran `/premium`), section « Mon abonnement » des Réglages, interrupteur de prototype retiré de l'interface.
+- [x] Page CGV du site (`/cgv`, `/en/terms-of-sale`), texte provisoire « à fournir par Steeven ».
+- [x] Tests : pgTAP 20 et 21, Vitest (moteur, prix, niveau à l'import), intégration (`entitlements.test.ts`), Maestro `lot11a-entitlements`.
+
+### 11b — Achats
+
+- [ ] RevenueCat (`react-native-purchases`), droits `standard` et `premium`, quatre abonnements dans un groupe (Premium au niveau supérieur), offre de lancement à 79 €, achat unique `de_premium_lifetime`.
+- [ ] Edge Function `revenuecat-webhook` (secret d'en-tête, idempotente, journalisée) et `sync-subscription` (ouverture de l'app, après chaque achat, API REST de RevenueCat).
+- [ ] Clés dans EAS et les secrets Supabase (`.env.deploy.example`, `npm run deploy`), configuration StoreKit pour le simulateur, bac à sable des stores.
+- [ ] Prix réels du store à l'écran, restauration, montée et descente de gamme ; Maestro : restauration.
+
+### 11c — Relances et site
+
+- [ ] Bandeau de fin d'essai à partir du 10e jour ; notifications locales à J12, J14, J15 et J21 (consentement aux notifications, sans culpabilisation ni faux compte à rebours).
+- [ ] Site : section Prix (deux formules, bandeau « 14 jours de Premium offerts, sans carte bancaire »), « Janvier 1 % » en mode launch du 4 au 31 janvier, encart Fondateurs en mode waitlist seulement, FAQ et parrainage (§ 4.7, § 4.9 et § 6 du cahier des charges du site), « gratuit » réservé à l'essai, LinkedIn retiré des boutons de partage.
+- [ ] Documentation : `docs/mise-en-ligne.md` (App Store Connect, RevenueCat, clés).
+
+## Lot 12 — Habitudes guidées (après 11c)
+
+Constat du 30 novembre 2026 : sur une habitude comme « Apprendre une compétence », l'utilisateur est livré à lui-même. Proposition à cadrer :
+
+- [ ] Chaque fiche d'habitude propose une suggestion concrète du jour, tirée du catalogue : principes liés au modèle d'habitude (`habit_template_principles`) et à l'objectif, avec l'exercice correspondant (ex. « Apprendre une compétence » : une compétence de la semaine, choisie parmi les principes liés et le domaine de l'objectif).
+- [ ] Choix déterministe (pas d'IA en Standard), rotation hebdomadaire, jamais deux fois la même suggestion dans un mois ; version rédigée par l'IA en Premium.
+- [ ] Contenus complémentaires à prévoir dans le catalogue si les principes liés ne suffisent pas (une liste d'idées par modèle d'habitude, au niveau Premium par défaut).
+
 ### Contrôle manuel du hors-ligne (lot 10a)
 
 Maestro ne sait pas couper le réseau : à refaire à la main avant la bêta.

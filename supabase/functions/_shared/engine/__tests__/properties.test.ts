@@ -165,6 +165,7 @@ function inputArbitrary(): fc.Arbitrary<EngineInput> {
         userAddedExerciseIds: r.userAdded,
         goal: null,
         catalog,
+        entitlement: 'premium',
       } satisfies EngineInput;
     });
 }

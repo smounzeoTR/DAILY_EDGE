@@ -1,11 +1,11 @@
 ---
-// Legal page (CGU, privacy, legal notice), French at the root, English under /en.
+// Legal page (CGU, CGV, privacy, legal notice), French at the root, English under /en.
 // Content: site/src/legal/<lang>/<slug>.html (reviewed text, versioned, rendered as is).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 
-type Page = 'terms' | 'privacy' | 'notice';
+type Page = 'terms' | 'sales' | 'privacy' | 'notice';
 
 interface Props {
   lang: 'fr' | 'en';
@@ -17,11 +17,13 @@ const { lang, page } = Astro.props;
 const PAGES: Record<'fr' | 'en', Record<Page, { path: string; title: string }>> = {
   fr: {
     terms: { path: '/cgu', title: "Conditions générales d'utilisation" },
+    sales: { path: '/cgv', title: 'Conditions générales de vente' },
     privacy: { path: '/confidentialite', title: 'Politique de confidentialité' },
     notice: { path: '/mentions-legales', title: 'Mentions légales' },
   },
   en: {
     terms: { path: '/en/terms', title: 'Terms of use' },
+    sales: { path: '/en/terms-of-sale', title: 'Terms of sale' },
     privacy: { path: '/en/privacy', title: 'Privacy policy' },
     notice: { path: '/en/legal-notice', title: 'Legal notice' },
   },

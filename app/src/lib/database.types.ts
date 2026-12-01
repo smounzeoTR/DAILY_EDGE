@@ -455,6 +455,7 @@ export type Database = {
           proof_type: Database['public']['Enums']['proof_type'];
           repeat_after_days: number | null;
           status: Database['public']['Enums']['content_status'];
+          tier: Database['public']['Enums']['content_tier'];
           time_of_day: Database['public']['Enums']['time_of_day'];
           title_en: string;
           title_fr: string;
@@ -476,6 +477,7 @@ export type Database = {
           proof_type: Database['public']['Enums']['proof_type'];
           repeat_after_days?: number | null;
           status?: Database['public']['Enums']['content_status'];
+          tier?: Database['public']['Enums']['content_tier'];
           time_of_day: Database['public']['Enums']['time_of_day'];
           title_en: string;
           title_fr: string;
@@ -496,6 +498,7 @@ export type Database = {
           proof_type?: Database['public']['Enums']['proof_type'];
           repeat_after_days?: number | null;
           status?: Database['public']['Enums']['content_status'];
+          tier?: Database['public']['Enums']['content_tier'];
           time_of_day?: Database['public']['Enums']['time_of_day'];
           title_en?: string;
           title_fr?: string;
@@ -693,6 +696,7 @@ export type Database = {
           minimal_version_fr: string;
           personas: Database['public']['Enums']['persona'][];
           status: Database['public']['Enums']['content_status'];
+          tier: Database['public']['Enums']['content_tier'];
           time_of_day: Database['public']['Enums']['time_of_day'];
           title_en: string;
           title_fr: string;
@@ -712,6 +716,7 @@ export type Database = {
           minimal_version_fr: string;
           personas?: Database['public']['Enums']['persona'][];
           status?: Database['public']['Enums']['content_status'];
+          tier?: Database['public']['Enums']['content_tier'];
           time_of_day: Database['public']['Enums']['time_of_day'];
           title_en: string;
           title_fr: string;
@@ -730,6 +735,7 @@ export type Database = {
           minimal_version_fr?: string;
           personas?: Database['public']['Enums']['persona'][];
           status?: Database['public']['Enums']['content_status'];
+          tier?: Database['public']['Enums']['content_tier'];
           time_of_day?: Database['public']['Enums']['time_of_day'];
           title_en?: string;
           title_fr?: string;
@@ -1040,6 +1046,7 @@ export type Database = {
           status: Database['public']['Enums']['content_status'];
           summary_en: string;
           summary_fr: string;
+          tier: Database['public']['Enums']['content_tier'];
           title_en: string;
           title_fr: string;
           updated_at: string;
@@ -1052,6 +1059,7 @@ export type Database = {
           status?: Database['public']['Enums']['content_status'];
           summary_en: string;
           summary_fr: string;
+          tier?: Database['public']['Enums']['content_tier'];
           title_en: string;
           title_fr: string;
           updated_at?: string;
@@ -1063,6 +1071,7 @@ export type Database = {
           status?: Database['public']['Enums']['content_status'];
           summary_en?: string;
           summary_fr?: string;
+          tier?: Database['public']['Enums']['content_tier'];
           title_en?: string;
           title_fr?: string;
           updated_at?: string;
@@ -1103,6 +1112,7 @@ export type Database = {
       profiles: {
         Row: {
           adult_confirmed_at: string | null;
+          beta_tester: boolean;
           blockers: Database['public']['Enums']['blocker'][];
           chronotype: Database['public']['Enums']['chronotype'] | null;
           consent_ai: boolean;
@@ -1113,6 +1123,7 @@ export type Database = {
           daily_minutes: number | null;
           deletion_requested_at: string | null;
           display_name: string | null;
+          habit_choice_pending_at: string | null;
           level: Database['public']['Enums']['user_level'];
           locale: string;
           motivation_style: Database['public']['Enums']['motivation_style'] | null;
@@ -1133,6 +1144,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           adult_confirmed_at?: string | null;
+          beta_tester?: boolean;
           blockers?: Database['public']['Enums']['blocker'][];
           chronotype?: Database['public']['Enums']['chronotype'] | null;
           consent_ai?: boolean;
@@ -1143,6 +1155,7 @@ export type Database = {
           daily_minutes?: number | null;
           deletion_requested_at?: string | null;
           display_name?: string | null;
+          habit_choice_pending_at?: string | null;
           level?: Database['public']['Enums']['user_level'];
           locale?: string;
           motivation_style?: Database['public']['Enums']['motivation_style'] | null;
@@ -1162,6 +1175,7 @@ export type Database = {
         };
         Update: {
           adult_confirmed_at?: string | null;
+          beta_tester?: boolean;
           blockers?: Database['public']['Enums']['blocker'][];
           chronotype?: Database['public']['Enums']['chronotype'] | null;
           consent_ai?: boolean;
@@ -1172,6 +1186,7 @@ export type Database = {
           daily_minutes?: number | null;
           deletion_requested_at?: string | null;
           display_name?: string | null;
+          habit_choice_pending_at?: string | null;
           level?: Database['public']['Enums']['user_level'];
           locale?: string;
           motivation_style?: Database['public']['Enums']['motivation_style'] | null;
@@ -1280,6 +1295,7 @@ export type Database = {
           name_fr: string;
           persona: Database['public']['Enums']['persona'];
           status: Database['public']['Enums']['content_status'];
+          tier: Database['public']['Enums']['content_tier'];
           updated_at: string;
         };
         ComputedFields: never;
@@ -1293,6 +1309,7 @@ export type Database = {
           name_fr: string;
           persona: Database['public']['Enums']['persona'];
           status?: Database['public']['Enums']['content_status'];
+          tier?: Database['public']['Enums']['content_tier'];
           updated_at?: string;
         };
         Update: {
@@ -1305,6 +1322,7 @@ export type Database = {
           name_fr?: string;
           persona?: Database['public']['Enums']['persona'];
           status?: Database['public']['Enums']['content_status'];
+          tier?: Database['public']['Enums']['content_tier'];
           updated_at?: string;
         };
         Relationships: [];
@@ -1388,6 +1406,8 @@ export type Database = {
           plan: Database['public']['Enums']['subscription_plan'];
           provider: string | null;
           status: string;
+          store_product_id: string | null;
+          trial_ends_at: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -1398,6 +1418,8 @@ export type Database = {
           plan?: Database['public']['Enums']['subscription_plan'];
           provider?: string | null;
           status?: string;
+          store_product_id?: string | null;
+          trial_ends_at?: string | null;
           updated_at?: string;
           user_id: string;
         };
@@ -1407,6 +1429,8 @@ export type Database = {
           plan?: Database['public']['Enums']['subscription_plan'];
           provider?: string | null;
           status?: string;
+          store_product_id?: string | null;
+          trial_ends_at?: string | null;
           updated_at?: string;
           user_id?: string;
         };
@@ -1451,6 +1475,7 @@ export type Database = {
           frequency: Database['public']['Enums']['habit_frequency'];
           id: string;
           minimal_version: string | null;
+          paused_reason: string | null;
           simplified: boolean;
           template_id: string | null;
           title: string | null;
@@ -1465,6 +1490,7 @@ export type Database = {
           frequency?: Database['public']['Enums']['habit_frequency'];
           id?: string;
           minimal_version?: string | null;
+          paused_reason?: string | null;
           simplified?: boolean;
           template_id?: string | null;
           title?: string | null;
@@ -1478,6 +1504,7 @@ export type Database = {
           frequency?: Database['public']['Enums']['habit_frequency'];
           id?: string;
           minimal_version?: string | null;
+          paused_reason?: string | null;
           simplified?: boolean;
           template_id?: string | null;
           title?: string | null;
@@ -1853,6 +1880,7 @@ export type Database = {
         }[];
       };
       admin_revoke_premium: { Args: { p_email: string }; Returns: undefined };
+      admin_set_beta_tester: { Args: { p_beta: boolean; p_email: string }; Returns: undefined };
       altcha_mark_used: {
         Args: { p_challenge_id: string; p_expires_at: string };
         Returns: boolean;
@@ -1862,6 +1890,7 @@ export type Database = {
         Returns: Json;
       };
       app_setting_enabled: { Args: { p_key: string }; Returns: boolean };
+      app_setting_text: { Args: { p_key: string }; Returns: string };
       apply_plan_enrichment: {
         Args: { p_generated_at: string; p_plan_id: string; p_result: Json };
         Returns: string;
@@ -1875,6 +1904,7 @@ export type Database = {
       cancel_assistant_action: { Args: { p_action_id: string }; Returns: undefined };
       change_program: { Args: { p_program_id: string }; Returns: undefined };
       check_ops_alerts: { Args: { p_now?: string }; Returns: number };
+      choose_kept_habits: { Args: { p_habit_ids: string[] }; Returns: undefined };
       complete_onboarding: {
         Args: {
           p_blockers?: Database['public']['Enums']['blocker'][];
@@ -1933,10 +1963,16 @@ export type Database = {
       current_user_local_date: { Args: Record<PropertyKey, never>; Returns: string };
       delete_assistant_history: { Args: Record<PropertyKey, never>; Returns: undefined };
       delete_assistant_thread: { Args: { p_thread_id: string }; Returns: undefined };
+      dev_end_trial: { Args: Record<PropertyKey, never>; Returns: undefined };
       dev_set_plan: {
         Args: { p_plan: Database['public']['Enums']['subscription_plan'] };
         Returns: undefined;
       };
+      dev_subscribe: {
+        Args: { p_period: string; p_plan: Database['public']['Enums']['subscription_plan'] };
+        Returns: undefined;
+      };
+      enforce_plan_limits: { Args: { p_user_id: string }; Returns: number };
       engine_exercise_history: {
         Args: { p_user_id: string };
         Returns: {
@@ -1946,6 +1982,7 @@ export type Database = {
           skips: number;
         }[];
       };
+      entitlement: { Args: { p_user_id: string }; Returns: string };
       erase_mood_energy: { Args: Record<PropertyKey, never>; Returns: number };
       finish_guided_tour: { Args: { p_skipped: boolean }; Returns: undefined };
       get_app_flags: { Args: Record<PropertyKey, never>; Returns: Json };
@@ -1981,6 +2018,8 @@ export type Database = {
       mark_support_shown: { Args: { p_episode_start: string }; Returns: undefined };
       mark_tip_seen: { Args: { p_tip: string }; Returns: undefined };
       my_done_days: { Args: Record<PropertyKey, never>; Returns: string[] };
+      my_subscription: { Args: Record<PropertyKey, never>; Returns: Json };
+      premium_content_counts: { Args: Record<PropertyKey, never>; Returns: Json };
       purge_assistant_history: { Args: { p_now?: string }; Returns: number };
       purge_deleted_accounts: { Args: { p_now: string }; Returns: number };
       purge_site_abuse_data: { Args: Record<PropertyKey, never>; Returns: undefined };
@@ -2007,6 +2046,14 @@ export type Database = {
       save_daily_plan: {
         Args: { p_date: string; p_decision: Json; p_plan: Json; p_user_id: string };
         Returns: Json;
+      };
+      save_note: {
+        Args: {
+          p_body: string;
+          p_entity_id: string;
+          p_entity_type: Database['public']['Enums']['note_entity'];
+        };
+        Returns: string;
       };
       save_web_diagnostic: {
         Args: {
@@ -2047,6 +2094,7 @@ export type Database = {
         Args: { p_action: string; p_ip: string; p_limits: Json };
         Returns: boolean;
       };
+      subscription_offers: { Args: { p_now?: string }; Returns: Json };
       swap_candidates: {
         Args: { p_date: string; p_user_id: string };
         Returns: {
@@ -2091,6 +2139,7 @@ export type Database = {
         'procrastination' | 'fear' | 'finances' | 'confidence' | 'organisation' | 'motivation';
       chronotype: 'morning' | 'midday' | 'evening';
       content_status: 'draft' | 'review' | 'published' | 'retired';
+      content_tier: 'standard' | 'premium';
       domain:
         | 'clarity_goals'
         | 'discipline_habits'
@@ -2114,7 +2163,7 @@ export type Database = {
       plan_mode: 'normal' | 'minimal' | 'recovery';
       proof_type: 'checkbox' | 'free_text' | 'numeric';
       situation: 'employee' | 'entrepreneur' | 'freelancer' | 'student' | 'in_transition';
-      subscription_plan: 'free' | 'premium';
+      subscription_plan: 'free' | 'standard' | 'premium';
       time_of_day: 'morning' | 'daytime' | 'evening' | 'any';
       user_level: 'beginner' | 'intermediate' | 'advanced';
       user_role: 'user' | 'admin';
@@ -2236,6 +2285,7 @@ export const Constants = {
       blocker: ['procrastination', 'fear', 'finances', 'confidence', 'organisation', 'motivation'],
       chronotype: ['morning', 'midday', 'evening'],
       content_status: ['draft', 'review', 'published', 'retired'],
+      content_tier: ['standard', 'premium'],
       domain: [
         'clarity_goals',
         'discipline_habits',
@@ -2260,7 +2310,7 @@ export const Constants = {
       plan_mode: ['normal', 'minimal', 'recovery'],
       proof_type: ['checkbox', 'free_text', 'numeric'],
       situation: ['employee', 'entrepreneur', 'freelancer', 'student', 'in_transition'],
-      subscription_plan: ['free', 'premium'],
+      subscription_plan: ['free', 'standard', 'premium'],
       time_of_day: ['morning', 'daytime', 'evening', 'any'],
       user_level: ['beginner', 'intermediate', 'advanced'],
       user_role: ['user', 'admin'],

@@ -26,6 +26,7 @@ export function exercise(id: string, patch: Partial<CatalogExercise> = {}): Cata
     blockers: [],
     prerequisiteIds: [],
     repeatAfterDays: 7,
+    tier: 'standard',
     ...patch,
   };
 }
@@ -43,7 +44,7 @@ export function smallCatalog(): EngineInput['catalog'] {
     themeEn: 'Clarify the goal',
   }));
   return {
-    programs: [{ id: 'PR1', durationDays: 3 }],
+    programs: [{ id: 'PR1', durationDays: 3, tier: 'standard' }],
     programSteps: steps,
     exercises: [
       exercise('E01', { principleIds: ['P001'], durationMin: 10 }),
@@ -75,6 +76,7 @@ export function makeInput(patch: Partial<EngineInput> = {}): EngineInput {
   const base: EngineInput = {
     today: TODAY,
     language: 'fr',
+    entitlement: 'premium',
     profile: {
       level: 'beginner',
       dailyMinutes: 15,

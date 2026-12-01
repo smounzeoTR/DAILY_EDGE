@@ -21,6 +21,10 @@ export type PlanMode = 'normal' | 'minimal' | 'recovery';
 export type ItemStatus = 'todo' | 'done' | 'skipped' | 'too_hard';
 export type ItemOrigin = 'engine' | 'user';
 export type ContentStatus = 'draft' | 'review' | 'published' | 'retired';
+// Lot 11: launch catalogue = standard, later contents = premium by default
+export type ContentTier = 'standard' | 'premium';
+// Right of the user (an account without right never gets a plan)
+export type Entitlement = 'standard' | 'premium';
 
 export type CatalogExercise = {
   id: string;
@@ -37,6 +41,7 @@ export type CatalogExercise = {
   prerequisiteIds: string[];
   // null = never repeated
   repeatAfterDays: number | null;
+  tier: ContentTier;
 };
 
 export type ProgramStep = {
@@ -52,7 +57,7 @@ export type ProgramStep = {
 
 export type Catalog = {
   exercises: CatalogExercise[];
-  programs: { id: string; durationDays: number }[];
+  programs: { id: string; durationDays: number; tier: ContentTier }[];
   programSteps: ProgramStep[];
 };
 
@@ -83,6 +88,8 @@ export type ExerciseHistory = {
 export type EngineInput = {
   today: ISODate;
   language: Language;
+  // Standard: premium exercises and programs are never proposed
+  entitlement: Entitlement;
   profile: {
     level: UserLevel;
     dailyMinutes: number | null;

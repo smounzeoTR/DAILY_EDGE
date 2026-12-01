@@ -1,16 +1,18 @@
 // Settings: language, theme, reminder times, goal, habits, program, consents, offer (free /
-// premium), export, deletion; administration entry for admins.
+// subscription), export, deletion; administration entry for admins.
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 
 import { TimeField } from '@/components/DateTimeField';
 import { SplashView } from '@/components/SplashView';
 import { AppText, Button, Card, Chip, Screen } from '@/components/ui';
 import { scheduleReminders } from '@/features/reminders/reminders';
 import { LegalLinks } from '@/features/legal/LegalLinks';
+import { ConsentSwitch } from '@/features/settings/ConsentSwitch';
+import { SubscriptionCard } from '@/features/subscription/SubscriptionCard';
 import { exportAndShare } from '@/features/settings/exportData';
 import { setLanguage } from '@/i18n';
 import { resolveLanguage, type Language } from '@/i18n/language';
@@ -18,15 +20,14 @@ import { localized } from '@/i18n/localize';
 import { useAuth, useUserId } from '@/lib/auth/AuthProvider';
 import type { Database } from '@/lib/database.types';
 import {
-  premiumKey,
+  subscriptionKey,
   queryKeys,
   useActiveGoal,
   useAppFlags,
-  useIsPremium,
+  useSubscription,
   useProfile,
   usePrograms,
 } from '@/lib/queries';
-import { track } from '@/lib/analytics';
 import { appEnv, appVersion } from '@/lib/appVersion';
 import { supabase } from '@/lib/supabase';
 import { spacing, useTheme, type ThemePreference } from '@/theme';
@@ -55,44 +56,6 @@ function Row({ label, onPress }: { label: string; onPress: () => void }) {
   );
 }
 
-function ConsentSwitch({
-  title,
-  body,
-  value,
-  onChange,
-}: {
-  title: string;
-  body: string;
-  value: boolean;
-  onChange: (value: boolean) => void;
-}) {
-  const { colors } = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="switch"
-      accessibilityState={{ checked: value }}
-      accessibilityLabel={title}
-      accessibilityHint={body}
-      onPress={() => onChange(!value)}
-      style={styles.consent}
-    >
-      <View style={styles.flex}>
-        <AppText variant="bodyStrong">{title}</AppText>
-        <AppText variant="caption" tone="secondary">
-          {body}
-        </AppText>
-      </View>
-      <Switch
-        value={value}
-        onValueChange={onChange}
-        trackColor={{ true: colors.primary, false: colors.border }}
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-      />
-    </Pressable>
-  );
-}
-
 export default function Settings() {
   const version = appVersion();
   const { t, i18n } = useTranslation();
@@ -104,7 +67,8 @@ export default function Settings() {
   const profile = useProfile(userId).data;
   const goal = useActiveGoal(userId).data;
   const programs = usePrograms().data ?? [];
-  const premium = useIsPremium(userId);
+  const subscription = useSubscription(userId).data;
+  const premium = subscription?.entitlement === 'premium';
   const flags = useAppFlags().data;
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null);
@@ -128,15 +92,12 @@ export default function Settings() {
     await scheduleReminders({ morning: profile.notify_morning, evening: profile.notify_evening });
   };
 
-  // Prototype switch (no payment in V1), shown only when the server allows it
-  const setPremium = async (value: boolean) => {
+  // Local demonstration only (server switch allow_plan_toggle): ends the trial now
+  const endTrial = async () => {
     setMessage(null);
-    const { error } = await supabase.rpc('dev_set_plan', { p_plan: value ? 'premium' : 'free' });
+    const { error } = await supabase.rpc('dev_end_trial');
     if (error) setMessage({ text: t('common.errorGeneric'), ok: false });
-    else if (value) track('premium_enabled');
-    await queryClient.invalidateQueries({ queryKey: premiumKey(userId) });
-    // Today checks again whether its plan can be personalized
-    await queryClient.invalidateQueries({ queryKey: ['plan', userId] });
+    await queryClient.invalidateQueries({ queryKey: subscriptionKey(userId) });
   };
 
   const changeTime = async (field: 'notify_morning' | 'notify_evening', value: string) => {
@@ -303,30 +264,25 @@ export default function Settings() {
         />
       </Card>
 
-      <Card>
-        <AppText variant="bodyStrong">{t('settings.offer')}</AppText>
-        <AppText tone="body">
-          {t('settings.currentPlan', {
-            plan: premium.data ? t('settings.planPremium') : t('settings.planFree'),
-          })}
+      {subscription ? <SubscriptionCard subscription={subscription} /> : null}
+      {premium && !profile.consent_ai ? (
+        <AppText variant="caption" tone="link">
+          {t('settings.premiumNeedsConsent')}
         </AppText>
-        <AppText variant="caption" tone="secondary">
-          {t('settings.premiumPerks')}
-        </AppText>
-        {flags?.allow_plan_toggle ? (
-          <ConsentSwitch
-            title={t('settings.premiumSwitch')}
-            body={t('settings.premiumSwitchHint')}
-            value={premium.data === true}
-            onChange={(v) => void setPremium(v)}
-          />
-        ) : null}
-        {premium.data && !profile.consent_ai ? (
-          <AppText variant="caption" tone="link">
-            {t('settings.premiumNeedsConsent')}
+      ) : null}
+      {flags?.allow_plan_toggle ? (
+        <Card>
+          <AppText variant="bodyStrong">{t('subscription.demoTitle')}</AppText>
+          <AppText variant="caption" tone="secondary">
+            {t('subscription.demoHint')}
           </AppText>
-        ) : null}
-      </Card>
+          <Button
+            label={t('subscription.demoEndTrial')}
+            variant="ghost"
+            onPress={() => void endTrial()}
+          />
+        </Card>
+      ) : null}
 
       {profile.role === 'admin' ? (
         <Card>

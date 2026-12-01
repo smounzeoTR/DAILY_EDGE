@@ -23,6 +23,7 @@ export const contactEmail = 'contact@dailyedge.fr';
 export const legalLinks = {
   notice: '/mentions-legales',
   terms: '/cgu',
+  sales: '/cgv',
   privacy: '/confidentialite',
 };
 

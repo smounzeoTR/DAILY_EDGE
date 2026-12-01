@@ -1,10 +1,11 @@
 // Legal pages, served by the site dailyedge.fr (French at the root, English under /en).
-export type LegalPage = 'terms' | 'privacy' | 'notice';
-export const LEGAL_PAGES: readonly LegalPage[] = ['terms', 'privacy', 'notice'];
+// sales: terms of sale (subscriptions, lot 11)
+export type LegalPage = 'terms' | 'privacy' | 'notice' | 'sales';
+export const LEGAL_PAGES: readonly LegalPage[] = ['terms', 'sales', 'privacy', 'notice'];
 
 const SLUGS: Record<'fr' | 'en', Record<LegalPage, string>> = {
-  fr: { terms: 'cgu', privacy: 'confidentialite', notice: 'mentions-legales' },
-  en: { terms: 'terms', privacy: 'privacy', notice: 'legal-notice' },
+  fr: { terms: 'cgu', privacy: 'confidentialite', notice: 'mentions-legales', sales: 'cgv' },
+  en: { terms: 'terms', privacy: 'privacy', notice: 'legal-notice', sales: 'terms-of-sale' },
 };
 
 export function legalUrl(page: LegalPage, language: string, base?: string): string {

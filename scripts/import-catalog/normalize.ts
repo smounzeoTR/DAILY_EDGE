@@ -13,8 +13,10 @@ import {
   STATUS,
   TIME_OF_DAY,
 } from './mappings.ts';
+import { defaultTier, type TierKind } from './launch.ts';
 import { ID_PATTERNS, IGNORED_SHEETS, SHEETS } from './sheets.ts';
 import type {
+  ContentTier,
   Catalog,
   CellValue,
   Exercise,
@@ -50,6 +52,16 @@ class RowReader {
 
   private raw(header: string): CellValue {
     return this.row.cells[header] ?? null;
+  }
+
+  // « Niveau » (optional column): Standard / Premium; absent or empty -> launch catalogue rule
+  tier(kind: TierKind): ContentTier {
+    const text = this.optionalText('Niveau');
+    if (text === null) return defaultTier(kind, this.ref);
+    const value = text.toLowerCase();
+    if (value === 'standard' || value === 'premium') return value;
+    this.error(`« Niveau » invalide : ${text} (Standard ou Premium)`);
+    return 'premium';
   }
 
   // Trimmed string, null when empty or "—"
@@ -222,6 +234,7 @@ export function normalizeCatalog(workbook: Workbook): { catalog: Catalog; issues
       titleEn: r.text('Principle (EN)'),
       summaryEn: r.text('Summary (EN)'),
       status: r.enumValue('Statut', STATUS),
+      tier: r.tier('principles'),
       sourceIds,
     };
   });
@@ -256,6 +269,7 @@ export function normalizeCatalog(workbook: Workbook): { catalog: Catalog; issues
             : r.int('Délai avant répétition (j)', 1),
       proofType: r.enumValue('Preuve', PROOF_TYPE),
       status: r.enumValue('Statut', STATUS),
+      tier: r.tier('exercises'),
     };
   });
 
@@ -278,6 +292,7 @@ export function normalizeCatalog(workbook: Workbook): { catalog: Catalog; issues
       minimalVersionEn: r.text('Minimal version (EN)'),
       personas: r.personas('Personas'),
       status: r.enumValue('Statut', STATUS),
+      tier: r.tier('habits'),
     };
   });
 
@@ -293,6 +308,7 @@ export function normalizeCatalog(workbook: Workbook): { catalog: Catalog; issues
       persona: r.enumValue('Persona', PERSONA),
       durationDays: r.int('Durée (jours)', 1),
       status: r.enumValue('Statut', STATUS),
+      tier: r.tier('programs'),
     };
   });
 

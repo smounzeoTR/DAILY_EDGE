@@ -1,0 +1,148 @@
+# Lot 11a (demonstration purchases, local only): a new account is in its 14-day Premium trial ->
+# trial ended (demo) -> blocked on the subscription screen, notebook readable -> Standard ->
+# Premium with 5 habits -> back to Standard: the 3 habits to keep are chosen. Restoring purchases
+# comes with the store (11b).
+# Run: maestro test app/e2e/lot11a-entitlements.yaml -e APP_URL=exp://127.0.0.1:8081
+appId: host.exp.Exponent
+# APP_URL is required on the command line (-e): it is not defined here on purpose
+---
+- runFlow: subflows/sign-in-onboarding.yaml
+- tapOn: 'Plus tard'
+- runFlow: subflows/dismiss-guide.yaml
+- extendedWaitUntil:
+    visible: 'Jour 1 sur 28.*'
+    timeout: 30000
+
+# Trial in progress, shown in Settings
+- tapOn: 'Réglages.*'
+- scrollUntilVisible:
+    element: 'Essai de Premium jusqu.au .*'
+    direction: DOWN
+    centerElement: true
+- takeScreenshot: e2e-l11a-01-trial
+
+# Demonstration: the trial ends now -> blocked on the subscription screen
+- scrollUntilVisible:
+    element: 'Terminer l.essai maintenant'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Terminer l.essai maintenant'
+- extendedWaitUntil:
+    visible: 'Ton essai est terminé'
+    timeout: 15000
+- assertVisible: 'Standard, .*'
+- assertVisible: 'Premium, .*'
+- takeScreenshot: e2e-l11a-02-blocked
+
+# The notebook stays readable
+- tapOn: 'Mon carnet'
+- extendedWaitUntil:
+    visible: 'Tes notes restent lisibles.*'
+    timeout: 10000
+- tapOn: 'Retour'
+
+# Standard, annual (preselected period)
+- tapOn: 'Standard, .*'
+- scrollUntilVisible:
+    element: 'Continuer avec Standard \(Annuel\)'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Continuer avec Standard \(Annuel\)'
+- extendedWaitUntil:
+    visible: 'Jour 1 sur 28.*'
+    timeout: 20000
+
+# Premium from Settings, then 2 more habits (5 active)
+- tapOn: 'Réglages.*'
+- scrollUntilVisible:
+    element: 'Changer de formule'
+    direction: DOWN
+    centerElement: true
+- assertVisible: 'Standard Annuel, renouvelé le .*'
+- tapOn: 'Changer de formule'
+- extendedWaitUntil:
+    visible: 'Choisis ta formule'
+    timeout: 10000
+- tapOn: 'Premium, .*'
+- scrollUntilVisible:
+    element: 'Continuer avec Premium \(Annuel\)'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Continuer avec Premium \(Annuel\)'
+- scrollUntilVisible:
+    element: 'Premium Annuel, renouvelé le .*'
+    direction: UP
+    centerElement: true
+- scrollUntilVisible:
+    element: 'Gérer mes habitudes'
+    direction: UP
+    centerElement: true
+- tapOn: 'Gérer mes habitudes'
+- assertVisible: '3 actives sur 6 au maximum'
+- scrollUntilVisible:
+    element: 'Ajouter une habitude'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Ajouter une habitude'
+- scrollUntilVisible:
+    element: 'Ajouter : Cinq minutes de silence'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Ajouter : Cinq minutes de silence'
+- scrollUntilVisible:
+    element: 'Ajouter une habitude'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Ajouter une habitude'
+- scrollUntilVisible:
+    element: 'Ajouter : Plan si-alors du jour'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Ajouter : Plan si-alors du jour'
+- scrollUntilVisible:
+    element: '5 actives sur 6 au maximum'
+    direction: UP
+- tapOn: 'Retour'
+
+# Back to Standard: 2 habits paused, nothing deleted, the user chooses the 3 to keep
+- scrollUntilVisible:
+    element: 'Changer de formule'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Changer de formule'
+- tapOn: 'Standard, .*'
+- scrollUntilVisible:
+    element: 'Continuer avec Standard \(Annuel\)'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Continuer avec Standard \(Annuel\)'
+- tapOn: 'Aujourd.hui.*'
+- extendedWaitUntil:
+    visible: 'Choisis les habitudes à garder.*'
+    timeout: 15000
+- tapOn: 'Choisis les habitudes à garder.*'
+- extendedWaitUntil:
+    visible: 'Choisis tes 3 habitudes'
+    timeout: 10000
+- takeScreenshot: e2e-l11a-03-habit-choice
+# Keep "Cinq minutes de silence" instead of "Une prise de contact"
+- tapOn: 'Une prise de contact'
+- tapOn: 'Cinq minutes de silence'
+- assertVisible:
+    text: 'Cinq minutes de silence'
+    checked: true
+- tapOn: 'Garder ces 3 habitudes'
+- extendedWaitUntil:
+    notVisible: 'Choisis les habitudes à garder.*'
+    timeout: 15000
+
+# Premium areas are explained, never silently removed (Settings keeps its scroll position)
+- tapOn: 'Réglages.*'
+- scrollUntilVisible:
+    element: 'Gérer mes habitudes'
+    direction: UP
+    centerElement: true
+- tapOn: 'Gérer mes habitudes'
+- assertVisible: '3 actives sur 3 au maximum'
+- assertVisible: '.*Jusqu.à 6 habitudes au lieu de 3.*'
+- takeScreenshot: e2e-l11a-04-standard-habits

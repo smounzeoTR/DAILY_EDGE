@@ -14,6 +14,7 @@ import {
   loadProfile,
   localDate,
   serviceClient,
+  SubscriptionRequiredError,
 } from '../_shared/plans/generatePlan.ts';
 
 // Accepts {} or { date }; any other field is rejected (no user id from the client)
@@ -89,6 +90,10 @@ Deno.serve(async (req) => {
     // The decision stays on the server
     return json(200, { status: result.status, plan });
   } catch (error) {
+    // Trial over without a subscription: the app shows the subscription screen
+    if (error instanceof SubscriptionRequiredError) {
+      return json(402, { error: 'subscription_required' });
+    }
     console.error('generate-plan failed', error);
     return json(500, { error: 'internal_error' });
   }

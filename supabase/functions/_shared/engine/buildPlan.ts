@@ -68,7 +68,26 @@ function selectFromCatalog(
   return { exerciseIds: ids, candidates: ranked.slice(0, MAX_CANDIDATES_LOGGED) };
 }
 
-export function buildPlan(input: EngineInput): PlanDecision {
+// The catalogue the user is entitled to: a Standard account never gets premium content
+export function entitledCatalog(
+  catalog: EngineInput['catalog'],
+  entitlement: EngineInput['entitlement'],
+) {
+  if (entitlement === 'premium') return catalog;
+  const programs = catalog.programs.filter((p) => p.tier === 'standard');
+  const programIds = new Set(programs.map((p) => p.id));
+  return {
+    exercises: catalog.exercises.filter((e) => e.tier === 'standard'),
+    programs,
+    programSteps: catalog.programSteps.filter((s) => programIds.has(s.programId)),
+  };
+}
+
+export function buildPlan(rawInput: EngineInput): PlanDecision {
+  const input: EngineInput = {
+    ...rawInput,
+    catalog: entitledCatalog(rawInput.catalog, rawInput.entitlement),
+  };
   const rules: RuleId[] = [];
   const signals = computeSignals(input);
   const byId = new Map(input.catalog.exercises.map((e) => [e.id, e]));

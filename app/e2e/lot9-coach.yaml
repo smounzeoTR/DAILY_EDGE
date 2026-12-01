@@ -19,9 +19,9 @@ appId: host.exp.Exponent
 - extendedWaitUntil:
     visible: 'Coach Edge'
     timeout: 10000
-- assertVisible: 'Passer à premium'
+# Lot 11: a new account is in its Premium trial; only the AI consent is missing
+- assertVisible: 'Ouvrir les consentements'
 - takeScreenshot: e2e-l9-01-presentation
-- tapOn: 'Passer à premium'
 - runFlow:
     when:
       visible: 'Ouvrir les consentements'

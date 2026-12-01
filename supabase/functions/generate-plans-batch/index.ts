@@ -11,6 +11,7 @@ import {
   json,
   loadProfile,
   serviceClient,
+  SubscriptionRequiredError,
 } from '../_shared/plans/generatePlan.ts';
 import type { Json } from '../_shared/database.types.ts';
 import { safeEqual } from '../_shared/ops/secret.ts';
@@ -67,7 +68,15 @@ Deno.serve(async (req) => {
     return json(500, { error: 'internal_error' });
   }
 
-  const summary = { due: due.length, created: 0, unchanged: 0, recomputed: 0, failed: 0 };
+  const summary = {
+    due: due.length,
+    created: 0,
+    unchanged: 0,
+    recomputed: 0,
+    failed: 0,
+    // Accounts without a right (trial over, no subscription): no plan, not a failure
+    no_subscription: 0,
+  };
   // Sequential on purpose: bounded load on the database
   for (const { user_id: userId, local_date: date } of due) {
     try {
@@ -76,6 +85,10 @@ Deno.serve(async (req) => {
       const result = await generatePlanForUser(db, profile, date);
       summary[result.status] += 1;
     } catch (err) {
+      if (err instanceof SubscriptionRequiredError) {
+        summary.no_subscription += 1;
+        continue;
+      }
       summary.failed += 1;
       console.error('batch generation failed', userId, err);
     }

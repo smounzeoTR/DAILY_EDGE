@@ -303,7 +303,8 @@
     "noReflections": "Tes réflexions du soir apparaîtront ici.",
     "more": "Voir plus",
     "reviews": "Tes bilans de la semaine",
-    "reviewOf": "Semaine du {{date}}"
+    "reviewOf": "Semaine du {{date}}",
+    "chart7": "Exercices des 7 derniers jours"
   },
   "library": {
     "title": "Bibliothèque",
@@ -347,7 +348,8 @@
       "dailyLimit": "Tu as déjà ajouté 3 exercices aujourd'hui : c'est largement suffisant !",
       "invalid": "Cet exercice n'est plus disponible."
     },
-    "notes": "Mes notes"
+    "notes": "Mes notes",
+    "premiumCount": "{{count}} contenus Premium s'ajoutent à cette bibliothèque."
   },
   "review": {
     "title": "Bilan de la semaine",
@@ -571,7 +573,18 @@
     "principle": "Principe",
     "habit": "Habitude",
     "open": "Mon carnet",
-    "openFor": "Ouvrir le carnet : {{title}}"
+    "openFor": "Ouvrir le carnet : {{title}}",
+    "errors": {
+      "offline": "Pas de connexion : ta note reste à l'écran, enregistre-la dès que tu es en ligne.",
+      "notFound": "Cet élément n'existe plus : ta note n'a pas pu être enregistrée.",
+      "premium": "Le carnet d'habitude s'écrit avec Premium. Tes notes déjà écrites restent lisibles.",
+      "subscription": "Choisis une formule pour continuer à écrire dans ton carnet. Tes notes restent lisibles."
+    },
+    "kindLabel": {
+      "principle": "Principe",
+      "exercise": "Exercice",
+      "habit": "Habitude"
+    }
   },
   "guide": {
     "journey": {
@@ -826,7 +839,8 @@
     "title": "Informations légales",
     "terms": "Conditions d'utilisation",
     "privacy": "Politique de confidentialité",
-    "notice": "Mentions légales"
+    "notice": "Mentions légales",
+    "sales": "Conditions de vente"
   },
   "feedback": {
     "open": "Donner mon avis",
@@ -843,5 +857,142 @@
     "written": "Rédigé par l'IA",
     "coachIsAi": "Coach Edge est une IA",
     "coachMayErr": "Ses réponses peuvent contenir des erreurs : vérifie toute information importante."
+  },
+  "subscription": {
+    "title": "Choisis ta formule",
+    "intro": "Le même rituel quotidien dans les deux formules. Premium ajoute la personnalisation et le coach.",
+    "blockedTitle": "Ton essai est terminé",
+    "blockedBody": "Choisis une formule pour continuer ton rituel. Tes données sont conservées : rien n'est supprimé.",
+    "annual": "Annuel",
+    "monthly": "Mensuel",
+    "perYear": "{{price}} par an",
+    "perMonth": "{{price}} par mois",
+    "saving": "−{{percent}} % par rapport au mensuel",
+    "cta": "Continuer avec {{plan}} ({{period}})",
+    "standard": {
+      "name": "Standard",
+      "features": {
+        "ritual": "Le rituel quotidien complet : principe, exercice, check-in, rappels, plan adapté chaque soir",
+        "guide": "Le guide quotidien",
+        "habits3": "3 habitudes",
+        "program": "Ton programme de 28 jours, puis le catalogue",
+        "library": "La bibliothèque de lancement",
+        "progress7": "Ta série et tes 7 derniers jours",
+        "review": "Un bilan chiffré chaque semaine",
+        "notes": "Ton carnet"
+      }
+    },
+    "premium": {
+      "name": "Premium",
+      "features": {
+        "allStandard": "Tout Standard",
+        "habits6": "6 habitudes et le carnet d'habitude",
+        "programs": "Les 4 programmes, à changer quand tu veux",
+        "newContent": "Tous les nouveaux contenus",
+        "progressFull": "Ta progression complète",
+        "reviewAi": "Un bilan rédigé par l'IA, avec des propositions",
+        "aiPlan": "Des consignes et des exercices choisis pour ton objectif",
+        "coach": "Coach Edge"
+      }
+    },
+    "launch": {
+      "title": "Janvier 1 %",
+      "body": "Premium annuel à {{intro}} la première année au lieu de {{price}}, puis {{price}} par an."
+    },
+    "founders": {
+      "title": "Offre Fondateurs",
+      "body": "Premium à vie pour {{price}}, en une fois.",
+      "remaining_one": "Il reste {{count}} place sur {{places}}.",
+      "remaining_other": "Il reste {{count}} places sur {{places}}.",
+      "cancelRunning": "Tu as un abonnement en cours : l'achat à vie ne l'arrête pas. Résilie-le depuis les réglages de ton store pour ne pas payer deux fois.",
+      "cta": "Devenir Fondateur"
+    },
+    "restore": "Restaurer mes achats",
+    "restored": "Tes achats sont restaurés.",
+    "restoreUnavailable": "La restauration des achats arrive avec le paiement par le store.",
+    "storeUnavailable": "Le paiement par le store n'est pas encore ouvert.",
+    "thanks": "Merci ! Ta formule est active.",
+    "legal": "Abonnement renouvelé automatiquement à la fin de chaque période, sauf résiliation au moins 24 heures avant. Tu peux le gérer et le résilier à tout moment depuis les réglages de ton store.",
+    "demoNote": "Prix et achats de démonstration : aucun paiement réel.",
+    "mine": "Mon abonnement",
+    "change": "Changer de formule",
+    "manage": "Gérer l'abonnement",
+    "status": {
+      "trial": "Essai de Premium jusqu'au {{date}}",
+      "beta": "Premium offert aux bêta-testeurs jusqu'au {{date}}",
+      "lifetime": "Premium à vie (Fondateur)",
+      "admin": "Premium offert jusqu'au {{date}}",
+      "adminNoEnd": "Premium offert",
+      "paid": "{{plan}} {{period}}, renouvelé le {{date}}",
+      "paidCanceled": "{{plan}} {{period}}, résilié : actif jusqu'au {{date}}",
+      "none": "Aucune formule active"
+    },
+    "demoTitle": "Démonstration (local)",
+    "demoHint": "Visible seulement quand le réglage serveur allow_plan_toggle est actif.",
+    "demoEndTrial": "Terminer l'essai maintenant"
+  },
+  "premium": {
+    "badge": "Premium",
+    "learnMore": "Découvrir Premium",
+    "seePlans": "Voir les formules",
+    "alsoTitle": "Premium, c'est aussi",
+    "nothingLost": "Tes données restent les tiennes : rien n'est supprimé quand tu changes de formule.",
+    "features": {
+      "habits": {
+        "title": "Jusqu'à 6 habitudes",
+        "short": "Jusqu'à 6 habitudes au lieu de 3.",
+        "body": "Avec Standard, 3 habitudes restent actives en même temps : c'est déjà beaucoup pour durer. Premium en permet 6, et garde celles que tu as mises en pause prêtes à reprendre."
+      },
+      "programs": {
+        "title": "Les 4 programmes",
+        "short": "Les 4 programmes de 28 jours, à changer quand tu veux.",
+        "body": "Avec Standard, tu suis le programme choisi à ton inscription, puis le catalogue. Premium ouvre les 4 programmes et le changement libre."
+      },
+      "habitNotes": {
+        "title": "Le carnet d'habitude",
+        "short": "Un carnet pour chaque habitude.",
+        "body": "Note ce qui marche, ce qui bloque, tes idées pour chaque habitude. Tes notes déjà écrites restent lisibles avec Standard."
+      },
+      "progress": {
+        "title": "Ta progression complète",
+        "short": "30 jours, taux d'habitudes, trajectoire de l'objectif, énergie et réflexions.",
+        "body": "Standard montre ta série, tes 7 derniers jours et où tu en es de ton objectif. Premium ajoute 30 jours, le taux de chaque habitude, la trajectoire de l'objectif, ton énergie et tes réflexions."
+      },
+      "review": {
+        "title": "Un bilan avec des propositions",
+        "short": "Un bilan rédigé par l'IA, avec des ajustements à accepter ou non.",
+        "body": "Standard te donne le résumé chiffré de ta semaine. Premium le rédige pour toi et te propose des ajustements, que tu acceptes ou refuses."
+      },
+      "coach": {
+        "title": "Coach Edge",
+        "short": "Coach Edge, ton coach conversationnel.",
+        "body": "Un coach qui connaît ton programme et ton objectif, et qui peut adapter ta journée avec ton accord."
+      },
+      "content": {
+        "title": "Tous les nouveaux contenus",
+        "short": "Tous les contenus ajoutés après le lancement.",
+        "body": "Les nouveaux principes, exercices, habitudes et programmes arrivent dans Premium. Standard garde la bibliothèque de lancement."
+      }
+    }
+  },
+  "habitChoice": {
+    "title_one": "Choisis ton habitude",
+    "title_other": "Choisis tes {{count}} habitudes",
+    "body_one": "Avec Standard, {{count}} habitude reste active. Les autres sont en pause, pas supprimées.",
+    "body_other": "Avec Standard, {{count}} habitudes restent actives. Les autres sont en pause, pas supprimées.",
+    "limit_one": "{{count}} habitude au maximum.",
+    "limit_other": "{{count}} habitudes au maximum.",
+    "save_one": "Garder cette habitude",
+    "save_other": "Garder ces {{count}} habitudes",
+    "note": "Tes habitudes en pause reviennent avec Premium, ou quand tu en retires une.",
+    "cardTitle": "Choisis les habitudes à garder",
+    "cardBody": "Ta formule compte 3 habitudes : quelques-unes sont en pause en attendant ton choix."
+  },
+  "blocked": {
+    "notes": "Mon carnet",
+    "account": "Mon compte",
+    "notesTitle": "Mon carnet",
+    "notesIntro": "Tes notes restent lisibles. Pour en écrire de nouvelles, choisis une formule.",
+    "accountTitle": "Mon compte"
   }
 }

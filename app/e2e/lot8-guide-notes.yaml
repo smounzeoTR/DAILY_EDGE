@@ -171,6 +171,10 @@ appId: host.exp.Exponent
     element: 'Retour'
     direction: DOWN
 - tapOn: 'Retour'
+# The library keeps its scroll position when coming back from a sheet
+- scrollUntilVisible:
+    element: 'Mes notes'
+    direction: UP
 - tapOn: 'Mes notes'
 - extendedWaitUntil:
     visible: 'Exercice : Écrire son objectif principal\. Je le relis chaque lundi matin\.'
@@ -203,6 +207,10 @@ appId: host.exp.Exponent
     direction: DOWN
 - tapOn: 'Retour'
 - tapOn: 'Bibliothèque.*'
+# The library keeps its scroll position when coming back from a sheet
+- scrollUntilVisible:
+    element: 'Mes notes'
+    direction: UP
 - tapOn: 'Mes notes'
 - extendedWaitUntil:
     visible: 'Habitude : .*Idée : un podcast sur la lecture\.'

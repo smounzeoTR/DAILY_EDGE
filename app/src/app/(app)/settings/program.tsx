@@ -7,10 +7,11 @@ import { Alert, Pressable, StyleSheet, View } from 'react-native';
 
 import { SplashView } from '@/components/SplashView';
 import { AppText, Button, Screen } from '@/components/ui';
+import { PremiumNotice } from '@/features/subscription/PremiumNotice';
 import { resolveLanguage } from '@/i18n/language';
 import { localized } from '@/i18n/localize';
 import { useUserId } from '@/lib/auth/AuthProvider';
-import { generatePlan, queryKeys, usePrograms, useProfile } from '@/lib/queries';
+import { generatePlan, queryKeys, useProfile, usePrograms, useSubscription } from '@/lib/queries';
 import { supabase } from '@/lib/supabase';
 import { radius, spacing, useTheme } from '@/theme';
 
@@ -22,9 +23,12 @@ export default function ProgramSettings() {
   const queryClient = useQueryClient();
   const profile = useProfile(userId).data;
   const programs = usePrograms().data;
+  const subscription = useSubscription(userId).data;
   const [error, setError] = useState<string | null>(null);
 
-  if (!profile || !programs) return <SplashView />;
+  if (!profile || !programs || !subscription) return <SplashView />;
+  // Standard: the program chosen at the onboarding, no change (Premium)
+  const canChange = subscription.entitlement === 'premium';
 
   const change = (programId: string, name: string) => {
     Alert.alert(t('settings.programConfirmTitle', { name }), t('settings.programConfirmBody'), [
@@ -60,35 +64,38 @@ export default function ProgramSettings() {
         </AppText>
       </View>
       {error ? <AppText tone="danger">{error}</AppText> : null}
-      {programs.map((p) => {
-        const selected = p.id === profile.program_id;
-        const name = localized(p, 'name', language);
-        return (
-          <Pressable
-            key={p.id}
-            accessibilityRole="radio"
-            accessibilityState={{ selected }}
-            accessibilityLabel={name}
-            disabled={selected}
-            onPress={() => change(p.id, name)}
-            style={[
-              styles.option,
-              {
-                borderColor: selected ? colors.primary : colors.border,
-                backgroundColor: selected ? colors.primarySoft : colors.card,
-              },
-            ]}
-          >
-            <AppText variant="caption" tone="link">
-              {selected ? `${p.id} · ${t('onboarding.program.selected')}` : p.id}
-            </AppText>
-            <AppText variant="bodyStrong">{name}</AppText>
-            <AppText variant="caption" tone="secondary">
-              {localized(p, 'description', language)}
-            </AppText>
-          </Pressable>
-        );
-      })}
+      {canChange ? null : <PremiumNotice feature="programs" />}
+      {programs
+        .filter((p) => canChange || p.id === profile.program_id)
+        .map((p) => {
+          const selected = p.id === profile.program_id;
+          const name = localized(p, 'name', language);
+          return (
+            <Pressable
+              key={p.id}
+              accessibilityRole="radio"
+              accessibilityState={{ selected }}
+              accessibilityLabel={name}
+              disabled={selected}
+              onPress={() => change(p.id, name)}
+              style={[
+                styles.option,
+                {
+                  borderColor: selected ? colors.primary : colors.border,
+                  backgroundColor: selected ? colors.primarySoft : colors.card,
+                },
+              ]}
+            >
+              <AppText variant="caption" tone="link">
+                {selected ? `${p.id} · ${t('onboarding.program.selected')}` : p.id}
+              </AppText>
+              <AppText variant="bodyStrong">{name}</AppText>
+              <AppText variant="caption" tone="secondary">
+                {localized(p, 'description', language)}
+              </AppText>
+            </Pressable>
+          );
+        })}
     </Screen>
   );
 }

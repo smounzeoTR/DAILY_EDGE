@@ -1,6 +1,8 @@
 // Normalized catalogue model, mirrors the content tables.
 
 export type ContentStatus = 'draft' | 'review' | 'published' | 'retired';
+// Lot 11: « Niveau » column (Standard / Premium)
+export type ContentTier = 'standard' | 'premium';
 export type Domain =
   | 'clarity_goals'
   | 'discipline_habits'
@@ -36,6 +38,7 @@ export type Principle = {
   titleEn: string;
   summaryEn: string;
   status: ContentStatus;
+  tier: ContentTier;
   sourceIds: string[];
 };
 
@@ -60,6 +63,7 @@ export type Exercise = {
   repeatAfterDays: number | null;
   proofType: ProofType;
   status: ContentStatus;
+  tier: ContentTier;
 };
 
 export type HabitTemplate = {
@@ -78,6 +82,7 @@ export type HabitTemplate = {
   minimalVersionEn: string;
   personas: Persona[];
   status: ContentStatus;
+  tier: ContentTier;
 };
 
 export type Program = {
@@ -89,6 +94,7 @@ export type Program = {
   persona: Persona;
   durationDays: number;
   status: ContentStatus;
+  tier: ContentTier;
 };
 
 export type ProgramStep = {
