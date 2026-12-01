@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 import {
+  checkLegalDrafts,
   authDiff,
   checkFunctionSecrets,
   checkMakeValues,
@@ -316,5 +317,15 @@ describe('secrets of the local stack', () => {
     expect(checkFunctionSecrets({ ...good, REVENUECAT_WEBHOOK_AUTH: '' }, 'recette')).toContain(
       'REVENUECAT_WEBHOOK_AUTH manquant (achats)',
     );
+  });
+});
+
+describe('checkLegalDrafts', () => {
+  it('refuses placeholders and the draft notice, accepts Markdown links', () => {
+    const errors = checkLegalDrafts([
+      { name: 'CGU.md', text: '# CGU\n\nProjet à faire relire par un avocat.\nRCS \\[ville\\]' },
+      { name: 'ok.md', text: 'Voir la [politique](/confidentialite).' },
+    ]);
+    expect(errors).toEqual(['CGU.md:3 : mention de projet', 'CGU.md:4 : crochet à compléter']);
   });
 });

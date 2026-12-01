@@ -418,3 +418,17 @@ export function localOnlySecrets(configToml: string): string[] {
 export function remoteLocalOnlySecrets(remoteNames: string[], localOnly: string[]): string[] {
   return remoteNames.filter((name) => localOnly.includes(name)).sort();
 }
+
+// Legal drafts (docs/legal/*.md, published on the site): production refuses a placeholder left
+// between brackets ("[SIREN]", escaped "\\[" in Markdown) or the draft notice. Markdown links
+// ("[text](url)") are allowed.
+export function checkLegalDrafts(files: { name: string; text: string }[]): string[] {
+  const errors: string[] = [];
+  for (const { name, text } of files) {
+    text.split('\n').forEach((line, i) => {
+      if (/\[(?![^\]]*\]\()/.test(line)) errors.push(`${name}:${i + 1} : crochet à compléter`);
+      if (/projet à faire relire/i.test(line)) errors.push(`${name}:${i + 1} : mention de projet`);
+    });
+  }
+  return errors;
+}

@@ -1,39 +1,44 @@
 ---
 import { pricing, siteMode } from '../../config';
+import { januaryOfferShown } from '../../mode';
 import Card from '../Card.astro';
 import Section from '../Section.astro';
 
-interface Props {
-  /** Real remaining Founders seats (launch mode); the counter is hidden without it */
-  foundersRemaining?: number | undefined;
-}
-
-const { foundersRemaining } = Astro.props;
-
-const free = [
-  'Le programme de 28 jours adapté à ta situation',
-  'Le principe, l’exercice et les habitudes du jour',
+// No free plan: "offert" is only said of the 14-day trial (docs/cahier-des-charges-site.md § 4)
+const standard = [
+  'Le rituel quotidien complet : principe, exercice et check-in du soir',
   'Le plan ajusté chaque soir selon ton énergie et ton temps',
-  'La bibliothèque complète et ton suivi de progression',
+  '3 habitudes et leur carnet',
+  'Le programme recommandé pour toi et la bibliothèque de lancement',
+  'Ta progression sur 7 jours et le bilan chiffré de ta semaine',
 ];
 
 const premium = [
-  'Tout le gratuit',
-  'Le plan personnalisé par l’IA et le « pourquoi aujourd’hui » rédigé pour toi',
-  'Le bilan de ta semaine, rédigé',
+  'Tout Standard',
+  '6 habitudes et les 4 programmes de 28 jours',
+  'Tous les nouveaux contenus',
+  'Ta progression complète',
+  'Le bilan de ta semaine rédigé par l’IA et des consignes personnalisées',
   'Coach Edge, ton assistant IA',
 ];
+
+const january = januaryOfferShown(siteMode, pricing.january.until);
 ---
 
-<Section id="prix" eyebrow="Prix" title="Commence gratuitement">
+<Section id="prix" eyebrow="Prix" title="Deux formules, un essai de 14 jours">
+  <p class="trial">
+    {pricing.trialDays} jours de Premium offerts, sans carte bancaire. Ensuite, tu choisis ta
+    formule.
+  </p>
   <div class="plans">
     <Card as="article" padding="lg">
-      <h3>Gratuit</h3>
+      <h3>Standard</h3>
       <p class="price">
-        <span class="amount">0 €</span>
+        <span class="amount">{pricing.standard.yearly}</span> par an
+        <span class="alt">ou {pricing.standard.monthly} par mois</span>
       </p>
       <ul class="features">
-        {free.map((item) => (
+        {standard.map((item) => (
           <li>{item}</li>
         ))}
       </ul>
@@ -41,10 +46,9 @@ const premium = [
     <Card as="article" padding="lg" class="premium">
       <h3>Premium</h3>
       <p class="price">
-        <span class="amount">{pricing.yearly}</span> par an
-        <span class="alt">ou {pricing.monthly} par mois</span>
+        <span class="amount">{pricing.premium.yearly}</span> par an
+        <span class="alt">ou {pricing.premium.monthly} par mois</span>
       </p>
-      <p class="trial">{pricing.trialDays} jours de Premium offerts, sans carte bancaire</p>
       <ul class="features">
         {premium.map((item) => (
           <li>{item}</li>
@@ -52,24 +56,25 @@ const premium = [
       </ul>
     </Card>
   </div>
-  {siteMode === 'launch' ? (
-    <Card as="aside" padding="lg" class="founders" aria-labelledby="fondateurs-titre">
+  {january && (
+    <Card as="aside" padding="lg" class="offer" aria-labelledby="janvier-titre">
+      <h3 id="janvier-titre">Janvier 1 %</h3>
+      <p>
+        Premium à <strong>{pricing.january.price}</strong> la première année au lieu de{' '}
+        {pricing.premium.yearly} (abonnement annuel souscrit avant le 31 janvier), puis{' '}
+        {pricing.premium.yearly} par an.
+      </p>
+    </Card>
+  )}
+  {siteMode === 'waitlist' && (
+    <Card as="aside" padding="lg" class="offer" aria-labelledby="fondateurs-titre">
       <h3 id="fondateurs-titre">Offre Fondateurs</h3>
       <p>
-        Premium à vie pour <strong>{pricing.founders.price}</strong>, réservé aux{' '}
-        {pricing.founders.seats} premiers.
+        Les inscrits de la liste d’attente auront accès, du 4 au 31 janvier, à l’offre Fondateurs :
+        Premium à vie pour <strong>{pricing.founders.price}</strong>, {pricing.founders.seats}{' '}
+        places.
       </p>
-      {foundersRemaining !== undefined && (
-        <p class="remaining">
-          {foundersRemaining} places restantes sur {pricing.founders.seats}
-        </p>
-      )}
     </Card>
-  ) : (
-    <p class="teaser">
-      Les 100 premiers de la liste d’attente recevront l’offre Fondateurs 48 heures avant tout le
-      monde.
-    </p>
   )}
 </Section>
 
@@ -118,15 +123,7 @@ const premium = [
     padding-left: var(--space-5);
   }
 
-  #prix :global(.founders) {
+  #prix :global(.offer) {
     border-left: 6px solid var(--color-accent);
-  }
-
-  .remaining {
-    font-weight: 600;
-  }
-
-  .teaser {
-    color: var(--color-text-muted);
   }
 </style>

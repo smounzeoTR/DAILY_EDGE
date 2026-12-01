@@ -16,3 +16,9 @@ export function resolveSiteMode(input: {
     throw new Error(`invalid SITE_LAUNCH_AT: ${input.launchAt}`);
   return (input.now ?? new Date()).getTime() >= launchAt.getTime() ? 'launch' : 'waitlist';
 }
+
+// "Janvier 1 %" box: launch mode only, until the end of the offer (decided at build time; the
+// site workflow rebuilds daily, docs/exploitation.md)
+export function januaryOfferShown(mode: SiteMode, until: string, now: Date = new Date()): boolean {
+  return mode === 'launch' && now.getTime() < new Date(until).getTime();
+}

@@ -30,11 +30,11 @@ import Card from './Card.astro';
     <input id="lien-parrainage" class="link" type="text" readonly data-place-link />
     <div class="share">
       <Button data-share="copy">Copier le lien</Button>
-      <Button variant="secondary" href="#" data-share="linkedin" target="_blank" rel="noopener">
-        Partager sur LinkedIn
-      </Button>
       <Button variant="secondary" href="#" data-share="whatsapp" target="_blank" rel="noopener">
         Partager sur WhatsApp
+      </Button>
+      <Button variant="secondary" data-share="native" hidden>
+        Partager (Instagram…)
       </Button>
     </div>
     <p class="copied" role="status" aria-live="polite" data-share-status></p>

@@ -5,9 +5,14 @@ export interface FaqItem {
 
 export const faq: FaqItem[] = [
   {
-    question: 'Daily Edge est-il gratuit ?',
+    question: 'Que se passe-t-il après les 14 jours d’essai ?',
     answer:
-      'Oui. Le programme de 28 jours, le principe et l’exercice du jour, les habitudes et le check-in du soir sont gratuits, sans limite de durée. Premium ajoute la personnalisation par l’IA, le bilan de la semaine rédigé et Coach Edge. Les 14 premiers jours de Premium sont offerts, sans carte bancaire.',
+      'Tu essaies Premium pendant 14 jours, sans carte bancaire. Ensuite, tu choisis ta formule : Standard (69 € par an ou 7,99 € par mois) ou Premium (119 € par an ou 14,99 € par mois). Sans abonnement, tes données sont conservées et tu retrouves tout dès que tu t’abonnes. Rien n’est prélevé sans ton accord.',
+  },
+  {
+    question: 'Quelle différence entre Standard et Premium ?',
+    answer:
+      'Standard contient le rituel quotidien complet : le principe, l’exercice, le check-in du soir, 3 habitudes et leur carnet, le programme recommandé pour toi, la bibliothèque de lancement et ta progression sur 7 jours. Premium ajoute 6 habitudes, les 4 programmes, tous les nouveaux contenus, ta progression complète, le bilan de la semaine rédigé par l’IA et Coach Edge.',
   },
   {
     question: 'Combien de temps faut-il y consacrer chaque jour ?',
@@ -32,12 +37,7 @@ export const faq: FaqItem[] = [
   {
     question: 'Comment annuler mon abonnement ?',
     answer:
-      'En deux gestes, depuis les réglages d’abonnement de ton téléphone (App Store ou Google Play). Tu gardes Premium jusqu’à la fin de la période payée. Pour la liste d’attente, chaque e-mail contient un lien de désinscription.',
-  },
-  {
-    question: 'Quand l’app sera-t-elle disponible ?',
-    answer:
-      'Le 4 janvier 2027, sur iPhone et Android. Les 100 premiers de la liste d’attente accèdent à la bêta en priorité, puis reçoivent l’offre Fondateurs 48 heures avant tout le monde.',
+      'En deux gestes, depuis les réglages d’abonnement de ton téléphone (App Store ou Google Play). Tu gardes ta formule jusqu’à la fin de la période payée. Pour la liste d’attente, chaque e-mail contient un lien de désinscription.',
   },
   {
     question: 'Comment gagner des places dans la liste d’attente ?',

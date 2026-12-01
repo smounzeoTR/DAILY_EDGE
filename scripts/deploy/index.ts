@@ -32,6 +32,7 @@ import {
   authConfig,
   authDiff,
   checkFunctionSecrets,
+  checkLegalDrafts,
   checkMakeValues,
   checkSenders,
   checkSettings,
@@ -258,6 +259,19 @@ if (step === 'check') {
     jwtErrors.length === 0,
     `vérification du JWT des fonctions (config.toml)${jwtErrors.length ? ` : ${jwtErrors.join(' ; ')}` : ''}`,
   );
+  if (target === 'production') {
+    const legalDir = join(root, 'docs/legal');
+    const legal = existsSync(legalDir)
+      ? readdirSync(legalDir)
+          .filter((f) => f.endsWith('.md'))
+          .map((name) => ({ name, text: readFileSync(join(legalDir, name), 'utf8') }))
+      : [];
+    const legalErrors = checkLegalDrafts(legal);
+    report(
+      legal.length > 0 && legalErrors.length === 0,
+      `pages légales finalisées (docs/legal)${legalErrors.length ? ` : ${legalErrors.length} point(s), dont ${legalErrors.slice(0, 5).join(' ; ')}` : ''}`,
+    );
+  }
   const settingErrors = checkSettings(settingsFile());
   report(
     settingErrors.length === 0,

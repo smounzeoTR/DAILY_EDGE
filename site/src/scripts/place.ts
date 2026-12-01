@@ -21,8 +21,6 @@ export function showPlace(place: Place) {
         ? 'Déjà 1 ami confirmé.'
         : `Déjà ${place.confirmed_referrals} amis confirmés.`;
   root.querySelector<HTMLInputElement>('[data-place-link]')!.value = link;
-  root.querySelector<HTMLAnchorElement>('[data-share="linkedin"]')!.href =
-    `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(link)}`;
   root.querySelector<HTMLAnchorElement>('[data-share="whatsapp"]')!.href =
     `https://wa.me/?text=${encodeURIComponent(`${text} ${link}`)}`;
 
@@ -39,10 +37,20 @@ export function showPlace(place: Place) {
     track('referral_shared', { channel: 'copy' });
   });
 
-  for (const channel of ['linkedin', 'whatsapp'] as const) {
-    root
-      .querySelector(`[data-share="${channel}"]`)!
-      .addEventListener('click', () => track('referral_shared', { channel }));
+  root
+    .querySelector('[data-share="whatsapp"]')!
+    .addEventListener('click', () => track('referral_shared', { channel: 'whatsapp' }));
+
+  // System share sheet (Instagram, Messages…), only where the browser offers it
+  const native = root.querySelector<HTMLElement>('[data-share="native"]')!;
+  if (typeof navigator.share === 'function') {
+    native.hidden = false;
+    native.addEventListener('click', () => {
+      navigator
+        .share({ title: 'Daily Edge', text, url: link })
+        .then(() => track('referral_shared', { channel: 'native' }))
+        .catch(() => undefined);
+    });
   }
   root.hidden = false;
   root.querySelector<HTMLElement>('[data-place-title]')!.focus();
