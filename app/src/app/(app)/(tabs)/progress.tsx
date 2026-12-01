@@ -30,14 +30,11 @@ import {
   fetchReflections,
   REFLECTIONS_PAGE,
   useActiveGoal,
-  useCheckinsSince,
   useDoneDays,
-  useHabitLogs,
-  usePlansSince,
   useProfile,
+  useProgressOverview,
   useReviews,
   useUserHabits,
-  useSubscription,
 } from '@/lib/queries';
 import { supabase } from '@/lib/supabase';
 import { radius, spacing, useTheme } from '@/theme';
@@ -45,9 +42,10 @@ import { radius, spacing, useTheme } from '@/theme';
 const pct = (rate: number | null) => (rate === null ? '—' : `${Math.round(rate * 100)} %`);
 
 // Evening reflections, paginated
-function useReflections(userId: string) {
+function useReflections(userId: string, enabled: boolean) {
   return useInfiniteQuery({
     queryKey: ['reflections', userId],
+    enabled,
     initialPageParam: 0,
     queryFn: async ({ pageParam }) => (await fetchReflections(pageParam)) ?? [],
     getNextPageParam: (last, all) => (last.length === REFLECTIONS_PAGE ? all.length : undefined),
@@ -65,15 +63,12 @@ export default function Progress() {
   const timezone = profile?.timezone ?? 'Europe/Paris';
   const today = localToday(timezone, new Date());
   const doneDays = useDoneDays(userId);
-  const plans = usePlansSince(userId, addDays(today, -29));
+  // The server decides the window (7 or 30 days) and the Premium data (lot 11)
+  const overview = useProgressOverview(userId, today);
   const habits = useUserHabits(userId);
-  const logs = useHabitLogs(userId, addDays(today, -61));
   const goal = useActiveGoal(userId);
-  const energy = useCheckinsSince(userId, addDays(today, -13));
-  const reflections = useReflections(userId);
-  const subscription = useSubscription(userId).data;
-  // Unknown (loading, offline): full view; the data is the user's anyway
-  const full = subscription ? subscription.entitlement === 'premium' : true;
+  const full = overview.data?.entitlement === 'premium';
+  const reflections = useReflections(userId, full);
   const reviews = useReviews(userId);
   const reflectionItems = reflections.data?.pages.flat() ?? [];
   const [goalInput, setGoalInput] = useState<string | null>(null);
@@ -81,21 +76,14 @@ export default function Progress() {
   // Refresh on every visit (an exercise may have been done on Today)
   useFocusEffect(
     useCallback(() => {
-      for (const key of [
-        'doneDays',
-        'plansSince',
-        'habitLogs',
-        'goal',
-        'checkinsSince',
-        'reflections',
-      ]) {
+      for (const key of ['doneDays', 'progressOverview', 'goal', 'reflections']) {
         void queryClient.invalidateQueries({ queryKey: [key, userId] });
       }
     }, [queryClient, userId]),
   );
   const [goalError, setGoalError] = useState<string | null>(null);
 
-  if (!profile || doneDays.isPending || plans.isPending || habits.isPending || logs.isPending) {
+  if (!profile || doneDays.isPending || overview.isPending || habits.isPending) {
     return <SplashView />;
   }
 
@@ -103,7 +91,7 @@ export default function Progress() {
     ? localToday(timezone, new Date(profile.onboarded_at))
     : null;
   const series = streak(doneDays.data ?? [], today, startedOn);
-  const dayPlans = (plans.data ?? []).map((p) => ({ date: p.date, items: p.plan_items }));
+  const dayPlans = (overview.data?.plans ?? []).map((p) => ({ date: p.date, items: p.plan_items }));
   const rate7 = completionRate(dayPlans, today, 7);
   const rate30 = completionRate(dayPlans, today, 30);
 
@@ -114,7 +102,7 @@ export default function Progress() {
       frequency: h.frequency,
       startedOn: localToday(timezone, new Date(h.created_at)),
     })),
-    (logs.data ?? []).map((l) => ({
+    (overview.data?.habit_logs ?? []).map((l) => ({
       habitId: l.user_habit_id,
       date: l.date,
       done: l.done,
@@ -137,7 +125,7 @@ export default function Progress() {
       )
     : null;
 
-  const energyByDate = new Map((energy.data ?? []).map((c) => [c.date, c.energy]));
+  const energyByDate = new Map((overview.data?.energy ?? []).map((c) => [c.date, c.energy]));
   const energyValues = Array.from(
     { length: 14 },
     (_, i) => energyByDate.get(addDays(today, i - 13)) ?? null,
@@ -307,7 +295,7 @@ export default function Progress() {
         </Card>
       ) : null}
 
-      {full && profile.consent_checkin ? (
+      {full && profile.consent_checkin && overview.data?.energy ? (
         <Card>
           <AppText variant="bodyStrong">{t('progress.energy')}</AppText>
           <EnergyLine values={energyValues} label={t('progress.energyA11y')} />

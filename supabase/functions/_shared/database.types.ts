@@ -1987,6 +1987,7 @@ export type Database = {
       finish_guided_tour: { Args: { p_skipped: boolean }; Returns: undefined };
       get_app_flags: { Args: Record<PropertyKey, never>; Returns: Json };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_my_content: { Args: { p_id: string; p_kind: string }; Returns: boolean };
       is_premium: { Args: { p_user_id: string }; Returns: boolean };
       lock_untouched_today_plan: {
         Args: Record<PropertyKey, never>;
@@ -2018,8 +2019,17 @@ export type Database = {
       mark_support_shown: { Args: { p_episode_start: string }; Returns: undefined };
       mark_tip_seen: { Args: { p_tip: string }; Returns: undefined };
       my_done_days: { Args: Record<PropertyKey, never>; Returns: string[] };
+      my_reflections: {
+        Args: { p_page: number };
+        Returns: {
+          date: string;
+          note: string;
+          reflection: string;
+        }[];
+      };
       my_subscription: { Args: Record<PropertyKey, never>; Returns: Json };
       premium_content_counts: { Args: Record<PropertyKey, never>; Returns: Json };
+      progress_overview: { Args: { p_today: string }; Returns: Json };
       purge_assistant_history: { Args: { p_now?: string }; Returns: number };
       purge_deleted_accounts: { Args: { p_now: string }; Returns: number };
       purge_site_abuse_data: { Args: Record<PropertyKey, never>; Returns: undefined };

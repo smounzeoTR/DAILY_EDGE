@@ -68,25 +68,36 @@ function selectFromCatalog(
   return { exerciseIds: ids, candidates: ranked.slice(0, MAX_CANDIDATES_LOGGED) };
 }
 
-// The catalogue the user is entitled to: a Standard account never gets premium content
+// The catalogue the user is entitled to: a Standard account never gets premium content, except
+// the program already in progress (started with Premium), which continues to its last day.
 export function entitledCatalog(
   catalog: EngineInput['catalog'],
   entitlement: EngineInput['entitlement'],
+  currentProgramId: string | null = null,
 ) {
   if (entitlement === 'premium') return catalog;
-  const programs = catalog.programs.filter((p) => p.tier === 'standard');
+  const programs = catalog.programs.filter(
+    (p) => p.tier === 'standard' || p.id === currentProgramId,
+  );
   const programIds = new Set(programs.map((p) => p.id));
+  const programSteps = catalog.programSteps.filter((s) => programIds.has(s.programId));
+  // Exercises of the kept program's steps stay available for that program
+  const stepExercises = new Set(
+    programSteps
+      .filter((s) => s.programId === currentProgramId)
+      .flatMap((s) => [s.mainExerciseId, s.minimalExerciseId]),
+  );
   return {
-    exercises: catalog.exercises.filter((e) => e.tier === 'standard'),
+    exercises: catalog.exercises.filter((e) => e.tier === 'standard' || stepExercises.has(e.id)),
     programs,
-    programSteps: catalog.programSteps.filter((s) => programIds.has(s.programId)),
+    programSteps,
   };
 }
 
 export function buildPlan(rawInput: EngineInput): PlanDecision {
   const input: EngineInput = {
     ...rawInput,
-    catalog: entitledCatalog(rawInput.catalog, rawInput.entitlement),
+    catalog: entitledCatalog(rawInput.catalog, rawInput.entitlement, rawInput.profile.programId),
   };
   const rules: RuleId[] = [];
   const signals = computeSignals(input);
