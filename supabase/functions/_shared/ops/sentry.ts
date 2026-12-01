@@ -1,3 +1,5 @@
+import { denoEnv } from './env.ts';
+
 // Minimal Sentry reporting for the Edge Functions (no SDK): one error event per call, without
 // personal data (message and tags only). Off when SENTRY_DSN_FUNCTIONS is empty.
 export function parseDsn(dsn: string): { url: string; key: string } | null {
@@ -11,7 +13,7 @@ export async function reportError(
   tags: Record<string, string> = {},
 ): Promise<void> {
   console.error(tags.where ?? 'error', error);
-  const dsn = parseDsn(Deno.env.get('SENTRY_DSN_FUNCTIONS') ?? '');
+  const dsn = parseDsn(denoEnv('SENTRY_DSN_FUNCTIONS') ?? '');
   if (!dsn) return;
   const message = error instanceof Error ? error.message : String(error);
   try {
@@ -25,7 +27,7 @@ export async function reportError(
         message: message.slice(0, 300),
         level: 'error',
         platform: 'javascript',
-        environment: Deno.env.get('OPS_ENV_NAME') ?? 'local',
+        environment: denoEnv('OPS_ENV_NAME') ?? 'local',
         tags,
       }),
       signal: AbortSignal.timeout(5000),

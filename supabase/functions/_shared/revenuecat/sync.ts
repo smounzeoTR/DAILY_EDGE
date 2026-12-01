@@ -3,16 +3,17 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import type { Database } from '../database.types.ts';
+import { denoEnv } from '../ops/env.ts';
 import { RevenueCatClient } from './client.ts';
 import { storeStateFrom, type StoreState } from './state.ts';
 
 type Client = SupabaseClient<Database>;
 
 export function revenueCatFromEnv(): RevenueCatClient | null {
-  const key = Deno.env.get('REVENUECAT_SECRET_API_KEY');
-  const project = Deno.env.get('REVENUECAT_PROJECT_ID');
+  const key = denoEnv('REVENUECAT_SECRET_API_KEY');
+  const project = denoEnv('REVENUECAT_PROJECT_ID');
   if (!key || !project) return null;
-  return new RevenueCatClient({ base: Deno.env.get('REVENUECAT_API_BASE'), project, key });
+  return new RevenueCatClient({ base: denoEnv('REVENUECAT_API_BASE'), project, key });
 }
 
 export async function syncUser(
