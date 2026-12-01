@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(10);
+select plan(12);
 
 insert into auth.users (id, email, raw_user_meta_data, encrypted_password) values
   ('00000000-0000-0000-0000-0000000024a1', 'rev24@example.test', '{"timezone":"Europe/Paris"}',
@@ -48,6 +48,12 @@ select throws_ok($$ update public.profiles set review_access = true
   '42501', null, 'review_access not writable by users');
 select throws_ok($$ select public.password_accounts_besides_review() $$,
   '42501', null, 'deployment check not callable by users');
+
+reset role;
+select ok(has_function_privilege('service_role', 'public.uses_password_sign_in(text)', 'execute'),
+  'service role may read the reviewers address rule');
+select ok(has_function_privilege('service_role', 'public.password_accounts_besides_review()', 'execute'),
+  'service role may run the deployment check');
 
 select * from finish();
 rollback;

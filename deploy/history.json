@@ -1,9 +1,9 @@
 {
   "recette": {
     "db": {
-      "fingerprint": "5b0e9d21c812adeb",
-      "at": "2026-12-01T12:15:10.875Z",
-      "commit": "939e70d"
+      "fingerprint": "95761bc66fba4008",
+      "at": "2026-12-01T15:43:38.300Z",
+      "commit": "6a970de"
     },
     "functions": {
       "fingerprint": "b662098afae721ef",
