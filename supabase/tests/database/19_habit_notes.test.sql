@@ -48,7 +48,8 @@ reset role;
 
 delete from public.user_habits where id = '00000000-0000-0000-0000-00000000a191';
 select is(
-  (select count(*)::int from public.notes where entity_type = 'habit'),
+  (select count(*)::int from public.notes
+   where entity_type = 'habit' and entity_id = '00000000-0000-0000-0000-00000000a191'),
   0, 'note deleted with its habit');
 
 select * from finish();
