@@ -4,7 +4,9 @@ import { router, Stack } from 'expo-router';
 import { useEffect } from 'react';
 
 import { useStoreSession } from '@/features/subscription/store';
+import { useTrialNotifications } from '@/features/subscription/trialNotifications';
 import { useUserId } from '@/lib/auth/AuthProvider';
+import { useSubscription } from '@/lib/queries';
 import { useTheme } from '@/theme';
 
 // Tapping a reminder opens its screen (evening reminder -> check-in)
@@ -20,7 +22,10 @@ export default function AppLayout() {
   const { colors } = useTheme();
   useReminderNavigation();
   // Store user = Supabase user; daily server sync (lot 11b)
-  useStoreSession(useUserId(), useQueryClient());
+  const userId = useUserId();
+  useStoreSession(userId, useQueryClient());
+  // End-of-trial reminders, cancelled by any purchase (lot 11c)
+  useTrialNotifications(useSubscription(userId).data);
   return (
     <Stack
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}

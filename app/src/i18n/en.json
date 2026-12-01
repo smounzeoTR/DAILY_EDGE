@@ -999,5 +999,32 @@
     "notesTitle": "My notebook",
     "notesIntro": "Your notes stay readable. To write new ones, choose a plan.",
     "accountTitle": "My account"
+  },
+  "trial": {
+    "banner_one": "Your Premium trial ends tomorrow",
+    "banner_other": "Your Premium trial: {{count}} days left",
+    "choose": "Choose my plan",
+    "notifications": {
+      "d10": {
+        "title": "Your Premium trial is moving on",
+        "body": "5 days of trial left. Choose your plan whenever you like: your ritual goes on."
+      },
+      "d12": {
+        "title": "Your trial ends in 2 days",
+        "body": "Standard or Premium: see what suits you, your data is kept."
+      },
+      "d14": {
+        "title": "Last day of your trial",
+        "body": "Your Premium trial ends today. Choose your plan to carry on tomorrow."
+      },
+      "d15": {
+        "title": "Your trial has ended",
+        "body": "Your notebook and your data are waiting. Choose a plan to resume your ritual."
+      },
+      "d21": {
+        "title": "Your plan is waiting",
+        "body": "Whenever you want to resume, your program is where you left it."
+      }
+    }
   }
 }

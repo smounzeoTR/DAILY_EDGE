@@ -27,6 +27,7 @@ import { LanguageToggle } from '@/components/LanguageToggle';
 import { Logo } from '@/components/Logo';
 import { SplashView } from '@/components/SplashView';
 import { AiWrittenLabel } from '@/components/AiLabel';
+import { showTrialBanner, trialDaysLeft } from '@/features/subscription/trial';
 import { AppText, Button, Card, Screen } from '@/components/ui';
 import { addDays, type HabitFrequency } from '@shared/habits/schedule.ts';
 import {
@@ -497,6 +498,24 @@ export default function Today() {
 
         <OfflineBanner />
         {supportEpisode ? <SupportCard onSeen={() => void supportSeen()} /> : null}
+        {subscription && showTrialBanner(subscription, new Date()) && subscription.trial_ends_at ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${t('trial.banner', {
+              count: trialDaysLeft(subscription.trial_ends_at, new Date()),
+            })} ${t('trial.choose')}`}
+            onPress={() => router.push('/plans')}
+          >
+            <Card>
+              <AppText variant="bodyStrong">
+                {t('trial.banner', {
+                  count: trialDaysLeft(subscription.trial_ends_at, new Date()),
+                })}
+              </AppText>
+              <AppText tone="link">{t('trial.choose')}</AppText>
+            </Card>
+          </Pressable>
+        ) : null}
         {subscription?.habit_choice_pending ? (
           <Pressable
             accessibilityRole="button"

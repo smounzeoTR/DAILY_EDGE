@@ -999,5 +999,32 @@
     "notesTitle": "Mon carnet",
     "notesIntro": "Tes notes restent lisibles. Pour en écrire de nouvelles, choisis une formule.",
     "accountTitle": "Mon compte"
+  },
+  "trial": {
+    "banner_one": "Ton essai Premium se termine demain",
+    "banner_other": "Ton essai Premium : encore {{count}} jours",
+    "choose": "Choisir ma formule",
+    "notifications": {
+      "d10": {
+        "title": "Ton essai Premium avance",
+        "body": "Il te reste 5 jours d'essai. Choisis ta formule quand tu veux : ton rituel continue."
+      },
+      "d12": {
+        "title": "Ton essai se termine dans 2 jours",
+        "body": "Standard ou Premium : regarde ce qui te convient, tes données sont conservées."
+      },
+      "d14": {
+        "title": "Dernier jour de ton essai",
+        "body": "Ton essai Premium se termine aujourd'hui. Choisis ta formule pour continuer demain."
+      },
+      "d15": {
+        "title": "Ton essai est terminé",
+        "body": "Ton carnet et tes données t'attendent. Choisis une formule pour reprendre ton rituel."
+      },
+      "d21": {
+        "title": "Ton plan t'attend",
+        "body": "Quand tu veux reprendre, ton programme est là où tu l'as laissé."
+      }
+    }
   }
 }
