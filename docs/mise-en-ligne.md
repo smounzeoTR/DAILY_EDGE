@@ -124,6 +124,54 @@ npx eas-cli@latest submit --platform ios --profile preview --latest
 
 Dans App Store Connect > TestFlight, ajouter le build au groupe de testeurs internes. Le numéro de build est incrémenté par EAS (`appVersionSource: remote`). La version (`1.0.0`) se change dans `app.json`. Avant le premier envoi, remplir le chiffrement et les étiquettes de confidentialité avec les réponses de `docs/app-store.md`.
 
+## 5 bis. Achats : RevenueCat, App Store Connect et Google Play (lot 11b)
+
+Le paiement passe par les stores ; RevenueCat centralise les achats et prévient le serveur. Le serveur ne fait jamais confiance au contenu d'un événement : il relit l'état du client par l'API REST v2 de RevenueCat, puis met à jour `subscriptions` (`apply_store_state`).
+
+**Produits** (mêmes identifiants sur les deux stores) :
+
+| Identifiant           | Type                                                                         | Prix    | Droit RevenueCat              |
+| --------------------- | ---------------------------------------------------------------------------- | ------- | ----------------------------- |
+| `de_standard_monthly` | abonnement 1 mois                                                            | 7,99 €  | `standard`                    |
+| `de_standard_annual`  | abonnement 1 an                                                              | 69 €    | `standard`                    |
+| `de_premium_monthly`  | abonnement 1 mois                                                            | 14,99 € | `premium` (inclut `standard`) |
+| `de_premium_annual`   | abonnement 1 an, offre de lancement 79 € la 1re année (4 au 31 janvier 2027) | 119 €   | `premium`                     |
+| `de_premium_lifetime` | achat unique (non renouvelable)                                              | 249 €   | `premium`, sans échéance      |
+
+App Store : un groupe d'abonnements « Daily Edge », Premium au niveau 1 et Standard au niveau 2 (montée et descente de gamme) ; l'offre de lancement est une offre d'introduction « payée d'avance » d'un an. Google Play : un abonnement par identifiant, chacun avec une offre de base (`monthly` ou `annual`) ; l'offre de lancement est une offre d'introduction de `de_premium_annual`. Le produit Google s'appelle `de_premium_annual:annual` dans RevenueCat : l'app et le serveur ne gardent que la partie avant `:`.
+
+**RevenueCat** : un projet, deux apps (App Store et Play Store), droits `standard` et `premium` (Premium rattaché aux produits Premium et Fondateurs, Standard aux produits Standard **et** Premium), offerings `default` (les 4 abonnements, packages mensuel et annuel) et `fondateurs` (package « lifetime » `de_premium_lifetime`). Webhook : URL `https://<ref>.supabase.co/functions/v1/revenuecat-webhook`, en-tête d'autorisation = valeur de `REVENUECAT_WEBHOOK_AUTH`, environnements sandbox et production.
+
+**Clés** :
+
+| Variable                             | Où                                              | Valeur                                                           |
+| ------------------------------------ | ----------------------------------------------- | ---------------------------------------------------------------- |
+| `EXPO_PUBLIC_REVENUECAT_IOS_KEY`     | EAS, environnements preview et production       | clé publique SDK App Store (`appl_…`)                            |
+| `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` | EAS, environnements preview et production       | clé publique SDK Play Store (`goog_…`)                           |
+| `REVENUECAT_PROJECT_ID`              | `.env.<env>` puis `deploy secrets`              | identifiant du projet RevenueCat                                 |
+| `REVENUECAT_SECRET_API_KEY`          | `.env.<env>` puis `deploy secrets`              | clé secrète API v2 (`sk_…`), lecture des clients et des produits |
+| `REVENUECAT_WEBHOOK_AUTH`            | `.env.<env>` puis `deploy secrets`              | `openssl rand -hex 32`, recopiée dans RevenueCat                 |
+| `SENTRY_DSN_FUNCTIONS`               | `.env.<env>` puis `deploy secrets` (facultatif) | DSN Sentry des Edge Functions                                    |
+
+```
+cd ~/DAILY_EDGE/app
+npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_REVENUECAT_IOS_KEY --value appl_... --visibility plaintext
+npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_REVENUECAT_ANDROID_KEY --value goog_... --visibility plaintext
+# idem --environment production
+cd ~/DAILY_EDGE
+npm run deploy -- secrets --env recette --apply
+npm run deploy -- functions --env recette --apply
+```
+
+**Tests** :
+
+- simulateur iOS : fichier StoreKit `app/storekit/DailyEdge.storekit` (voir son README), development build ;
+- bac à sable Apple : comptes de test App Store Connect (Utilisateurs et accès > Bac à sable), build TestFlight ou development build ;
+- Google Play : testeurs de licence (Play Console > Paramètres > Tests de licence), build de test interne ;
+- sans clé RevenueCat (local, Maestro), l'app utilise le store de démonstration (`dev_subscribe`, réglage `allow_plan_toggle`).
+
+**Synchronisation** : webhook (principal) et `sync-subscription`, appelée par l'app après un achat, une restauration, et au démarrage quand la dernière synchronisation date de plus d'un jour. Les erreurs vont dans Sentry (`SENTRY_DSN_FUNCTIONS`) et créent une alerte `store_sync_failed`. Ventes Fondateurs au-delà de 500 (course entre deux achats) : l'achat est honoré et une alerte `founders_oversold` est créée.
+
 ## 6. Production (après la recette contrôlée ensemble)
 
 Mêmes étapes avec `--env production --apply --confirm-production`. Les étapes `db` et `functions` refusent une version qui n'est pas passée en recette (empreintes de `deploy/history.json`, committé après la recette). Puis build avec `--profile production`.
