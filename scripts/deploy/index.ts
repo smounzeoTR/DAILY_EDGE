@@ -300,6 +300,14 @@ if (step === 'check') {
       await sql`select count(*)::int as demo from auth.users where email like '%@daily-edge.local'`;
     const demo = Number(demoRows[0]?.demo ?? 0);
     report(demo === 0, `aucun compte de démonstration (${demo})`);
+    // Password sign-in is reserved to the reviewers' account (review:seed)
+    const hasCheck =
+      await sql`select to_regprocedure('public.password_accounts_besides_review()') is not null as exists`;
+    if (hasCheck[0]?.exists) {
+      const [row] = await sql`select public.password_accounts_besides_review() as n`;
+      const others = Number(row?.n ?? 0);
+      report(others === 0, `aucun compte avec mot de passe hors vérificateurs (${others})`);
+    }
     const toggle = await sql`select to_regclass('public.app_settings') is not null as exists`;
     if (toggle[0]?.exists) {
       const [row] =

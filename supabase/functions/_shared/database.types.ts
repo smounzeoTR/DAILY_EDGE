@@ -1135,6 +1135,7 @@ export type Database = {
           program_day: number;
           program_id: string | null;
           program_start_date: string | null;
+          review_access: boolean;
           role: Database['public']['Enums']['user_role'];
           situation: Database['public']['Enums']['situation'] | null;
           timezone: string;
@@ -1167,6 +1168,7 @@ export type Database = {
           program_day?: number;
           program_id?: string | null;
           program_start_date?: string | null;
+          review_access?: boolean;
           role?: Database['public']['Enums']['user_role'];
           situation?: Database['public']['Enums']['situation'] | null;
           timezone?: string;
@@ -1198,6 +1200,7 @@ export type Database = {
           program_day?: number;
           program_id?: string | null;
           program_start_date?: string | null;
+          review_access?: boolean;
           role?: Database['public']['Enums']['user_role'];
           situation?: Database['public']['Enums']['situation'] | null;
           timezone?: string;
@@ -2065,6 +2068,7 @@ export type Database = {
         }[];
       };
       my_subscription: { Args: Record<PropertyKey, never>; Returns: Json };
+      password_accounts_besides_review: { Args: Record<PropertyKey, never>; Returns: number };
       premium_content_counts: { Args: Record<PropertyKey, never>; Returns: Json };
       progress_overview: { Args: { p_today: string }; Returns: Json };
       purge_assistant_history: { Args: { p_now?: string }; Returns: number };
@@ -2179,6 +2183,7 @@ export type Database = {
           week_start: string;
         }[];
       };
+      uses_password_sign_in: { Args: { p_email: string }; Returns: boolean };
       waitlist_rank: {
         Args: { p_confirmed_referrals: number; p_position: number };
         Returns: number;

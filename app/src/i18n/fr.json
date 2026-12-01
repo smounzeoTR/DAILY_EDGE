@@ -54,7 +54,10 @@
     "resent": "Nouveau code envoyé.",
     "changeEmail": "Changer d'adresse",
     "tooManyRequests": "Trop de demandes d'un coup. Patiente un instant avant de réessayer.",
-    "network": "Connexion impossible. Vérifie ton réseau et réessaie."
+    "network": "Connexion impossible. Vérifie ton réseau et réessaie.",
+    "signIn": "Se connecter",
+    "passwordLabel": "Mot de passe",
+    "wrongPassword": "E-mail ou mot de passe incorrect."
   },
   "domains": {
     "clarity_goals": "Clarté & objectifs",

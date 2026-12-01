@@ -6,7 +6,7 @@ import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Logo } from '@/components/Logo';
 import { AppText, Button, Screen, TextField } from '@/components/ui';
-import { sendCode } from '@/features/auth/sendCode';
+import { passwordSignIn, sendCode, usesPasswordSignIn } from '@/features/auth/sendCode';
 import { authErrorKey, isValidEmail, normalizeEmail } from '@/features/auth/validation';
 import { spacing } from '@/theme';
 
@@ -16,6 +16,8 @@ export default function SignIn() {
   const [email, setEmail] = useState(params.email ?? '');
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  // Only the App Store / Google Play reviewers' address signs in with a password
+  const [password, setPassword] = useState<string | null>(null);
 
   const submit = async () => {
     if (!isValidEmail(email)) {
@@ -25,6 +27,18 @@ export default function SignIn() {
     setError(null);
     setSending(true);
     const normalized = normalizeEmail(email);
+    if (password !== null) {
+      const { error: signInError } = await passwordSignIn(normalized, password);
+      setSending(false);
+      if (signInError) setError(t(authErrorKey(signInError, 'password')));
+      // Signed in: the root layout routes to the app
+      return;
+    }
+    if (await usesPasswordSignIn(normalized)) {
+      setSending(false);
+      setPassword('');
+      return;
+    }
     const { error: sendError } = await sendCode(normalized, i18n.language);
     setSending(false);
     if (sendError) {
@@ -47,7 +61,11 @@ export default function SignIn() {
           </View>
         }
         footer={
-          <Button label={t('auth.sendCode')} onPress={() => void submit()} loading={sending} />
+          <Button
+            label={password === null ? t('auth.sendCode') : t('auth.signIn')}
+            onPress={() => void submit()}
+            loading={sending}
+          />
         }
       >
         <View style={styles.body}>
@@ -62,6 +80,7 @@ export default function SignIn() {
             onChangeText={(value) => {
               setEmail(value);
               setError(null);
+              setPassword(null);
             }}
             autoCapitalize="none"
             autoCorrect={false}
@@ -71,6 +90,24 @@ export default function SignIn() {
             returnKeyType="send"
             onSubmitEditing={() => void submit()}
           />
+          {password !== null ? (
+            <TextField
+              label={t('auth.passwordLabel')}
+              value={password}
+              onChangeText={(value) => {
+                setPassword(value);
+                setError(null);
+              }}
+              secureTextEntry
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="current-password"
+              textContentType="password"
+              returnKeyType="go"
+              autoFocus
+              onSubmitEditing={() => void submit()}
+            />
+          ) : null}
           {error ? (
             <AppText tone="danger" accessibilityRole="text">
               {error}

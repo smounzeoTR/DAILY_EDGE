@@ -54,7 +54,10 @@
     "resent": "New code sent.",
     "changeEmail": "Use another email",
     "tooManyRequests": "Too many requests at once. Please wait a moment before trying again.",
-    "network": "Can't connect. Check your network and try again."
+    "network": "Can't connect. Check your network and try again.",
+    "signIn": "Sign in",
+    "passwordLabel": "Password",
+    "wrongPassword": "Wrong e-mail or password."
   },
   "domains": {
     "clarity_goals": "Clarity & goals",

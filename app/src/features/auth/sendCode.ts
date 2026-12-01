@@ -17,3 +17,13 @@ export function sendCode(email: string, language: string) {
     },
   });
 }
+
+// True only for the App Store / Google Play reviewers' address (server setting)
+export async function usesPasswordSignIn(email: string): Promise<boolean> {
+  const { data, error } = await supabase.rpc('uses_password_sign_in', { p_email: email });
+  return !error && data === true;
+}
+
+export function passwordSignIn(email: string, password: string) {
+  return supabase.auth.signInWithPassword({ email, password });
+}
