@@ -21,7 +21,7 @@ Règle de rédaction : jamais « gratuit » ni « free » pour l'app. Seul l'ess
 
 **Titre (30 caractères max.)** : `Daily Edge : coach quotidien`
 
-**Description courte (80 caractères max.)** : `Un principe, un exercice, trois habitudes. 10 minutes par jour, ajustées le soir.`
+**Description courte (80 caractères max.)** : `Un principe, un exercice, trois habitudes. 10 min par jour, ajustées le soir.`
 
 **Description complète**
 
@@ -50,7 +50,7 @@ Règle de rédaction : jamais « gratuit » ni « free » pour l'app. Seul l'ess
 
 **Title**: `Daily Edge: daily coach`
 
-**Short description**: `One principle, one exercise, three habits. 10 minutes a day, adjusted each night.`
+**Short description**: `One principle, one exercise, three habits. 10 minutes a day, adjusted nightly.`
 
 **Full description**
 
