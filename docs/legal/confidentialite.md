@@ -4,7 +4,7 @@ Cette politique explique quelles données Daily Edge traite, pourquoi, avec qui 
 
 ## 1. Responsable du traitement
 
-**Trasenel**, \[forme sociale\], \[adresse du siège\], RCS \[ville\] \[SIREN\]. Contact pour toute question sur tes données : \[adresse e-mail dédiée, par ex. confidentialite@…\]. \[Délégué à la protection des données : nom et contact, si désigné.\]
+**Trasenel**, SAS, 7 rue Montespan, 91000 Evry-Courcouronnes, RCS Evry 994336303. Contact pour toute question sur tes données : support@dailyedge.fr. 
 
 ## 2. Données traitées
 
@@ -53,15 +53,15 @@ Tes données sont accessibles aux seules personnes habilitées de l'Éditeur, et
 | Prestataire | Rôle | Localisation des données |
 | --- | --- | --- |
 | Supabase | Hébergement de la base de données, authentification, fonctions serveur | Union européenne (Irlande, eu-west-1) |
-| Anthropic (Anthropic Ireland, Limited) | Fonctions IA et Coach Edge (premium, avec consentement) | \[À vérifier : traitement possible aux États-Unis, voir § 6\] |
-| \[Scaleway\] | Envoi des e-mails de connexion et de service | \[France / Union européenne\] |
+| Anthropic (Anthropic Ireland, Limited) | Fonctions IA et Coach Edge (premium, avec consentement) |  |
+| Scaleway | Envoi des e-mails de connexion et de service | France / Union européenne |
 | Sentry (Functional Software) | Journaux d'erreurs, sans données d'identification | Union européenne |
 | PostHog | Mesure d'audience (avec consentement) | Union européenne |
 | Apple | Distribution de l'application | Selon les conditions d'Apple ; Google (Google Play) dans les mêmes conditions |
 
 Tes données ne sont ni vendues, ni louées, ni utilisées à des fins publicitaires. Elles peuvent être communiquées aux autorités lorsque la loi l'impose.
 
-**Abonnements et achats.** Les paiements sont encaissés par Apple (App Store) ou Google (Google Play) ; nous ne recevons jamais tes coordonnées bancaires. Pour activer tes droits, nous recevons, via notre prestataire de gestion des abonnements **RevenueCat** (RevenueCat, Inc., États-Unis), le produit acheté, l'identifiant de transaction, le statut et les dates de l'abonnement, rattachés à un identifiant technique de ton compte. Base légale : exécution du contrat. Conservation : pendant la durée de l'abonnement, puis \[durée légale de conservation des pièces comptables, à valider\]. Transfert hors UE encadré par \[mécanisme à vérifier dans le DPA de RevenueCat\].
+**Abonnements et achats.** Les paiements sont encaissés par Apple (App Store) ou Google (Google Play) ; nous ne recevons jamais tes coordonnées bancaires. Pour activer tes droits, nous recevons, via notre prestataire de gestion des abonnements **RevenueCat** (RevenueCat, Inc., États-Unis), le produit acheté, l'identifiant de transaction, le statut et les dates de l'abonnement, rattachés à un identifiant technique de ton compte. Base légale : exécution du contrat. Conservation : pendant la durée de l'abonnement.
 
 ## 5 bis. Le site dailyedge.fr
 
@@ -69,13 +69,13 @@ Le site traite les données suivantes, en plus de celles de l'application.
 
 | Traitement | Données | Finalité | Base légale | Conservation |
 | --- | --- | --- | --- | --- |
-| Liste d'attente | E-mail, consentement et sa date, code de parrainage, parrain, rang, filleuls confirmés, UTM, page d'arrivée, langue | T'informer du lancement et de la bêta, gérer ton rang et le parrainage | Consentement, confirmé par e-mail (double opt-in) | Jusqu'à ta désinscription, dans la limite de \[durée maximale à fixer\]. Liens de confirmation : 48 h, usage unique. Lien « Ma place » : 90 jours |
+| Liste d'attente | E-mail, consentement et sa date, code de parrainage, parrain, rang, filleuls confirmés, UTM, page d'arrivée, langue | T'informer du lancement et de la bêta, gérer ton rang et le parrainage | Consentement, confirmé par e-mail (double opt-in) | Jusqu'à ta désinscription, dans les limites légales. Liens de confirmation : 48 h, usage unique. Lien « Ma place » : 90 jours |
 | Diagnostic | Réponses (domaine, situation, frein, temps, moment de la journée, auteurs lus), e-mail, profil, programme recommandé, UTM, page d'arrivée, code de parrainage | Afficher et t'envoyer ton résultat ; préremplir l'application si tu t'y connectes avec la même adresse | Exécution de ta demande | 90 jours si l'application ne le reprend pas, puis suppression ; rattaché à ton compte sinon. Un seul e-mail de résultat par adresse et par 24 h |
 | E-mails d'information après le diagnostic | E-mail, profil, programme recommandé, UTM | Recevoir le principe de la semaine et les nouveautés | Consentement facultatif, confirmé par le bouton de l'e-mail de résultat (lien valable 48 h) ; rien n'est transmis à notre outil d'e-mailing sans ce clic | Jusqu'à ta désinscription, possible en un clic dans chaque e-mail |
 | Protection contre les abus | Adresse IP hachée avec un sel quotidien détruit chaque jour (jamais conservée en clair), contrôle anti-robot ALTCHA calculé par ton navigateur et vérifié sur nos serveurs, sans service tiers ni cookie | Sécurité des formulaires | Intérêt légitime (sécurité) | 48 h |
 | Mesure d'audience | Événements de navigation (pages vues, clics sur les boutons, étapes du diagnostic, inscription), sans e-mail ni contenu saisi | Comprendre l'usage du site et l'améliorer | Sans ton accord : mesure anonyme sans cookie. Avec ton accord : consentement | Voir ci-dessous |
 
-**Mesure d'audience (PostHog, instance UE).** Sans ton accord, la mesure est anonyme et sans cookie : PostHog compte les visites à l'aide d'une empreinte calculée sur ses serveurs, qui change chaque jour ; seul un indicateur technique de refus est enregistré dans ton navigateur. Avec ton accord, un identifiant aléatoire est conservé dans ton navigateur pendant \[13 mois au plus\]. Dans les deux cas : adresse IP non conservée, aucune identification, pas d'enregistrement de session, aucun e-mail ni contenu saisi. Ton choix est conservé 6 mois et modifiable à tout moment via « Gérer mes cookies » en bas de page.
+**Mesure d'audience (PostHog, instance UE).** Sans ton accord, la mesure est anonyme et sans cookie : PostHog compte les visites à l'aide d'une empreinte calculée sur ses serveurs, qui change chaque jour ; seul un indicateur technique de refus est enregistré dans ton navigateur. Avec ton accord, un identifiant aléatoire est conservé dans ton navigateur pendant 13 mois au plus. Dans les deux cas : adresse IP non conservée, aucune identification, pas d'enregistrement de session, aucun e-mail ni contenu saisi. Ton choix est conservé 6 mois et modifiable à tout moment via « Gérer mes cookies » en bas de page.
 
 **Stockage dans ton navigateur.**
 
@@ -84,7 +84,7 @@ Le site traite les données suivantes, en plus de celles de l'application.
 | dailyedge.consent | Ton choix sur la mesure d'audience | 6 mois |
 | dailyedge.waitlist.status | Accès à ta page « Ma place » | 90 jours |
 | dailyedge.diagnostic.draft | Réponses du diagnostic en cours, sans l'e-mail | Effacées à l'envoi |
-| Cookie PostHog | Mesure d'audience | Après acceptation seulement, \[13 mois au plus\] |
+| Cookie PostHog | Mesure d'audience | Après acceptation seulement, 13 mois au plus |
 
 **Prestataires propres au site.**
 
@@ -92,15 +92,15 @@ Le site traite les données suivantes, en plus de celles de l'application.
 | --- | --- | --- |
 | Scaleway | E-mails transactionnels (confirmation, résultat) depuis auth.dailyedge.fr | France |
 | Brevo | E-mails d'information depuis news.dailyedge.fr | France |
-| Make | Transfert des contacts confirmés vers Brevo | Union européenne (zone eu1) ; \[durée de conservation des journaux à vérifier\] |
-| PostHog | Mesure d'audience | Union européenne \[localisation exacte à vérifier\] |
-| Cloudflare (Pages) | Hébergement des pages | Réseau mondial, société américaine \[mécanisme de transfert à vérifier, voir § 6\] |
+| Make | Transfert des contacts confirmés vers Brevo | Union européenne (zone eu1) ; 1 mois |
+| PostHog | Mesure d'audience | Union européenne  |
+| Cloudflare (Pages) | Hébergement des pages | Réseau mondial, société américaine |
 
 Pour exercer tes droits sur les données du site : contact@dailyedge.fr.
 
 ## 6. Transferts hors de l'Union européenne
 
-Les données sont hébergées dans l'Union européenne. Lorsqu'un prestataire peut y accéder depuis un pays tiers (notamment le fournisseur d'IA), le transfert est encadré par \[une décision d'adéquation, dont le cadre UE–États-Unis de protection des données, ou des clauses contractuelles types de la Commission européenne — à confirmer pour chaque prestataire\]. Tu peux en obtenir une copie en nous écrivant.
+Les données sont hébergées dans l'Union européenne. Lorsqu'un prestataire peut y accéder depuis un pays tiers (notamment le fournisseur d'IA), le transfert est encadré. Tu peux en obtenir une copie en nous écrivant.
 
 ## 7. Durées de conservation
 
@@ -112,15 +112,15 @@ Les données sont hébergées dans l'Union européenne. Lorsqu'un prestataire pe
 | Conversations avec Coach Edge | 90 jours, puis suppression automatique (ou avant, si tu les supprimes) |
 | Journal des décisions du moteur | 12 mois |
 | Humeur et énergie après retrait du consentement | Effacées si tu le demandes au moment du retrait ; sinon conservées avec ton compte mais plus utilisées pour l'adaptation |
-| Journaux d'erreurs (Sentry) | \[durée configurée, par ex. 90 jours\] |
-| Mesure d'audience (PostHog) | \[durée configurée, par ex. 13 mois au plus\] |
-| Sauvegardes techniques | \[durée de rétention des sauvegardes Supabase\] |
+| Journaux d'erreurs (Sentry) | 90 jours |
+| Mesure d'audience (PostHog) | 13 mois au plus |
+| Sauvegardes techniques | 1 an |
 
 ## 8. Tes droits
 
 Tu disposes des droits d'accès, de rectification, d'effacement, de limitation, d'opposition (aux traitements fondés sur l'intérêt légitime) et à la portabilité de tes données, ainsi que du droit de retirer ton consentement à tout moment, sans remettre en cause les traitements déjà effectués. Tu peux aussi définir des directives sur le sort de tes données après ton décès.
 
-Dans l'application : **Export de mes données** (fichier JSON complet), modification de ton profil et de tes consentements, **Suppression du compte** (Réglages). Pour toute autre demande : \[adresse e-mail confidentialité\]. Nous répondons sous un mois au plus.
+Dans l'application : **Export de mes données** (fichier JSON complet), modification de ton profil et de tes consentements, **Suppression du compte** (Réglages). Pour toute autre demande : contact@dailyedge.fr. Nous répondons sous un mois au plus.
 
 Si tu estimes que tes droits ne sont pas respectés, tu peux introduire une réclamation auprès de la CNIL (www.cnil.fr).
 

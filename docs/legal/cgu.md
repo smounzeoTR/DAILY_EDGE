@@ -8,7 +8,7 @@ Projet à faire relire par un avocat avant publication. Les éléments entre cro
 
 Les présentes conditions générales d'utilisation (« CGU ») encadrent l'utilisation de l'application mobile Daily Edge (le « Service »).
 
-Le Service est édité par **Trasenel**, \[forme sociale\] au capital de \[montant\] €, immatriculée au RCS de \[ville\] sous le numéro \[SIREN\], dont le siège est situé \[adresse\] (l'« Éditeur »). Contact : \[adresse e-mail de contact\].
+Le Service est édité par **Trasenel**, SAS au capital de 1000 €, immatriculée au RCS de Evry sous le numéro 994336303, dont le siège est situé 7 rue Montestpan, 91000 Evry-Courcouronnes (l'« Éditeur »). Contact : contact@trasenel.com.
 
 En créant un compte, l'utilisateur (« tu ») reconnaît avoir lu et accepté les CGU et la Politique de confidentialité. Si tu ne les acceptes pas, n'utilise pas le Service.
 

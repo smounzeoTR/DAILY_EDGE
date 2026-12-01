@@ -6,7 +6,7 @@ Projet à faire relire par un avocat avant publication. Les éléments entre cro
 
 Les présentes conditions générales de vente (« CGV ») s'appliquent à l'achat, par un consommateur, des formules payantes de l'application Daily Edge : abonnements Standard et Premium, et offre Fondateurs. Elles complètent les CGU.
 
-**Vendeur** : Trasenel, \[forme sociale\] au capital de \[montant\] €, RCS \[ville\] \[SIREN\], \[adresse du siège\], TVA \[numéro\]. Contact : \[adresse e-mail de contact\].
+**Vendeur** : Trasenel, SAS au capital de 1000 €, RCS Evry 994336303, 7 Rue Montespan, 91000 Evry-Courcouronnes, TVA FR28994336303. Contact : contact@trasenel.com.
 
 Les achats se font **dans l'application, par l'intermédiaire de l'App Store (Apple) ou de Google Play (Google)**, qui encaissent le paiement. Leurs conditions s'appliquent en plus des CGV pour tout ce qui touche au paiement, à la facturation et au remboursement.
 
@@ -71,25 +71,25 @@ L'Éditeur reçoit seulement les informations nécessaires pour activer tes droi
 
 ## 9. Droit de rétractation
 
-&#91;À valider avec l'avocat.\] Tu disposes d'un délai de **14 jours** à compter de l'achat pour te rétracter, sans avoir à te justifier. En demandant, lors de l'achat, l'accès immédiat au Service, tu acceptes qu'il commence avant la fin de ce délai ; en cas de rétractation, un montant proportionnel au service déjà fourni peut rester dû.
+Tu disposes d'un délai de **14 jours** à compter de l'achat pour te rétracter, sans avoir à te justifier. En demandant, lors de l'achat, l'accès immédiat au Service, tu acceptes qu'il commence avant la fin de ce délai ; en cas de rétractation, un montant proportionnel au service déjà fourni peut rester dû.
 
 Le paiement ayant été encaissé par la boutique, **le remboursement passe par sa procédure** :
 
 - App Store : demande de remboursement sur le site d'assistance d'Apple (« Signaler un problème ») ;
 - Google Play : demande de remboursement depuis ton compte Google Play.
 
-Tu peux aussi écrire à \[adresse e-mail de contact\] en indiquant la date d'achat et l'offre : nous t'accompagnons dans la démarche. Un modèle de formulaire de rétractation est disponible sur demande \[ou : annexé aux CGV\].
+Tu peux aussi écrire à contact@dailyedge.fr en indiquant la date d'achat et l'offre : nous t'accompagnons dans la démarche. Un modèle de formulaire de rétractation est disponible sur demande dans l'application.
 
 Rappel : l'essai de 14 jours, sans paiement, te permet de découvrir Premium avant tout achat.
 
 ## 10. Garanties légales
 
-Le Service bénéficie de la garantie légale de conformité applicable aux contenus et services numériques (articles L. 224-25-1 et suivants du Code de la consommation). En cas de défaut de conformité, contacte-nous à \[adresse e-mail de contact\] : nous cherchons à le corriger dans un délai raisonnable, sans frais pour toi.
+Le Service bénéficie de la garantie légale de conformité applicable aux contenus et services numériques (articles L. 224-25-1 et suivants du Code de la consommation). En cas de défaut de conformité, contacte-nous à contact@dailyedge.fr : nous cherchons à le corriger dans un délai raisonnable, sans frais pour toi.
 
 ## 11. Service client, médiation et droit applicable
 
-- **Service client** : \[adresse e-mail de contact\]. Nous répondons sous \[5 jours ouvrés\].
-- **Médiation** : après une réclamation écrite restée sans solution, tu peux saisir gratuitement le médiateur de la consommation : \[nom, adresse et site web du médiateur\].
+- **Service client** : contact@dailyedge.fr. Nous répondons sous 5 jours ouvrés.
+- **Médiation** : après une réclamation écrite restée sans solution, tu peux saisir gratuitement le médiateur de la consommation.
 - **Droit applicable** : droit français. À défaut d'accord amiable, les tribunaux compétents sont ceux désignés par la loi.
 
 *Version du 01/12/2026** — en vigueur à cette date.*

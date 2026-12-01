@@ -13,12 +13,12 @@ Informations légales relatives à l'application mobile Daily Edge et à ses pag
 - **E-mail** : contact@trasenel.com
 - **Directeur de la publication** :  Steeven MOUNZEO
 
-Daily Edge est une marque exploitée par Trasenel \[dépôt de marque : numéro et office, une fois effectué\].
+Daily Edge est une marque exploitée par Trasenel.
 
 ## Hébergement
 
 - **Données de l'application** : Supabase, Inc.,  données hébergées dans l'Union européenne, en Irlande.
-- **Site dailyedge.fr et pages légales** : Cloudflare, Inc. (Cloudflare Pages), 101 Townsend Street, San Francisco, CA 94107, États-Unis — \[adresse, téléphone et entité contractante à vérifier sur le site de Cloudflare\].
+- **Site dailyedge.fr et pages légales** : Cloudflare, Inc. (Cloudflare Pages), 101 Townsend Street, San Francisco, CA 94107, États-Unis. 
 - **Distribution de l'application** : Apple Distribution International Ltd. (App Store) et Google Ireland Limited (Google Play).
 
 ## Propriété intellectuelle
@@ -29,7 +29,7 @@ Les principes proposés sont des reformulations originales d'idées issues d'ouv
 
 ## Données personnelles
 
-Le traitement des données personnelles est décrit dans la Politique de confidentialité. Contact : \[adresse e-mail confidentialité\].
+Le traitement des données personnelles est décrit dans la Politique de confidentialité. Contact : contact@dailyedge.fr.
 
 ## Médiation de la consommation
 
