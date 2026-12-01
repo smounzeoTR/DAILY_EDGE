@@ -55,6 +55,12 @@ export const FUNCTION_SECRET_KEYS = [
   'PLAY_STORE_URL',
   // Site anti-abuse (S4): ALTCHA challenges signed by our functions
   'ALTCHA_HMAC_KEY',
+  // Store purchases (lot 11b): RevenueCat REST API v2 and webhook header
+  'REVENUECAT_PROJECT_ID',
+  'REVENUECAT_SECRET_API_KEY',
+  'REVENUECAT_WEBHOOK_AUTH',
+  // Edge Function errors (optional)
+  'SENTRY_DSN_FUNCTIONS',
 ] as const;
 
 // Every sender of the app and of the site uses this domain (Scaleway TEM)
@@ -103,6 +109,29 @@ export function checkFunctionSecrets(env: Env, target: Target): string[] {
     );
   }
   errors.push(...checkWaitlistSecrets(env, target));
+  errors.push(...checkRevenueCatSecrets(env));
+  return errors;
+}
+
+// Store purchases: secret REST key (v2), project id, webhook Authorization value
+export function checkRevenueCatSecrets(env: Env): string[] {
+  const errors = missingKeys(env, [
+    'REVENUECAT_PROJECT_ID',
+    'REVENUECAT_SECRET_API_KEY',
+    'REVENUECAT_WEBHOOK_AUTH',
+  ]).map((k) => `${k} manquant (achats)`);
+  const key = (env.REVENUECAT_SECRET_API_KEY ?? '').trim();
+  if (key && !key.startsWith('sk_')) {
+    errors.push(
+      'REVENUECAT_SECRET_API_KEY doit être une clé secrète API v2 (sk_…), jamais une clé publique',
+    );
+  }
+  if (
+    filled(env, 'REVENUECAT_WEBHOOK_AUTH') &&
+    (env.REVENUECAT_WEBHOOK_AUTH ?? '').trim().length < 32
+  ) {
+    errors.push('REVENUECAT_WEBHOOK_AUTH doit faire au moins 32 caractères (openssl rand -hex 32)');
+  }
   return errors;
 }
 
@@ -236,6 +265,8 @@ export const EXPECTED_VERIFY_JWT: Record<string, boolean> = {
   'diagnostic-submit': false,
   'diagnostic-confirm-marketing': false,
   'altcha-challenge': false,
+  'revenuecat-webhook': false,
+  'sync-subscription': true,
 };
 
 /** verify_jwt of each [functions.<name>] block of config.toml. */
@@ -386,4 +417,18 @@ export function localOnlySecrets(configToml: string): string[] {
 /** Local-only secrets present on a remote project (names only). */
 export function remoteLocalOnlySecrets(remoteNames: string[], localOnly: string[]): string[] {
   return remoteNames.filter((name) => localOnly.includes(name)).sort();
+}
+
+// Legal drafts (docs/legal/*.md, published on the site): production refuses a placeholder left
+// between brackets ("[SIREN]", escaped "\\[" in Markdown) or the draft notice. Markdown links
+// ("[text](url)") are allowed.
+export function checkLegalDrafts(files: { name: string; text: string }[]): string[] {
+  const errors: string[] = [];
+  for (const { name, text } of files) {
+    text.split('\n').forEach((line, i) => {
+      if (/\[(?![^\]]*\]\()/.test(line)) errors.push(`${name}:${i + 1} : crochet à compléter`);
+      if (/projet à faire relire/i.test(line)) errors.push(`${name}:${i + 1} : mention de projet`);
+    });
+  }
+  return errors;
 }

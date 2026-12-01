@@ -38,5 +38,8 @@ describe('authErrorKey', () => {
     expect(authErrorKey({ name: 'AuthRetryableFetchError' }, 'send')).toBe('auth.network');
     expect(authErrorKey({ status: 403, code: 'otp_expired' }, 'verify')).toBe('auth.invalidCode');
     expect(authErrorKey({ status: 500 }, 'send')).toBe('common.errorGeneric');
+    expect(authErrorKey({ status: 400, code: 'invalid_credentials' }, 'password')).toBe(
+      'auth.wrongPassword',
+    );
   });
 });

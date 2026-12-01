@@ -1135,6 +1135,7 @@ export type Database = {
           program_day: number;
           program_id: string | null;
           program_start_date: string | null;
+          review_access: boolean;
           role: Database['public']['Enums']['user_role'];
           situation: Database['public']['Enums']['situation'] | null;
           timezone: string;
@@ -1167,6 +1168,7 @@ export type Database = {
           program_day?: number;
           program_id?: string | null;
           program_start_date?: string | null;
+          review_access?: boolean;
           role?: Database['public']['Enums']['user_role'];
           situation?: Database['public']['Enums']['situation'] | null;
           timezone?: string;
@@ -1198,6 +1200,7 @@ export type Database = {
           program_day?: number;
           program_id?: string | null;
           program_start_date?: string | null;
+          review_access?: boolean;
           role?: Database['public']['Enums']['user_role'];
           situation?: Database['public']['Enums']['situation'] | null;
           timezone?: string;
@@ -1368,6 +1371,37 @@ export type Database = {
         };
         Relationships: [];
       };
+      revenuecat_events: {
+        Row: {
+          app_user_id: string | null;
+          environment: string | null;
+          error: string | null;
+          id: string;
+          processed_at: string | null;
+          received_at: string;
+          type: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          app_user_id?: string | null;
+          environment?: string | null;
+          error?: string | null;
+          id: string;
+          processed_at?: string | null;
+          received_at?: string;
+          type: string;
+        };
+        Update: {
+          app_user_id?: string | null;
+          environment?: string | null;
+          error?: string | null;
+          id?: string;
+          processed_at?: string | null;
+          received_at?: string;
+          type?: string;
+        };
+        Relationships: [];
+      };
       sources: {
         Row: {
           author: string;
@@ -1407,6 +1441,7 @@ export type Database = {
           provider: string | null;
           status: string;
           store_product_id: string | null;
+          store_synced_at: string | null;
           trial_ends_at: string | null;
           updated_at: string;
           user_id: string;
@@ -1419,6 +1454,7 @@ export type Database = {
           provider?: string | null;
           status?: string;
           store_product_id?: string | null;
+          store_synced_at?: string | null;
           trial_ends_at?: string | null;
           updated_at?: string;
           user_id: string;
@@ -1430,6 +1466,7 @@ export type Database = {
           provider?: string | null;
           status?: string;
           store_product_id?: string | null;
+          store_synced_at?: string | null;
           trial_ends_at?: string | null;
           updated_at?: string;
           user_id?: string;
@@ -1896,6 +1933,7 @@ export type Database = {
         Returns: string;
       };
       apply_review_enrichment: { Args: { p_result: Json; p_review_id: string }; Returns: string };
+      apply_store_state: { Args: { p_state: Json; p_user_id: string }; Returns: Json };
       assistant_daily_limit: { Args: Record<PropertyKey, never>; Returns: number };
       assistant_month_cost: { Args: { p_user_id: string }; Returns: number };
       assistant_monthly_cap: { Args: Record<PropertyKey, never>; Returns: number };
@@ -1985,8 +2023,10 @@ export type Database = {
       entitlement: { Args: { p_user_id: string }; Returns: string };
       erase_mood_energy: { Args: Record<PropertyKey, never>; Returns: number };
       finish_guided_tour: { Args: { p_skipped: boolean }; Returns: undefined };
+      finish_revenuecat_event: { Args: { p_error: string; p_id: string }; Returns: undefined };
       get_app_flags: { Args: Record<PropertyKey, never>; Returns: Json };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_my_content: { Args: { p_id: string; p_kind: string }; Returns: boolean };
       is_premium: { Args: { p_user_id: string }; Returns: boolean };
       lock_untouched_today_plan: {
         Args: Record<PropertyKey, never>;
@@ -2015,11 +2055,22 @@ export type Database = {
       };
       mark_milestone_celebrated: { Args: { p_milestone: string }; Returns: undefined };
       mark_principle_read: { Args: { p_plan_id: string }; Returns: undefined };
+      mark_store_synced: { Args: { p_user_id: string }; Returns: undefined };
       mark_support_shown: { Args: { p_episode_start: string }; Returns: undefined };
       mark_tip_seen: { Args: { p_tip: string }; Returns: undefined };
       my_done_days: { Args: Record<PropertyKey, never>; Returns: string[] };
+      my_reflections: {
+        Args: { p_page: number };
+        Returns: {
+          date: string;
+          note: string;
+          reflection: string;
+        }[];
+      };
       my_subscription: { Args: Record<PropertyKey, never>; Returns: Json };
+      password_accounts_besides_review: { Args: Record<PropertyKey, never>; Returns: number };
       premium_content_counts: { Args: Record<PropertyKey, never>; Returns: Json };
+      progress_overview: { Args: { p_today: string }; Returns: Json };
       purge_assistant_history: { Args: { p_now?: string }; Returns: number };
       purge_deleted_accounts: { Args: { p_now: string }; Returns: number };
       purge_site_abuse_data: { Args: Record<PropertyKey, never>; Returns: undefined };
@@ -2028,6 +2079,10 @@ export type Database = {
       record_batch_run: {
         Args: { p_ok: boolean; p_started_at: string; p_summary: Json };
         Returns: undefined;
+      };
+      record_revenuecat_event: {
+        Args: { p_app_user_id: string; p_environment: string; p_id: string; p_type: string };
+        Returns: boolean;
       };
       release_web_diagnostic_email: { Args: { p_diagnostic_id: string }; Returns: undefined };
       replace_active_goal: {
@@ -2128,6 +2183,7 @@ export type Database = {
           week_start: string;
         }[];
       };
+      uses_password_sign_in: { Args: { p_email: string }; Returns: boolean };
       waitlist_rank: {
         Args: { p_confirmed_referrals: number; p_position: number };
         Returns: number;

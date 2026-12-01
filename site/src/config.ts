@@ -25,11 +25,11 @@ export const legalLinks = {
   terms: '/cgu',
   sales: '/cgv',
   privacy: '/confidentialite',
+  deletion: '/supprimer-mon-compte',
 };
 
 // Social profiles: an entry without href is not displayed
 export const socialLinks: { label: string; href: string }[] = [
-  { label: 'LinkedIn', href: '' },
   { label: 'Instagram', href: '' },
 ].filter((link) => link.href !== '');
 
@@ -47,9 +47,12 @@ export const catalogFacts = {
   programDays: 28,
 };
 
+// Store prices (the app reads them from the stores; keep both in line)
 export const pricing = {
-  yearly: '119 €',
-  monthly: '14,99 €',
+  standard: { yearly: '69 €', monthly: '7,99 €' },
+  premium: { yearly: '119 €', monthly: '14,99 €' },
+  // "Janvier 1 %": Premium annual, first year, subscribed from 4 to 31 January 2027
+  january: { price: '79 €', until: '2027-02-01T00:00:00+01:00' },
   trialDays: 14,
   founders: { price: '249 €', seats: 500 },
   teamsPerUserYearEur: 79,

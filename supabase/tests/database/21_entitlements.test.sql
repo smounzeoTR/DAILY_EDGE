@@ -75,20 +75,20 @@ reset role;
 
 -- ---- Content levels (RLS) ---------------------------------------------------------------
 select pg_temp.as_server();
-update public.exercises set tier = 'premium' where id = 'E001';
+update public.exercises set tier = 'premium' where id = 'E287';
 select pg_temp.sub(4, 'standard', 'active', null, '1 month');
 select pg_temp.as_user(4);
 set local role authenticated;
-select is((select count(*)::int from public.exercises where id = 'E001'), 0, 'standard: premium exercise hidden');
+select is((select count(*)::int from public.exercises where id = 'E287'), 0, 'standard: premium exercise hidden');
 select is((select count(*)::int from public.exercises where id = 'E002'), 1, 'standard: standard exercise readable');
 select is((public.premium_content_counts() ->> 'exercises')::int, 1, 'standard sees how many premium contents exist');
 reset role;
 select pg_temp.as_user(3);
 set local role authenticated;
-select is((select count(*)::int from public.exercises where id = 'E001'), 1, 'premium: premium exercise readable');
+select is((select count(*)::int from public.exercises where id = 'E287'), 1, 'premium: premium exercise readable');
 reset role;
 set local role anon;
-select is((select count(*)::int from public.exercises where id = 'E001'), 0, 'anonymous: premium exercise hidden');
+select is((select count(*)::int from public.exercises where id = 'E287'), 0, 'anonymous: premium exercise hidden');
 reset role;
 
 -- ---- Habits: 3 in Standard, 6 in Premium ----------------------------------------------

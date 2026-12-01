@@ -13,7 +13,8 @@
     "retry": "Try again",
     "loading": "Loading…",
     "errorGeneric": "Something went wrong. Please try again in a moment.",
-    "switchLanguage": "Switch to French"
+    "switchLanguage": "Switch to French",
+    "cancel": "Cancel"
   },
   "intro": {
     "slide1Title": "One principle a day, from the best books.",
@@ -53,7 +54,10 @@
     "resent": "New code sent.",
     "changeEmail": "Use another email",
     "tooManyRequests": "Too many requests at once. Please wait a moment before trying again.",
-    "network": "Can't connect. Check your network and try again."
+    "network": "Can't connect. Check your network and try again.",
+    "signIn": "Sign in",
+    "passwordLabel": "Password",
+    "wrongPassword": "Wrong e-mail or password."
   },
   "domains": {
     "clarity_goals": "Clarity & goals",
@@ -236,7 +240,7 @@
     "minutesValue": "{{m}} min",
     "reflection": "What brought me closer to my goal today?",
     "reflectionPlaceholder": "One sentence is enough",
-    "note": "Free note (optional)",
+    "note": "Note (optional)",
     "save": "Save",
     "savedTitle": "Got it!",
     "savedBody": "Your plan for tomorrow is ready.",
@@ -433,13 +437,6 @@
     "programConfirmTitle": "Switch to \"{{name}}\"?",
     "programConfirmBody": "You will restart at day 1. Your history is kept.",
     "programConfirm": "Restart at day 1",
-    "offer": "Plan",
-    "currentPlan": "Your plan: {{plan}}",
-    "planFree": "Free",
-    "planPremium": "Premium",
-    "premiumPerks": "Premium: instructions personalized for your goal, a \"why today\" written for you, exercise choice refined by AI after the program and a written weekly review. The Coach Edge assistant is coming soon.",
-    "premiumSwitch": "Premium (prototype)",
-    "premiumSwitchHint": "Demo switch: no payment in V1.",
     "premiumNeedsConsent": "To enjoy personalization, turn on \"AI personalization\" in the consents.",
     "version": "Version {{version}} (build {{build}})"
   },
@@ -905,7 +902,9 @@
       "remaining_one": "{{count}} place left out of {{places}}.",
       "remaining_other": "{{count}} places left out of {{places}}.",
       "cancelRunning": "You have a running subscription: the lifetime purchase does not stop it. Cancel it in your store settings so you don't pay twice.",
-      "cta": "Become a Founder"
+      "cta": "Become a Founder",
+      "runningTitle": "You already have a subscription",
+      "continue": "Continue the purchase"
     },
     "restore": "Restore purchases",
     "restored": "Your purchases are restored.",
@@ -929,7 +928,16 @@
     },
     "demoTitle": "Demonstration (local)",
     "demoHint": "Only shown when the server setting allow_plan_toggle is on.",
-    "demoEndTrial": "End the trial now"
+    "demoEndTrial": "End the trial now",
+    "manageMine": "Manage my subscription",
+    "restoreFailed": "Restoring did not succeed. Check your connection and try again.",
+    "periodYear": "1 year",
+    "periodMonth": "1 month",
+    "storeLoading": "Loading store prices…",
+    "storeError": "Store prices are not available right now. Try again in a moment.",
+    "storeApple": "of your Apple Account",
+    "storeGoogle": "of Google Play",
+    "terms": "{{price}} for {{period}}, renewed automatically at the same price. Cancel any time in the settings {{store}}, at least 24 hours before the renewal date; access stays open until the end of the paid period."
   },
   "premium": {
     "badge": "Premium",
@@ -994,5 +1002,32 @@
     "notesTitle": "My notebook",
     "notesIntro": "Your notes stay readable. To write new ones, choose a plan.",
     "accountTitle": "My account"
+  },
+  "trial": {
+    "banner_one": "Your Premium trial ends tomorrow",
+    "banner_other": "Your Premium trial: {{count}} days left",
+    "choose": "Choose my plan",
+    "notifications": {
+      "d10": {
+        "title": "Your Premium trial is moving on",
+        "body": "5 days of trial left. Choose your plan whenever you like: your ritual goes on."
+      },
+      "d12": {
+        "title": "Your trial ends in 2 days",
+        "body": "Standard or Premium: see what suits you, your data is kept."
+      },
+      "d14": {
+        "title": "Last day of your trial",
+        "body": "Your Premium trial ends today. Choose your plan to carry on tomorrow."
+      },
+      "d15": {
+        "title": "Your trial has ended",
+        "body": "Your notebook and your data are waiting. Choose a plan to resume your ritual."
+      },
+      "d21": {
+        "title": "Your plan is waiting",
+        "body": "Whenever you want to resume, your program is where you left it."
+      }
+    }
   }
 }

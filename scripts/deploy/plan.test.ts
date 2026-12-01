@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 import {
+  checkLegalDrafts,
   authDiff,
   checkFunctionSecrets,
   checkMakeValues,
@@ -43,6 +44,9 @@ const good = {
   SITE_URL: 'http://localhost:4321',
   WAITLIST_FROM: 'bonjour@auth.dailyedge.fr',
   ALTCHA_HMAC_KEY: 'a'.repeat(64),
+  REVENUECAT_PROJECT_ID: 'proj1234',
+  REVENUECAT_SECRET_API_KEY: 'sk_test_value',
+  REVENUECAT_WEBHOOK_AUTH: 'w'.repeat(64),
   SUPABASE_DB_URL: 'never sent',
 };
 
@@ -302,5 +306,26 @@ describe('secrets of the local stack', () => {
         localOnlySecrets(toml),
       ),
     ).toEqual(['ALTCHA_COST', 'CLIENT_IP_SOURCE']);
+  });
+
+  it('store purchases: secret v2 key, project and webhook value required', () => {
+    expect(
+      checkFunctionSecrets({ ...good, REVENUECAT_SECRET_API_KEY: 'appl_public' }, 'recette'),
+    ).toContain(
+      'REVENUECAT_SECRET_API_KEY doit être une clé secrète API v2 (sk_…), jamais une clé publique',
+    );
+    expect(checkFunctionSecrets({ ...good, REVENUECAT_WEBHOOK_AUTH: '' }, 'recette')).toContain(
+      'REVENUECAT_WEBHOOK_AUTH manquant (achats)',
+    );
+  });
+});
+
+describe('checkLegalDrafts', () => {
+  it('refuses placeholders and the draft notice, accepts Markdown links', () => {
+    const errors = checkLegalDrafts([
+      { name: 'CGU.md', text: '# CGU\n\nProjet à faire relire par un avocat.\nRCS \\[ville\\]' },
+      { name: 'ok.md', text: 'Voir la [politique](/confidentialite).' },
+    ]);
+    expect(errors).toEqual(['CGU.md:3 : mention de projet', 'CGU.md:4 : crochet à compléter']);
   });
 });

@@ -427,6 +427,12 @@ LLM_ASSISTANT_PRICE_OUT_EUR_PER_MTOK = "0.50"
 # Operations alerts: no e-mail locally (alerts shown in the administration only)
 OPS_ALERT_EMAIL_PROVIDER = "none"
 OPS_ENV_NAME = "local"
+# RevenueCat (lot 11b): local values only; the API base points to the mock server of the
+# integration tests (tests/integration/revenuecat.test.ts). Production: npm run deploy -- secrets
+REVENUECAT_API_BASE = "http://host.docker.internal:54399/v2"
+REVENUECAT_PROJECT_ID = "local-project"
+REVENUECAT_SECRET_API_KEY = "local-dev-revenuecat-key"
+REVENUECAT_WEBHOOK_AUTH = "local-dev-revenuecat-webhook"
 # dailyedge.fr waitlist (site lot S2): e-mails go to the local Mailpit ("Inbucket", http://127.0.0.1:54324).
 # Production: supabase secrets set MAILER_PROVIDER=scaleway SCW_SECRET_KEY=... SCW_PROJECT_ID=...
 # SCW_TEM_REGION=fr-par SITE_URL=https://dailyedge.fr (see supabase/functions/.env.example)
@@ -458,6 +464,14 @@ verify_jwt = false
 # Operations alerts e-mail (pg_cron run_ops_checks): same server secret as the batch
 [functions.ops-alert]
 verify_jwt = false
+
+# RevenueCat webhook: authenticated by its own Authorization header, not a user JWT
+[functions.revenuecat-webhook]
+verify_jwt = false
+
+# Store sync asked by the app (user JWT)
+[functions.sync-subscription]
+verify_jwt = true
 
 [functions.generate-review]
 verify_jwt = true

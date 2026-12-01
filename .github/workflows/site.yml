@@ -15,13 +15,16 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'docs/legal/**'
       - 'supabase/functions/_shared/diagnostic/**'
       - 'supabase/functions/_shared/onboarding/**'
       - '.github/workflows/site.yml'
   # 4 January 2027, 00:05 in Paris (23:05 UTC on 3 January): build in launch mode.
   # GitHub may start it late; "force-launch" below is the manual fallback.
+  # 1 February 2027, 00:05 in Paris: rebuild without the "Janvier 1 %" box.
   schedule:
     - cron: '5 23 3 1 *'
+    - cron: '5 23 31 1 *'
   workflow_dispatch:
     inputs:
       action:
@@ -157,6 +160,8 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: site/package-lock.json
+      - name: Legal pages finalised (no placeholder nor draft notice in docs/legal)
+        run: node scripts/deploy/legal-check.ts
       - run: npm ci
         working-directory: site
       - name: Build (production)

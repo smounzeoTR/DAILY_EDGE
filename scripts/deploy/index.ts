@@ -32,6 +32,7 @@ import {
   authConfig,
   authDiff,
   checkFunctionSecrets,
+  checkLegalDrafts,
   checkMakeValues,
   checkSenders,
   checkSettings,
@@ -258,6 +259,19 @@ if (step === 'check') {
     jwtErrors.length === 0,
     `vérification du JWT des fonctions (config.toml)${jwtErrors.length ? ` : ${jwtErrors.join(' ; ')}` : ''}`,
   );
+  if (target === 'production') {
+    const legalDir = join(root, 'docs/legal');
+    const legal = existsSync(legalDir)
+      ? readdirSync(legalDir)
+          .filter((f) => f.endsWith('.md'))
+          .map((name) => ({ name, text: readFileSync(join(legalDir, name), 'utf8') }))
+      : [];
+    const legalErrors = checkLegalDrafts(legal);
+    report(
+      legal.length > 0 && legalErrors.length === 0,
+      `pages légales finalisées (docs/legal)${legalErrors.length ? ` : ${legalErrors.length} point(s), dont ${legalErrors.slice(0, 5).join(' ; ')}` : ''}`,
+    );
+  }
   const settingErrors = checkSettings(settingsFile());
   report(
     settingErrors.length === 0,
@@ -286,6 +300,14 @@ if (step === 'check') {
       await sql`select count(*)::int as demo from auth.users where email like '%@daily-edge.local'`;
     const demo = Number(demoRows[0]?.demo ?? 0);
     report(demo === 0, `aucun compte de démonstration (${demo})`);
+    // Password sign-in is reserved to the reviewers' account (review:seed)
+    const hasCheck =
+      await sql`select to_regprocedure('public.password_accounts_besides_review()') is not null as exists`;
+    if (hasCheck[0]?.exists) {
+      const [row] = await sql`select public.password_accounts_besides_review() as n`;
+      const others = Number(row?.n ?? 0);
+      report(others === 0, `aucun compte avec mot de passe hors vérificateurs (${others})`);
+    }
     const toggle = await sql`select to_regclass('public.app_settings') is not null as exists`;
     if (toggle[0]?.exists) {
       const [row] =

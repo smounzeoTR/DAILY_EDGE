@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_LAUNCH_AT, resolveSiteMode } from '../../site/src/mode.ts';
+import { DEFAULT_LAUNCH_AT, januaryOfferShown, resolveSiteMode } from '../../site/src/mode.ts';
 
 describe('site mode', () => {
   it('launch from 4 January 2027 at midnight, Paris time (23:00 UTC the day before)', () => {
@@ -26,5 +26,12 @@ describe('site mode', () => {
 
   it('refuses an invalid date rather than guessing', () => {
     expect(() => resolveSiteMode({ launchAt: 'demain' })).toThrow('invalid SITE_LAUNCH_AT');
+  });
+
+  it('"Janvier 1 %" box: launch mode only, until 31 January 2027 at midnight, Paris time', () => {
+    const until = '2027-02-01T00:00:00+01:00';
+    expect(januaryOfferShown('waitlist', until, new Date('2027-01-10T10:00:00Z'))).toBe(false);
+    expect(januaryOfferShown('launch', until, new Date('2027-01-31T22:59:59Z'))).toBe(true);
+    expect(januaryOfferShown('launch', until, new Date('2027-01-31T23:00:00Z'))).toBe(false);
   });
 });

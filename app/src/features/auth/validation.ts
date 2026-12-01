@@ -21,17 +21,22 @@ export function isCompleteOtp(code: string): boolean {
 }
 
 export type AuthErrorKey =
-  'auth.tooManyRequests' | 'auth.network' | 'auth.invalidCode' | 'common.errorGeneric';
+  | 'auth.tooManyRequests'
+  | 'auth.network'
+  | 'auth.invalidCode'
+  | 'auth.wrongPassword'
+  | 'common.errorGeneric';
 
 // Maps a Supabase auth error to an i18n key
 export function authErrorKey(
   error: { status?: number; code?: string; name?: string } | null,
-  context: 'send' | 'verify',
+  context: 'send' | 'verify' | 'password',
 ): AuthErrorKey {
   if (!error) return 'common.errorGeneric';
   if (error.status === 429 || error.code === 'over_email_send_rate_limit')
     return 'auth.tooManyRequests';
   if (error.name === 'AuthRetryableFetchError' || error.status === 0) return 'auth.network';
   if (context === 'verify') return 'auth.invalidCode';
+  if (context === 'password') return 'auth.wrongPassword';
   return 'common.errorGeneric';
 }

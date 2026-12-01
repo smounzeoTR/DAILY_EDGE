@@ -354,15 +354,31 @@ export function useCheckinsSince(userId: string, from: string) {
 
 export const REFLECTIONS_PAGE = 20;
 
+// Premium (lot 11): the server refuses the reflections of Progress without Premium
 export async function fetchReflections(page: number) {
-  return unwrap(
-    supabase
-      .from('checkins')
-      .select('date, reflection, note')
-      .or('reflection.not.is.null,note.not.is.null')
-      .order('date', { ascending: false })
-      .range(page * REFLECTIONS_PAGE, (page + 1) * REFLECTIONS_PAGE - 1),
-  );
+  return unwrap(supabase.rpc('my_reflections', { p_page: page }));
+}
+
+// Progress by plan, decided by the server (lot 11): 7 days in Standard, 30 days and the Premium
+// data (habit logs, energy) in Premium
+export type ProgressOverview = {
+  entitlement: 'premium' | 'standard' | 'none';
+  window_days: number;
+  plans: { date: string; plan_items: { status: string; origin: string }[] }[];
+  habit_logs: { user_habit_id: string; date: string; done: boolean; minimal: boolean }[] | null;
+  energy: { date: string; energy: number | null }[] | null;
+};
+
+export function useProgressOverview(userId: string, today: string) {
+  return useQuery({
+    queryKey: ['progressOverview', userId, today],
+    staleTime: 0,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('progress_overview', { p_today: today });
+      if (error) throw error;
+      return data as unknown as ProgressOverview;
+    },
+  });
 }
 
 // ---------------------------------------------------------------------------

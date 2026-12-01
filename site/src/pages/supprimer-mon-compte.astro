@@ -1,0 +1,101 @@
+---
+// Account deletion (required by Google Play: a web page reachable without the app).
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { contactEmail, legalLinks } from '../config';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const subject = encodeURIComponent('Suppression de mon compte Daily Edge');
+---
+
+<BaseLayout
+  title="Supprimer mon compte — Daily Edge"
+  description="Comment supprimer ton compte Daily Edge et tes données, depuis l’application ou par e-mail."
+>
+  <SiteHeader />
+  <main id="contenu" class="container page">
+    <h1>Supprimer ton compte Daily Edge</h1>
+    <p>
+      Tu peux supprimer ton compte et toutes les données qui y sont liées à tout moment, depuis
+      l’application ou par e-mail.
+    </p>
+
+    <h2>Depuis l’application</h2>
+    <ol>
+      <li>
+        Ouvre Daily Edge et va dans <strong>Réglages</strong>.
+      </li>
+      <li>
+        Touche <strong>Supprimer mon compte</strong>, puis confirme.
+      </li>
+    </ol>
+    <p>
+      Si ton abonnement est arrivé à son terme, le même bouton se trouve dans
+      <strong>Mon compte</strong>, depuis l’écran d’accès limité.
+    </p>
+
+    <h2>Par e-mail, sans l’application</h2>
+    <p>
+      Écris à <a href={`mailto:${contactEmail}?subject=${subject}`}>{contactEmail}</a> depuis
+      l’adresse de ton compte, avec pour objet « Suppression de mon compte Daily Edge ». Nous
+      confirmons la prise en compte sous 7 jours.
+    </p>
+
+    <h2>Ce qui est supprimé, et quand</h2>
+    <ul>
+      <li>
+        Ton compte est supprimé <strong>30 jours</strong> après ta demande. Pendant ce délai, tu
+        peux changer d’avis en te reconnectant.
+      </li>
+      <li>
+        Ensuite, toutes tes données sont effacées définitivement : profil, objectif, plans,
+        exercices, habitudes et leur carnet, check-ins, réflexions, bilans et conversations avec
+        Coach Edge.
+      </li>
+      <li>
+        Les sauvegardes techniques sont écrasées au fil de leur rotation. Les données de facturation
+        sont tenues par Apple ou Google, qui encaissent les paiements.
+      </li>
+    </ul>
+
+    <h2>Ton abonnement</h2>
+    <p>
+      Supprimer ton compte ne résilie pas un abonnement en cours : résilie-le d’abord dans les
+      réglages d’abonnement de ton téléphone (App Store ou Google Play).
+    </p>
+
+    <p class="more">
+      Pour en savoir plus : <a href={legalLinks.privacy}>politique de confidentialité</a>.
+    </p>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 48rem;
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  h2 {
+    margin-top: var(--space-4);
+    font-size: var(--text-xl);
+  }
+
+  ol,
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding-left: var(--space-5);
+  }
+
+  p,
+  li {
+    color: var(--color-text-long);
+  }
+</style>

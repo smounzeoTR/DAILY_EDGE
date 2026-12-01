@@ -6,7 +6,7 @@ import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, Button, Card, Chip, Screen } from '@/components/ui';
 import { legalUrl } from '@/features/legal/links';
@@ -23,7 +23,7 @@ import {
   type Plan,
   type StorePrice,
 } from './pricing';
-import { purchase, restorePurchases, useStorePrices } from './store';
+import { purchase, restorePurchases, useStoreCatalog } from './store';
 
 const FEATURES: Record<Plan, readonly string[]> = {
   standard: ['ritual', 'guide', 'habits3', 'program', 'library', 'progress7', 'review', 'notes'],
@@ -39,6 +39,10 @@ const FEATURES: Record<Plan, readonly string[]> = {
   ],
 };
 const legalBase = process.env.EXPO_PUBLIC_LEGAL_BASE_URL;
+const MANAGE_URL =
+  Platform.OS === 'android'
+    ? 'https://play.google.com/store/account/subscriptions'
+    : 'https://apps.apple.com/account/subscriptions';
 
 function PlanCard({
   plan,
@@ -58,7 +62,7 @@ function PlanCard({
   const { t } = useTranslation();
   const { colors } = useTheme();
   if (!price) return null;
-  const amount = formatPrice(price.amount, price.currency, language);
+  const amount = price.priceString ?? formatPrice(price.amount, price.currency, language);
   const saving =
     price.period === 'annual' && monthly ? annualSavingsPercent(monthly.amount, price.amount) : 0;
   const priceLine = t(
@@ -107,7 +111,7 @@ export function SubscriptionScreen({ mode }: { mode: 'blocked' | 'choose' }) {
   const queryClient = useQueryClient();
   const offers = useSubscriptionOffers(userId).data;
   const flags = useAppFlags().data;
-  const { prices, demo } = useStorePrices();
+  const { prices, demo, catalog, isPending: storeLoading, isError: storeError } = useStoreCatalog();
   const [period, setPeriod] = useState<Period>('annual');
   const [plan, setPlan] = useState<Plan>('premium');
   const [busy, setBusy] = useState<string | null>(null);
@@ -122,7 +126,9 @@ export function SubscriptionScreen({ mode }: { mode: 'blocked' | 'choose' }) {
         demoAllowed: flags?.allow_plan_toggle === true,
         userId,
         queryClient,
+        catalog,
       });
+      if (result === 'cancelled') return;
       if (result === 'unavailable') {
         setMessage({ text: t('subscription.storeUnavailable'), ok: false });
       } else {
@@ -140,18 +146,37 @@ export function SubscriptionScreen({ mode }: { mode: 'blocked' | 'choose' }) {
   const restore = async () => {
     setBusy('restore');
     setMessage(null);
-    const result = await restorePurchases();
-    setMessage({
-      text: t(result === 'done' ? 'subscription.restored' : 'subscription.restoreUnavailable'),
-      ok: result === 'done',
-    });
+    try {
+      const result = await restorePurchases(queryClient, userId);
+      setMessage({
+        text: t(result === 'done' ? 'subscription.restored' : 'subscription.restoreUnavailable'),
+        ok: result === 'done',
+      });
+    } catch {
+      setMessage({ text: t('subscription.restoreFailed'), ok: false });
+    }
     setBusy(null);
   };
 
   const selected = priceOf(prices, plan, period);
   const annualPremium = priceOf(prices, 'premium', 'annual');
   const lifetime = priceOf(prices, 'premium', 'lifetime');
-  const open = (page: 'sales' | 'privacy') =>
+  // Founders while a store subscription runs: the lifetime purchase does not cancel it
+  const buyLifetime = () => {
+    if (!lifetime) return;
+    if (!offers?.founders.has_running_subscription) {
+      void buy(lifetime);
+      return;
+    }
+    Alert.alert(t('subscription.founders.runningTitle'), t('subscription.founders.cancelRunning'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('subscription.manage'), onPress: () => void Linking.openURL(MANAGE_URL) },
+      { text: t('subscription.founders.continue'), onPress: () => void buy(lifetime) },
+    ]);
+  };
+  const periodLabel = (p: StorePrice | null) =>
+    p ? t(p.period === 'annual' ? 'subscription.periodYear' : 'subscription.periodMonth') : '';
+  const open = (page: 'terms' | 'sales' | 'privacy') =>
     void WebBrowser.openBrowserAsync(legalUrl(page, language, legalBase));
 
   return (
@@ -202,12 +227,18 @@ export function SubscriptionScreen({ mode }: { mode: 'blocked' | 'choose' }) {
           <AppText variant="bodyStrong">{t('subscription.launch.title')}</AppText>
           <AppText tone="body">
             {t('subscription.launch.body', {
-              intro: formatPrice(annualPremium.introAmount, annualPremium.currency, language),
-              price: formatPrice(annualPremium.amount, annualPremium.currency, language),
+              intro:
+                annualPremium.introPriceString ??
+                formatPrice(annualPremium.introAmount, annualPremium.currency, language),
+              price:
+                annualPremium.priceString ??
+                formatPrice(annualPremium.amount, annualPremium.currency, language),
             })}
           </AppText>
         </Card>
       ) : null}
+      {storeLoading ? <AppText tone="secondary">{t('subscription.storeLoading')}</AppText> : null}
+      {storeError ? <AppText tone="danger">{t('subscription.storeError')}</AppText> : null}
 
       <Button
         label={t('subscription.cta', {
@@ -216,15 +247,28 @@ export function SubscriptionScreen({ mode }: { mode: 'blocked' | 'choose' }) {
         })}
         onPress={() => void buy(selected)}
         loading={busy === selected?.productId}
-        disabled={busy !== null}
+        disabled={busy !== null || !selected}
       />
+      {selected ? (
+        <AppText variant="caption" tone="secondary">
+          {t('subscription.terms', {
+            price:
+              selected.priceString ?? formatPrice(selected.amount, selected.currency, language),
+            period: periodLabel(selected),
+            store: t(
+              Platform.OS === 'android' ? 'subscription.storeGoogle' : 'subscription.storeApple',
+            ),
+          })}
+        </AppText>
+      ) : null}
 
       {offers?.founders.available && lifetime ? (
         <Card>
           <AppText variant="bodyStrong">{t('subscription.founders.title')}</AppText>
           <AppText tone="body">
             {t('subscription.founders.body', {
-              price: formatPrice(lifetime.amount, lifetime.currency, language),
+              price:
+                lifetime.priceString ?? formatPrice(lifetime.amount, lifetime.currency, language),
             })}
           </AppText>
           <AppText variant="caption" tone="secondary">
@@ -241,7 +285,7 @@ export function SubscriptionScreen({ mode }: { mode: 'blocked' | 'choose' }) {
           <Button
             label={t('subscription.founders.cta')}
             variant="secondary"
-            onPress={() => void buy(lifetime)}
+            onPress={buyLifetime}
             loading={busy === lifetime.productId}
             disabled={busy !== null}
           />
@@ -262,6 +306,11 @@ export function SubscriptionScreen({ mode }: { mode: 'blocked' | 'choose' }) {
         {t('subscription.legal')}
       </AppText>
       <View style={styles.links}>
+        <Pressable accessibilityRole="link" hitSlop={8} onPress={() => open('terms')}>
+          <AppText variant="caption" tone="link" style={styles.link}>
+            {t('legal.terms')}
+          </AppText>
+        </Pressable>
         <Pressable accessibilityRole="link" hitSlop={8} onPress={() => open('sales')}>
           <AppText variant="caption" tone="link" style={styles.link}>
             {t('legal.sales')}

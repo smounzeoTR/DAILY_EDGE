@@ -1,6 +1,9 @@
 ---
 // Legal page (CGU, CGV, privacy, legal notice), French at the root, English under /en.
-// Content: site/src/legal/<lang>/<slug>.html (reviewed text, versioned, rendered as is).
+// French content: docs/legal/*.md (rendered as Markdown at build time, the single source);
+// English: site/src/legal/en/<slug>.html until a reviewed translation exists.
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
@@ -29,14 +32,26 @@ const PAGES: Record<'fr' | 'en', Record<Page, { path: string; title: string }>> 
   },
 };
 
-const files = import.meta.glob<string>('../legal/*/*.html', {
+// docs/legal file of each French page
+const MARKDOWN: Record<Page, string> = {
+  terms: 'cgu.md',
+  sales: 'cgv.md',
+  privacy: 'confidentialite.md',
+  notice: 'mentions-legales.md',
+};
+
+const markdown = import.meta.glob<{ Content: AstroComponentFactory }>('../../../docs/legal/*.md', {
+  eager: true,
+});
+const english = import.meta.glob<string>('../legal/en/*.html', {
   query: '?raw',
   import: 'default',
   eager: true,
 });
 const slug = PAGES[lang][page].path.split('/').pop();
-const html = files[`../legal/${lang}/${slug}.html`];
-if (!html) throw new Error(`missing legal page ${lang}/${slug}`);
+const Content = lang === 'fr' ? markdown[`../../../docs/legal/${MARKDOWN[page]}`]?.Content : null;
+const html = lang === 'en' ? english[`../legal/en/${slug}.html`] : null;
+if (!Content && !html) throw new Error(`missing legal page ${lang}/${slug}`);
 const other = lang === 'fr' ? 'en' : 'fr';
 ---
 
@@ -48,7 +63,13 @@ const other = lang === 'fr' ? 'en' : 'fr';
         {other === 'en' ? 'English' : 'Français'}
       </a>
     </p>
-    <article class="content" set:html={html} />
+    {Content ? (
+      <article class="content">
+        <Content />
+      </article>
+    ) : (
+      <article class="content" set:html={html} />
+    )}
     <nav aria-label={lang === 'fr' ? 'Pages légales' : 'Legal pages'}>
       <ul class="pages">
         {(Object.keys(PAGES[lang]) as Page[]).map((p) => (
@@ -104,6 +125,29 @@ const other = lang === 'fr' ? 'en' : 'fr';
     border-left: 4px solid var(--color-accent);
     border-radius: var(--radius-chip);
     background: var(--color-surface);
+  }
+
+  .content :global(table) {
+    width: 100%;
+    margin-bottom: var(--space-4);
+    border-collapse: collapse;
+  }
+
+  .content :global(th),
+  .content :global(td) {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .content :global(h3) {
+    margin: var(--space-5) 0 var(--space-2);
+    font-size: var(--text-lg);
+  }
+
+  .content :global(ul) {
+    padding-left: var(--space-5);
   }
 
   .content :global(.version) {

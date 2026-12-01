@@ -1,0 +1,136 @@
+{
+  "identifier": "DAFDE34F-3FAD-4A6D-8F75-B957EF0E524E",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "249.0",
+      "familyShareable": false,
+      "internalID": "0FE2F0EE-337C-4E38-A874-FA974F7F738A",
+      "localizations": [
+        {
+          "description": "Premium à vie (offre Fondateurs)",
+          "displayName": "Daily Edge Fondateurs",
+          "locale": "fr_FR"
+        }
+      ],
+      "productID": "de_premium_lifetime",
+      "referenceName": "de_premium_lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_locale": "fr_FR",
+    "_storefront": "FRA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "7C1CC87C-7B2A-4CB6-8904-0A9AE8019919",
+      "localizations": [],
+      "name": "Daily Edge",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "119.0",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "420E0694-986B-4FBA-95B6-7A6378469D1C",
+          "introductoryOffer": {
+            "internalID": "A2EFAF6E-667C-4504-9D44-DE94E0805A5F",
+            "numberOfPeriods": 1,
+            "paymentMode": "payUpFront",
+            "subscriptionPeriod": "P1Y",
+            "displayPrice": "79.0"
+          },
+          "localizations": [
+            {
+              "description": "Premium annuel",
+              "displayName": "Premium annuel",
+              "locale": "fr_FR"
+            }
+          ],
+          "productID": "de_premium_annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "de_premium_annual",
+          "subscriptionGroupID": "7C1CC87C-7B2A-4CB6-8904-0A9AE8019919",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "F292BA08-01C8-4790-95C9-E05B0E6E0E1F",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Premium mensuel",
+              "displayName": "Premium mensuel",
+              "locale": "fr_FR"
+            }
+          ],
+          "productID": "de_premium_monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "de_premium_monthly",
+          "subscriptionGroupID": "7C1CC87C-7B2A-4CB6-8904-0A9AE8019919",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "69.0",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "35A6ED33-6694-4637-8B9F-DC4E8F8A907B",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Standard annuel",
+              "displayName": "Standard annuel",
+              "locale": "fr_FR"
+            }
+          ],
+          "productID": "de_standard_annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "de_standard_annual",
+          "subscriptionGroupID": "7C1CC87C-7B2A-4CB6-8904-0A9AE8019919",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "7.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "2AE95B90-BE6C-4F47-9BFB-3780735DE16D",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Standard mensuel",
+              "displayName": "Standard mensuel",
+              "locale": "fr_FR"
+            }
+          ],
+          "productID": "de_standard_monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "de_standard_monthly",
+          "subscriptionGroupID": "7C1CC87C-7B2A-4CB6-8904-0A9AE8019919",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

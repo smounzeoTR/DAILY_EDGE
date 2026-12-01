@@ -55,14 +55,24 @@ const toHourMinute = (time: string | null | undefined, fallback: string) => {
   return { hour: Math.floor(minutes / 60), minute: minutes % 60 };
 };
 
-// Replaces all reminders (called on start, and when hours or language change)
+// Identifiers of the daily reminders (the trial reminders have their own, lot 11c)
+const DAILY_IDS = ['daily-morning', 'daily-evening', 'weekly-review'] as const;
+
+// Replaces the daily reminders (called on start, and when hours or language change)
 export async function scheduleReminders(times: {
   morning: string | null;
   evening: string | null;
 }): Promise<void> {
   if (!(await isPermissionGranted())) return;
-  await Notifications.cancelAllScheduledNotificationsAsync();
+  // Former versions scheduled without identifiers: those are removed once
+  const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+  for (const n of scheduled) {
+    if (!n.identifier.startsWith('trial-')) {
+      await Notifications.cancelScheduledNotificationAsync(n.identifier);
+    }
+  }
   await Notifications.scheduleNotificationAsync({
+    identifier: DAILY_IDS[0],
     content: { title: i18n.t('reminders.morningTitle'), body: i18n.t('reminders.morningBody') },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DAILY,
@@ -70,6 +80,7 @@ export async function scheduleReminders(times: {
     },
   });
   await Notifications.scheduleNotificationAsync({
+    identifier: DAILY_IDS[1],
     content: {
       title: i18n.t('reminders.eveningTitle'),
       body: i18n.t('reminders.eveningBody'),
@@ -85,6 +96,7 @@ export async function scheduleReminders(times: {
   const earliest = timeToMinutes(REVIEW_EARLIEST) as number;
   const reviewAt = Math.max(evening, earliest);
   await Notifications.scheduleNotificationAsync({
+    identifier: DAILY_IDS[2],
     content: {
       title: i18n.t('reminders.reviewTitle'),
       body: i18n.t('reminders.reviewBody'),
