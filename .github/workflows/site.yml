@@ -160,6 +160,8 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: site/package-lock.json
+      - name: Legal pages finalised (no placeholder nor draft notice in docs/legal)
+        run: node scripts/deploy/legal-check.ts
       - run: npm ci
         working-directory: site
       - name: Build (production)
