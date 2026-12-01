@@ -67,3 +67,17 @@ describe('subscription pricing', () => {
     });
   });
 });
+
+describe('store products', () => {
+  it('plan and period from the store identifier', async () => {
+    const { planOfProduct } = await import('./pricing');
+    expect(planOfProduct('de_premium_annual')).toEqual({ plan: 'premium', period: 'annual' });
+    expect(planOfProduct('de_standard_monthly:monthly')).toEqual({
+      plan: 'standard',
+      period: 'monthly',
+    });
+    expect(planOfProduct('de_premium_lifetime')).toEqual({ plan: 'premium', period: 'lifetime' });
+    expect(planOfProduct('de_standard_lifetime')).toBeNull();
+    expect(planOfProduct('other')).toBeNull();
+  });
+});

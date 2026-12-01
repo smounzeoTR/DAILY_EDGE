@@ -1,10 +1,12 @@
 // Settings > "Mon abonnement": plan, status and end date, change plan, manage in the store, restore.
 import { router } from 'expo-router';
+import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Platform } from 'react-native';
 
 import { AppText, Button, Card } from '@/components/ui';
+import { useUserId } from '@/lib/auth/AuthProvider';
 import type { MySubscription } from '@/lib/queries';
 
 import { subscriptionLabel } from './pricing';
@@ -19,6 +21,8 @@ const MANAGE_URL = Platform.select({
 export function SubscriptionCard({ subscription }: { subscription: MySubscription }) {
   const { t, i18n } = useTranslation();
   const [message, setMessage] = useState<string | null>(null);
+  const queryClient = useQueryClient();
+  const userId = useUserId();
   const date = (iso: string | null) =>
     iso ? new Date(iso).toLocaleDateString(i18n.language === 'en' ? 'en-GB' : 'fr-FR') : '';
   const label = subscriptionLabel(subscription, new Date());
@@ -58,7 +62,7 @@ export function SubscriptionCard({ subscription }: { subscription: MySubscriptio
       ) : null}
       {fromStore ? (
         <Button
-          label={t('subscription.manage')}
+          label={t('subscription.manageMine')}
           variant="ghost"
           onPress={() => void Linking.openURL(MANAGE_URL)}
         />
@@ -67,11 +71,13 @@ export function SubscriptionCard({ subscription }: { subscription: MySubscriptio
         label={t('subscription.restore')}
         variant="ghost"
         onPress={() =>
-          void restorePurchases().then((r) =>
-            setMessage(
-              t(r === 'done' ? 'subscription.restored' : 'subscription.restoreUnavailable'),
-            ),
-          )
+          void restorePurchases(queryClient, userId)
+            .then((r) =>
+              setMessage(
+                t(r === 'done' ? 'subscription.restored' : 'subscription.restoreUnavailable'),
+              ),
+            )
+            .catch(() => setMessage(t('subscription.restoreFailed')))
         }
       />
       {message ? (

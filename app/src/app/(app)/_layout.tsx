@@ -1,7 +1,10 @@
+import { useQueryClient } from '@tanstack/react-query';
 import * as Notifications from 'expo-notifications';
 import { router, Stack } from 'expo-router';
 import { useEffect } from 'react';
 
+import { useStoreSession } from '@/features/subscription/store';
+import { useUserId } from '@/lib/auth/AuthProvider';
 import { useTheme } from '@/theme';
 
 // Tapping a reminder opens its screen (evening reminder -> check-in)
@@ -16,6 +19,8 @@ function useReminderNavigation() {
 export default function AppLayout() {
   const { colors } = useTheme();
   useReminderNavigation();
+  // Store user = Supabase user; daily server sync (lot 11b)
+  useStoreSession(useUserId(), useQueryClient());
   return (
     <Stack
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}

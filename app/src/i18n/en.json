@@ -13,7 +13,8 @@
     "retry": "Try again",
     "loading": "Loading…",
     "errorGeneric": "Something went wrong. Please try again in a moment.",
-    "switchLanguage": "Switch to French"
+    "switchLanguage": "Switch to French",
+    "cancel": "Cancel"
   },
   "intro": {
     "slide1Title": "One principle a day, from the best books.",
@@ -898,7 +899,9 @@
       "remaining_one": "{{count}} place left out of {{places}}.",
       "remaining_other": "{{count}} places left out of {{places}}.",
       "cancelRunning": "You have a running subscription: the lifetime purchase does not stop it. Cancel it in your store settings so you don't pay twice.",
-      "cta": "Become a Founder"
+      "cta": "Become a Founder",
+      "runningTitle": "You already have a subscription",
+      "continue": "Continue the purchase"
     },
     "restore": "Restore purchases",
     "restored": "Your purchases are restored.",
@@ -922,7 +925,16 @@
     },
     "demoTitle": "Demonstration (local)",
     "demoHint": "Only shown when the server setting allow_plan_toggle is on.",
-    "demoEndTrial": "End the trial now"
+    "demoEndTrial": "End the trial now",
+    "manageMine": "Manage my subscription",
+    "restoreFailed": "Restoring did not succeed. Check your connection and try again.",
+    "periodYear": "1 year",
+    "periodMonth": "1 month",
+    "storeLoading": "Loading store prices…",
+    "storeError": "Store prices are not available right now. Try again in a moment.",
+    "storeApple": "of your Apple Account",
+    "storeGoogle": "of Google Play",
+    "terms": "{{price}} for {{period}}, renewed automatically at the same price. Cancel any time in the settings {{store}}, at least 24 hours before the renewal date; access stays open until the end of the paid period."
   },
   "premium": {
     "badge": "Premium",

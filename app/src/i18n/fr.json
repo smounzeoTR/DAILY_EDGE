@@ -13,7 +13,8 @@
     "retry": "Réessayer",
     "loading": "Chargement…",
     "errorGeneric": "Un souci est survenu. Réessaie dans un instant.",
-    "switchLanguage": "Passer en anglais"
+    "switchLanguage": "Passer en anglais",
+    "cancel": "Annuler"
   },
   "intro": {
     "slide1Title": "Un principe par jour, tiré des meilleurs livres.",
@@ -898,7 +899,9 @@
       "remaining_one": "Il reste {{count}} place sur {{places}}.",
       "remaining_other": "Il reste {{count}} places sur {{places}}.",
       "cancelRunning": "Tu as un abonnement en cours : l'achat à vie ne l'arrête pas. Résilie-le depuis les réglages de ton store pour ne pas payer deux fois.",
-      "cta": "Devenir Fondateur"
+      "cta": "Devenir Fondateur",
+      "runningTitle": "Tu as déjà un abonnement",
+      "continue": "Continuer l'achat"
     },
     "restore": "Restaurer mes achats",
     "restored": "Tes achats sont restaurés.",
@@ -922,7 +925,16 @@
     },
     "demoTitle": "Démonstration (local)",
     "demoHint": "Visible seulement quand le réglage serveur allow_plan_toggle est actif.",
-    "demoEndTrial": "Terminer l'essai maintenant"
+    "demoEndTrial": "Terminer l'essai maintenant",
+    "manageMine": "Gérer mon abonnement",
+    "restoreFailed": "La restauration n'a pas abouti. Vérifie ta connexion et réessaie.",
+    "periodYear": "1 an",
+    "periodMonth": "1 mois",
+    "storeLoading": "Chargement des prix du store…",
+    "storeError": "Les prix du store ne sont pas disponibles pour l'instant. Réessaie dans un moment.",
+    "storeApple": "de ton identifiant Apple",
+    "storeGoogle": "de Google Play",
+    "terms": "{{price}} pour {{period}}, renouvelé automatiquement au même prix. Tu peux résilier à tout moment dans les réglages {{store}}, au moins 24 heures avant l'échéance ; l'accès reste ouvert jusqu'à la fin de la période payée."
   },
   "premium": {
     "badge": "Premium",

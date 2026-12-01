@@ -10,9 +10,22 @@ export type StorePrice = {
   // Amount in the store currency (e.g. 69 for 69 €)
   amount: number;
   currency: string;
-  // First-year price of a launch offer, when the store has one
+  // Price as the store formats it (local currency and rules); preferred for display
+  priceString?: string;
+  // First-year price of a launch offer, only when the store says the user is eligible
   introAmount?: number;
+  introPriceString?: string;
 };
+
+// Store product identifier -> plan and period (App Store; Google Play adds ":base-plan")
+export function planOfProduct(
+  productId: string,
+): { plan: Plan; period: Period | 'lifetime' } | null {
+  const id = productId.split(':')[0] ?? '';
+  const m = /^de_(standard|premium)_(monthly|annual|lifetime)$/.exec(id);
+  if (!m || (m[2] === 'lifetime' && m[1] !== 'premium')) return null;
+  return { plan: m[1] as Plan, period: m[2] as Period | 'lifetime' };
+}
 
 export function priceOf(prices: StorePrice[], plan: Plan, period: Period | 'lifetime') {
   return prices.find((p) => p.plan === plan && p.period === period) ?? null;
