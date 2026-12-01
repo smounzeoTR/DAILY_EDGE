@@ -1,9 +1,5 @@
 # Conditions générales d'utilisation
 
-Nov 23, 2026 · @Steeven
-
-Projet à faire relire par un avocat avant publication. Les éléments entre crochets sont à compléter.
-
 ## 1. Objet et éditeur
 
 Les présentes conditions générales d'utilisation (« CGU ») encadrent l'utilisation de l'application mobile Daily Edge (le « Service »).
@@ -104,7 +100,7 @@ L'accès au Service est payant, après un essai. Les prix, le paiement, le renou
 
 **Modification des CGU.** Les CGU peuvent évoluer. Tu seras informé·e de toute modification importante dans l'application avant son entrée en vigueur ; continuer à utiliser le Service après cette date vaut acceptation.
 
-**Droit applicable et litiges.** Les CGU sont soumises au droit français. En cas de difficulté, contacte d'abord l'Éditeur à \[adresse e-mail de contact\]. Si tu es consommateur, tu peux recourir gratuitement au médiateur de la consommation \[nom et coordonnées du médiateur à désigner\]. À défaut d'accord, les tribunaux compétents sont ceux désignés par la loi.
+**Droit applicable et litiges.** Les CGU sont soumises au droit français. En cas de difficulté, contacte d'abord l'Éditeur à contact@trasenel.com. Si tu es consommateur, tu peux recourir gratuitement au médiateur de la consommation. À défaut d'accord, les tribunaux compétents sont ceux désignés par la loi.
 
 **Contact** : contact@dailyedge.fr
 

@@ -1,7 +1,5 @@
 # Conditions générales de vente
 
-Projet à faire relire par un avocat avant publication. Les éléments entre crochets sont à compléter ou à valider.
-
 ## 1. Objet et vendeur
 
 Les présentes conditions générales de vente (« CGV ») s'appliquent à l'achat, par un consommateur, des formules payantes de l'application Daily Edge : abonnements Standard et Premium, et offre Fondateurs. Elles complètent les CGU.
@@ -49,7 +47,7 @@ L'essai donne accès à Premium pendant 14 jours, sans moyen de paiement. Il **n
 - L'accès Premium est accordé **pour toute la durée d'exploitation du Service par l'Éditeur ou par toute entité qui le reprendrait**, et non pour la vie de l'acheteur sans limite.
 - Il porte sur les fonctions incluses dans Premium telles qu'elles évoluent, dans le respect des limites d'usage indiquées dans l'application (par exemple le nombre de messages avec Coach Edge).
 - Il est personnel, rattaché au compte de la boutique ayant servi à l'achat et à ton compte Daily Edge, et ne peut être ni cédé ni revendu. Il peut être restauré sur un nouvel appareil avec le même compte de boutique.
-- **En cas d'arrêt définitif du Service**, l'Éditeur prévient les titulaires au moins \[90 jours\] à l'avance, leur laisse exporter leurs données et \[option à valider avec l'avocat : rembourse une part du prix au prorata, sur une base de 5 ans, si l'arrêt intervient avant le 5e anniversaire de l'achat\].
+- **En cas d'arrêt définitif du Service**, l'Éditeur prévient les titulaires au moins 90 jours à l'avance, leur laisse exporter leurs données.
 
 ## 6. Commande et paiement
 
