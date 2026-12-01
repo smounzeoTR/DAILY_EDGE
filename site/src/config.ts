@@ -25,6 +25,7 @@ export const legalLinks = {
   terms: '/cgu',
   sales: '/cgv',
   privacy: '/confidentialite',
+  deletion: '/supprimer-mon-compte',
 };
 
 // Social profiles: an entry without href is not displayed
